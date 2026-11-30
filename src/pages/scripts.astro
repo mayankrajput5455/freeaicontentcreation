@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import ScriptPackageGenerator from '../components/ScriptPackageGenerator.astro';
+import RecentHistory from '../components/RecentHistory.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Free AI Script Generator for Video (Long-Form & Shorts) | Free AI Content Creation"
+  description="Generate retention-engineered video scripts with our free AI script generator for video and viral YouTube Shorts. Features scene-by-scene camera directions, spoken narration, B-roll cues, and teleprompter export."
+  keywords="free ai script generator, free ai script generator for video, script generator, script generator tool, ai script generator, ai script generator tool, free ai content creation tools, free ai content creation"
+>
+  <Navbar />
+  <main class="flex-1">
+    <!-- Breadcrumb Header -->
+    <div class="border-b border-[#ebebeb] dark:border-[#222222] bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md py-4 transition-colors">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2 text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <a href="/" class="hover:text-[#171717] dark:hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#171717] dark:text-white font-medium">Script Studio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#7928ca] animate-pulse"></span>
+          <span class="font-mono text-[11px] text-[#7928ca] dark:text-[#d8ccf1]">Dual-Format Engine Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Generator Component -->
+    <ScriptPackageGenerator />
+
+    <!-- Recent History from Neon PostgreSQL -->
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6">
+      <RecentHistory type="script" title="Recently Generated Scripts in Database" />
+    </div>
+  </main>
+  <Footer />
+</Layout>

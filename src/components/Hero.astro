@@ -1,0 +1,178 @@
+---
+// Hero section per DESIGN.md: Minimalist, clear, proof-backed with dynamic light/dark mode background graphics
+---
+
+<section class="relative w-full overflow-hidden pt-16 pb-16 md:pt-24 md:pb-28 bg-transparent border-b border-[#ebebeb] dark:border-[#222222] transition-colors duration-200">
+  
+  <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 text-center space-y-7 z-10">
+    
+    <!-- Section Eyebrow -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
+      <span class="w-2 h-2 rounded-full bg-[#0070f3] dark:bg-[#50e3c2] animate-pulse"></span>
+      <span class="mono-eyebrow text-[#171717] dark:text-[#ededed]">
+        THE FREE AI YOUTUBE PRODUCTION SUITE
+      </span>
+    </div>
+
+    <!-- Display Headline -->
+    <h1 class="display-xl text-3xl sm:text-5xl md:text-6xl text-[#171717] dark:text-white max-w-4xl mx-auto leading-[1.08] tracking-tight">
+      Full Scripts, High-CTR Titles & Thumbnails in Seconds.
+    </h1>
+
+    <!-- Subtitle: What this website does in one sentence -->
+    <p class="text-base sm:text-lg text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto leading-relaxed">
+      Free AI Content Creation generates retention-engineered video scripts with camera directions, viral titles under 60 characters, auto-chapter descriptions, and thumbnail prompts for both <strong>Long-Form Videos</strong> and <strong>Viral Shorts</strong>.
+    </p>
+
+    <!-- Direct Action Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <a
+        href="/scripts"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-base font-medium shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
+      >
+        <span>⚡ Open Script Studio</span>
+        <span>→</span>
+      </a>
+
+      <a
+        href="#tools"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#121212] hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] text-base font-medium shadow-whisper transition-all"
+      >
+        <span>Explore All Tools</span>
+      </a>
+    </div>
+
+    <!-- Minimalist Proof Badges -->
+    <div class="pt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
+      <div class="flex items-center gap-1.5">
+        <span class="text-emerald-500 font-bold">✓</span>
+        <span>100% Free Forever (No Card)</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-emerald-500 font-bold">✓</span>
+        <span>Long Videos (16:9) & Shorts (9:16)</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-emerald-500 font-bold">✓</span>
+        <span>Mistral AI & Neon Database Connected</span>
+      </div>
+    </div>
+
+    <!-- 3. Visual Hero Image / Studio Showcase with Light & Dark Mode Background Images -->
+    <div class="pt-8 max-w-4xl mx-auto">
+      <div class="relative rounded-2xl border border-[#ebebeb] dark:border-[#262626] shadow-floating overflow-hidden transition-all duration-300 group">
+        
+        <!-- Light Mode Background Image inside the Hero Showcase Frame -->
+        <div class="absolute inset-0 pointer-events-none block dark:hidden select-none">
+          <img
+            src="/assets/hero-mockup-bg-light.svg"
+            alt=""
+            aria-hidden="true"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Dark Mode Background Image inside the Hero Showcase Frame -->
+        <div class="absolute inset-0 pointer-events-none hidden dark:block select-none">
+          <img
+            src="/assets/hero-mockup-bg-dark.svg"
+            alt=""
+            aria-hidden="true"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Hero Showcase Content Overlay -->
+        <div class="relative z-10 p-4 sm:p-6 backdrop-blur-[2px] space-y-4">
+          <!-- Window Header Bar with Traffic Lights -->
+          <div class="flex items-center justify-between border-b border-[#ebebeb]/80 dark:border-[#262626]/80 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block"></span>
+              <span class="ml-2 font-mono text-[11px] text-[#8f8f8f] dark:text-[#737373]">
+                freeaicontentcreation.com/scripts
+              </span>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-[10px] text-[#0070f3] dark:text-[#50e3c2] bg-white/80 dark:bg-[#1a1a1a]/80 px-2.5 py-1 rounded-full border border-[#ebebeb] dark:border-[#333]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0070f3] dark:bg-[#50e3c2] animate-pulse"></span>
+              <span>LIVE AI PRODUCTION ENGINE</span>
+            </div>
+          </div>
+
+          <!-- Studio Preview Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 text-left">
+            
+            <!-- Left Side: Scene Script Breakdown (7 cols) -->
+            <div class="md:col-span-7 bg-white/90 dark:bg-[#111111]/90 rounded-xl border border-[#ebebeb] dark:border-[#222222] p-4 space-y-3 shadow-whisper">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono text-[11px] font-semibold text-[#7928ca] dark:text-[#d8ccf1] uppercase">
+                  🎬 Scene 01 • Cold Open Hook [00:00 - 00:15]
+                </span>
+                <span class="text-[10px] font-mono bg-[#7928ca]/10 text-[#7928ca] dark:text-[#d8ccf1] px-2 py-0.5 rounded">
+                  8-12m Format
+                </span>
+              </div>
+
+              <!-- Camera Cue -->
+              <div class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] bg-[#f0f7ff] dark:bg-[#07172b] p-2 rounded border border-[#0070f3]/20">
+                🎥 CAMERA: Fast zoom-in on host reacting to AI terminal output. Fast text glitch SFX.
+              </div>
+
+              <!-- Spoken Audio -->
+              <div class="text-xs text-[#171717] dark:text-white font-medium leading-relaxed italic border-l-2 border-[#171717] dark:border-white pl-3 py-1">
+                "90% of developers are using AI tools completely wrong in 2026. Here is the exact system that replaces 40 hours of manual work."
+              </div>
+
+              <div class="flex items-center gap-3 pt-1 text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373]">
+                <span>⏱️ Pacing: Fast Hook</span>
+                <span>•</span>
+                <span>🔊 SFX: Sub-bass Drop</span>
+              </div>
+            </div>
+
+            <!-- Right Side: Synchronized Title & CTR Audit (5 cols) -->
+            <div class="md:col-span-5 bg-white/90 dark:bg-[#111111]/90 rounded-xl border border-[#ebebeb] dark:border-[#222222] p-4 space-y-3 shadow-whisper flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="text-[#8f8f8f] dark:text-[#737373]">ALGORITHMIC CTR</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold">98/100</span>
+                </div>
+
+                <div class="p-2.5 rounded-lg bg-[#fafafa] dark:bg-[#161616] border border-[#ebebeb] dark:border-[#262626] space-y-1">
+                  <div class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">
+                    54 Chars ✓ Mobile Safe (&lt;60)
+                  </div>
+                  <div class="text-xs font-semibold text-[#171717] dark:text-white leading-snug">
+                    I Automated My Entire YouTube Channel With AI (In 24h)
+                  </div>
+                </div>
+
+                <!-- Thumbnail Preview Pill -->
+                <div class="p-2.5 rounded-lg bg-[#121212] text-white space-y-1 border border-[#333]">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#ffdf00]">
+                    <span>16:9 BANNER TEXT</span>
+                    <span>FLUX / MIDJOURNEY</span>
+                  </div>
+                  <div class="text-xs font-black uppercase text-[#ffdf00]">
+                    "DON'T DO THIS!"
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="/scripts"
+                class="block text-center text-xs font-medium py-2 rounded-lg bg-[#171717] dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-neutral-200 transition-colors shadow-whisper"
+              >
+                Launch This Studio →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

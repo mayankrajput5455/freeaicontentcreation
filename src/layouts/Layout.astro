@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  keywords?: string;
+}
+
+const {
+  title = "Free AI Content Creation | Best Free AI Content Creation Tools 2026",
+  description = "Free AI Content Creation is the complete suite for creators in 2026. Use our free AI script generator for video, AI thumbnail generator for YouTube, title generator, and description generator powered by Mistral AI.",
+  canonicalPath = Astro.url.pathname,
+  ogType = "website",
+  keywords = "Free Ai Content Creation, free ai content creation, free ai content creation tools, best free ai content creation tools 2026, free ai content creation tools 2026, free ai script generator, free ai script generator for video, script generator, script generator tool, ai script generator, ai script generator tool, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, free ai thumbnail generator, free ai thumbnail generator for youtube, free ai title generator for youtube, ai title generator for youtube, free ai description generator for youtube, ai description generator for youtube",
+} = Astro.props;
+
+const siteUrl = "https://freeaicontentcreation.com";
+const canonicalUrl = new URL(canonicalPath, siteUrl).href;
+const ogImageUrl = `${siteUrl}/assets/og-image.svg`;
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Free Ai Content Creation" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Free AI Content Creation" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Free AI Content Creation" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Free AI Content Creation - The #1 YouTube Production & Optimization Suite" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:creator" content="@freeaicontent" />
+
+    <!-- Google Fonts: Geist & Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Schema.org Structured Data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://freeaicontentcreation.com/#website",
+          "url": "https://freeaicontentcreation.com",
+          "name": "Free AI Content Creation",
+          "description": "The best free AI content creation tools 2026: AI script generator, thumbnail generator for YouTube, title generator, and description generator.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://freeaicontentcreation.com/scripts?topic={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://freeaicontentcreation.com/#software",
+          "name": "Free AI Content Creation Suite",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All (Web Browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Free AI script generator for video",
+            "AI thumbnail generator for YouTube",
+            "Free AI title generator for YouTube",
+            "Free AI description generator for YouTube",
+            "1280x720 Canvas Studio with image upload & Mistral AI image generation",
+            "Neon PostgreSQL database persistence"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://freeaicontentcreation.com/#organization",
+          "name": "Free AI Content Creation",
+          "url": "https://freeaicontentcreation.com",
+          "logo": "https://freeaicontentcreation.com/favicon.svg",
+          "sameAs": [
+            "https://twitter.com/freeaicontent"
+          ]
+        }
+      ]
+    })} />
+
+    <!-- Immediate Theme Initialization to Prevent FOUC: Defaults to Dark Mode -->
+    <script is:inline>
+      (function() {
+        try {
+          const stored = localStorage.getItem('theme');
+          // Default to DARK mode unless user explicitly selected 'light'
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#dde1ea] dark:bg-[#000000] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-[#171717] selection:text-white dark:selection:bg-white dark:selection:text-black antialiased transition-colors duration-200 relative overflow-x-hidden">
+    
+    <!-- Global Light Mode Hero Background Image (Full Opacity Rich Artwork) -->
+    <div class="fixed inset-0 pointer-events-none block dark:hidden select-none overflow-hidden z-0">
+      <img
+        src="/assets/hero-bg-light.svg"
+        alt=""
+        aria-hidden="true"
+        class="w-full h-full object-cover object-top opacity-100 transition-opacity duration-300"
+      />
+    </div>
+
+    <!-- Global Dark Mode Hero Background Image -->
+    <div class="fixed inset-0 pointer-events-none hidden dark:block select-none overflow-hidden z-0">
+      <img
+        src="/assets/hero-bg-dark.svg"
+        alt=""
+        aria-hidden="true"
+        class="w-full h-full object-cover object-top opacity-90 transition-opacity duration-300"
+      />
+    </div>
+
+    <!-- Global Ambient Mesh Gradient Bloom Overlay -->
+    <div class="fixed inset-0 pointer-events-none hero-mesh opacity-70 dark:opacity-60 z-0"></div>
+
+    <!-- Ambient Technical Grid Pattern Background Image -->
+    <div class="fixed inset-0 pointer-events-none bg-grid-tech z-0 opacity-60 dark:opacity-40"></div>
+    
+    <!-- App Container -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      <slot />
+    </div>
+  </body>
+</html>

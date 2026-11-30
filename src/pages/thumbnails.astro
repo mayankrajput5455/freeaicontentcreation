@@ -1,0 +1,929 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import RecentHistory from '../components/RecentHistory.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Free AI Thumbnail Generator for YouTube (1280x720 Canvas Studio) | Free AI Content Creation"
+  description="Create viral thumbnails with our free AI thumbnail generator for YouTube. Upload creator photos, generate FLUX backgrounds via Mistral AI, add glowing neon rim lights, and export high-DPI 1280x720 PNGs."
+  keywords="free ai thumbnail generator, free ai thumbnail generator for youtube, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, best free ai content creation tools 2026, Free Ai Content Creation"
+>
+  <Navbar />
+  <main class="flex-1">
+    <!-- Breadcrumb Header -->
+    <div class="border-b border-[#ebebeb] dark:border-[#222222] bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md py-4 transition-colors">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2 text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <a href="/" class="hover:text-[#171717] dark:hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#171717] dark:text-white font-medium">Thumbnail Studio</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-[11px] text-amber-600 dark:text-amber-400">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Mistral AI Image Generation & Canvas Compositor Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumbnail Studio Section -->
+    <section class="relative w-full py-10 md:py-16 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
+      
+      <!-- Ambient Graphic -->
+      <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
+        <img src="/assets/bg-glow-mesh.svg" alt="" aria-hidden="true" class="w-full max-w-[1200px] object-cover select-none" />
+      </div>
+
+      <div class="relative max-w-[1240px] mx-auto px-4 sm:px-6 z-10 space-y-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="mono-eyebrow text-[#171717] dark:text-white">
+              AI THUMBNAIL STUDIO & CREATOR COMPOSITOR
+            </span>
+          </div>
+
+          <h1 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
+            AI YouTube Thumbnail Studio
+          </h1>
+          
+          <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
+            Upload your creator photo, generate photorealistic 16:9 backgrounds with <strong>Mistral AI</strong>, add glowing neon subject outlines, and export high-resolution 1280x720 PNGs ready for YouTube.
+          </p>
+        </div>
+
+        <!-- Studio Workspace Grid: 7 Cols (Canvas & Typography) / 5 Cols (AI & Upload Controls) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- LEFT: 1280x720 Canvas & Live Editor (7 Cols) -->
+          <div class="lg:col-span-7 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-6 space-y-4 transition-colors">
+            
+            <!-- Canvas Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex items-center gap-2 text-[#8f8f8f] dark:text-[#737373]">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>1280 x 720 (16:9 Standard)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  id="toggleSafeZoneBtn"
+                  type="button"
+                  class="px-2.5 py-1 rounded-[6px] border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] text-[11px] transition-colors cursor-pointer"
+                >
+                  👁️ Safe Margins
+                </button>
+                <button
+                  id="exportPngBtn"
+                  type="button"
+                  class="px-3.5 py-1.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-black font-medium hover:bg-black dark:hover:bg-neutral-200 transition-colors shadow-whisper flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>📥</span>
+                  <span>Export 1280x720 PNG</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- The Main Canvas Element with Loading Indicator Overlay -->
+            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#ebebeb] dark:border-[#262626] shadow-sm bg-[#121212]">
+              <canvas id="studioCanvas" width="1280" height="720" class="w-full h-full object-contain block"></canvas>
+              
+              <!-- AI Generating Spinner Overlay -->
+              <div id="canvasAiLoader" class="hidden absolute inset-0 bg-black/75 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-3 z-20">
+                <div class="w-8 h-8 border-3 border-[#50e3c2] border-t-transparent rounded-full animate-spin"></div>
+                <div class="text-center space-y-1">
+                  <p class="text-xs font-mono uppercase tracking-wider text-[#50e3c2] font-semibold">
+                    Synthesizing AI Artwork with Mistral AI...
+                  </p>
+                  <p class="text-[11px] text-[#a1a1a1] max-w-xs">
+                    Rendering photorealistic 1280x720 canvas layer with dramatic lighting
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Text & Typography Customizer -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div>
+                <label for="headlineInput" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Bold Headline <span class="text-amber-500 font-bold">*</span>
+                </label>
+                <input
+                  id="headlineInput"
+                  type="text"
+                  value="DON'T DO THIS!"
+                  placeholder="e.g. 10X FASTER"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs font-bold text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="sublabelInput" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Sub-Label
+                </label>
+                <input
+                  id="sublabelInput"
+                  type="text"
+                  value="The 2026 Blueprint"
+                  placeholder="e.g. Step-by-Step Guide"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="badgeInput" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Sticker Badge
+                </label>
+                <input
+                  id="badgeInput"
+                  type="text"
+                  value="MUST WATCH"
+                  placeholder="e.g. NEW 2026"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Color Palette & Text Styling Presets -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373]">
+                <span>COLOR THEME PRESETS:</span>
+                <span id="activeThemeLabel" class="text-[#0070f3] dark:text-[#50e3c2]">Charcoal + Electric Yellow</span>
+              </div>
+              <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                <button type="button" data-preset="dark-yellow" class="palette-btn px-2.5 py-1 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#121212] text-[#ffdf00] font-mono text-[10px] cursor-pointer shrink-0 shadow-whisper">
+                  Charcoal + Yellow
+                </button>
+                <button type="button" data-preset="neon-cyan" class="palette-btn px-2.5 py-1 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#051329] text-[#50e3c2] font-mono text-[10px] cursor-pointer shrink-0">
+                  Midnight + Cyber Cyan
+                </button>
+                <button type="button" data-preset="crimson" class="palette-btn px-2.5 py-1 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#220707] text-[#ff4d4d] font-mono text-[10px] cursor-pointer shrink-0">
+                  Dark Blood + Crimson
+                </button>
+                <button type="button" data-preset="purple" class="palette-btn px-2.5 py-1 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#170a2c] text-[#d8ccf1] font-mono text-[10px] cursor-pointer shrink-0">
+                  Deep Violet + White
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: AI Generation & Image Upload Controls (5 Cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <!-- Section 1: Mistral AI Image Generator Card -->
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-4 transition-colors">
+              <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#0070f3] dark:bg-[#50e3c2]"></span>
+                  <h3 class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
+                    1. AI Image Generation (Mistral AI)
+                  </h3>
+                </div>
+                <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                  1280x720 FLUX
+                </span>
+              </div>
+
+              <form id="aiImageGenForm" class="space-y-3">
+                <div>
+                  <label for="aiTopicInput" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                    Video Topic / Concept <span class="text-[#ee0000]">*</span>
+                  </label>
+                  <input
+                    id="aiTopicInput"
+                    type="text"
+                    required
+                    value="How to Build an AI Agent in 2026"
+                    placeholder="e.g. Stop Editing YouTube Videos Like This"
+                    class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none"
+                  />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="aiNicheSelect" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                      Niche
+                    </label>
+                    <select
+                      id="aiNicheSelect"
+                      class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] rounded-[6px] px-2.5 py-1.5 outline-none cursor-pointer"
+                    >
+                      <option value="Tech & Artificial Intelligence">Tech & AI</option>
+                      <option value="Coding & Software Development">Coding & Web Dev</option>
+                      <option value="Creator Economy & YouTube">Creator Economy</option>
+                      <option value="Finance & Investing">Finance & Crypto</option>
+                      <option value="Gaming & Esports">Gaming</option>
+                      <option value="Education & Productivity">Education</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="aiStyleSelect" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                      Visual Style
+                    </label>
+                    <select
+                      id="aiStyleSelect"
+                      class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] rounded-[6px] px-2.5 py-1.5 outline-none cursor-pointer"
+                    >
+                      <option value="Cinematic Neon 3D">Cinematic Neon 3D</option>
+                      <option value="Photorealistic Studio Lighting">Photorealistic Studio</option>
+                      <option value="Cyberpunk Dark Mode">Cyberpunk Dark</option>
+                      <option value="Minimalist High-Tech">Minimalist Tech</option>
+                      <option value="Retro Synthwave">Retro Synthwave</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  id="generateAiThumbBtn"
+                  type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-semibold shadow-whisper transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                >
+                  <span>✨</span>
+                  <span>Generate AI Image via Mistral</span>
+                </button>
+              </form>
+
+              <!-- Display Engineered Prompt -->
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-[11px] font-mono">
+                  <span class="text-[#8f8f8f] dark:text-[#737373]">Engineered Visual Prompt:</span>
+                  <button id="copyAiPromptBtn" class="text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
+                    Copy Prompt
+                  </button>
+                </div>
+                <div id="aiPromptBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-2.5 text-[11px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] line-clamp-3 leading-relaxed select-all">
+                  Cinematic 16:9 YouTube thumbnail background for "How to Build an AI Agent in 2026". High-contrast dramatic studio lighting with volumetric neon blue and electric gold beams, clean negative space on left side for text, 8k resolution, octane render.
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Creator Image Upload & Compositor Card -->
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-4 transition-colors">
+              <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#7928ca]"></span>
+                  <h3 class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
+                    2. Creator & Subject Image Cutout
+                  </h3>
+                </div>
+                <span id="subjectStatusText" class="text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373]">
+                  No Image Loaded
+                </span>
+              </div>
+
+              <!-- Drag & Drop / File Input Zone -->
+              <div
+                id="dropZone"
+                class="border-2 border-dashed border-[#ebebeb] dark:border-[#262626] hover:border-[#171717] dark:hover:border-white rounded-lg p-4 text-center cursor-pointer transition-colors space-y-1.5 bg-[#fafafa] dark:bg-[#141414]"
+              >
+                <input id="imageFileInput" type="file" accept="image/png, image/jpeg, image/webp" class="hidden" />
+                <div class="text-lg">📸</div>
+                <div class="text-xs font-medium text-[#171717] dark:text-white">
+                  Drop your creator photo here, or <span class="text-[#0070f3] dark:text-[#50e3c2] underline">browse</span>
+                </div>
+                <div class="text-[10px] text-[#8f8f8f] dark:text-[#737373]">
+                  PNG with transparent background works best (Max 10MB)
+                </div>
+              </div>
+
+              <!-- Quick 1-Click Cutout Presets -->
+              <div class="space-y-1.5">
+                <span class="block text-[10px] font-mono uppercase text-[#8f8f8f] dark:text-[#737373]">
+                  Or Try Sample Cutouts:
+                </span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-preset-img="/assets/cutouts/creator-avatar.svg"
+                    class="preset-cutout-btn px-2.5 py-1 text-[11px] rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-mono transition-colors cursor-pointer"
+                  >
+                    🧑‍💻 Creator Face
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-img="/assets/cutouts/ai-robot.svg"
+                    class="preset-cutout-btn px-2.5 py-1 text-[11px] rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-mono transition-colors cursor-pointer"
+                  >
+                    🤖 AI Cyborg
+                  </button>
+                  <button
+                    type="button"
+                    data-preset-img="/assets/cutouts/laptop-terminal.svg"
+                    class="preset-cutout-btn px-2.5 py-1 text-[11px] rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-mono transition-colors cursor-pointer"
+                  >
+                    💻 Code Terminal
+                  </button>
+                  <button
+                    id="clearSubjectBtn"
+                    type="button"
+                    class="px-2.5 py-1 text-[11px] rounded-full border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 font-mono transition-colors cursor-pointer"
+                  >
+                    ✕ Clear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Subject Placement & Neon Glow Controls (Active when image loaded) -->
+              <div id="subjectControlsPanel" class="space-y-3 pt-2 border-t border-[#ebebeb] dark:border-[#222222]">
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <!-- Placement Position -->
+                  <div>
+                    <label class="block text-[10px] font-mono uppercase text-[#8f8f8f] dark:text-[#737373] mb-1">
+                      Placement
+                    </label>
+                    <div class="inline-flex w-full p-1 bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md gap-1">
+                      <button type="button" data-pos="left" class="subject-pos-btn flex-1 py-1 text-[10px] font-mono rounded cursor-pointer hover:bg-white dark:hover:bg-[#262626]">
+                        Left
+                      </button>
+                      <button type="button" data-pos="center" class="subject-pos-btn flex-1 py-1 text-[10px] font-mono rounded cursor-pointer hover:bg-white dark:hover:bg-[#262626]">
+                        Mid
+                      </button>
+                      <button type="button" data-pos="right" class="subject-pos-btn flex-1 py-1 text-[10px] font-mono rounded bg-white dark:bg-[#262626] text-[#171717] dark:text-white font-bold cursor-pointer">
+                        Right
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Flip & Actions -->
+                  <div>
+                    <label class="block text-[10px] font-mono uppercase text-[#8f8f8f] dark:text-[#737373] mb-1">
+                      Orientation
+                    </label>
+                    <button
+                      id="flipSubjectBtn"
+                      type="button"
+                      class="w-full py-1.5 px-3 rounded-md border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[11px] font-mono text-[#171717] dark:text-white transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                      <span>↔ Flip Horizontally</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Scale Slider -->
+                <div>
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373] mb-1">
+                    <span>SUBJECT SCALE / SIZE:</span>
+                    <span id="scaleValueText">100%</span>
+                  </div>
+                  <input
+                    id="scaleSlider"
+                    type="range"
+                    min="50"
+                    max="160"
+                    value="100"
+                    class="w-full accent-[#0070f3] dark:accent-[#50e3c2] cursor-pointer"
+                  />
+                </div>
+
+                <!-- Glowing Neon Rim Light Outline -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer text-xs font-mono text-[#171717] dark:text-[#ededed]">
+                      <input id="toggleGlowOutline" type="checkbox" class="accent-[#50e3c2] rounded cursor-pointer" />
+                      <span>✨ Glowing Rim Light Outline</span>
+                    </label>
+                    <span class="text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373]">MrBeast Style</span>
+                  </div>
+
+                  <div id="glowColorOptions" class="flex items-center gap-2 pt-1">
+                    <button type="button" data-glow="#50E3C2" class="glow-color-btn w-6 h-6 rounded-full bg-[#50E3C2] border-2 border-white dark:border-[#121212] cursor-pointer shadow-sm"></button>
+                    <button type="button" data-glow="#FFDF00" class="glow-color-btn w-6 h-6 rounded-full bg-[#FFDF00] border-2 border-transparent cursor-pointer shadow-sm"></button>
+                    <button type="button" data-glow="#FF0080" class="glow-color-btn w-6 h-6 rounded-full bg-[#FF0080] border-2 border-transparent cursor-pointer shadow-sm"></button>
+                    <button type="button" data-glow="#FFFFFF" class="glow-color-btn w-6 h-6 rounded-full bg-[#FFFFFF] border-2 border-transparent cursor-pointer shadow-sm"></button>
+                    <button type="button" data-glow="#0070F3" class="glow-color-btn w-6 h-6 rounded-full bg-[#0070F3] border-2 border-transparent cursor-pointer shadow-sm"></button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Recent Creations from Database -->
+        <div class="pt-4">
+          <RecentHistory type="thumbnail" title="Recently Generated Thumbnails in Database" />
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<!-- Client Script for Interactive Canvas Compositor & AI Generation -->
+<script>
+  let activeTheme = 'dark-yellow';
+  let activeGlowColor = '#50E3C2';
+  let isGlowEnabled = false;
+  let showSafeZone = false;
+  let subjectPlacement: 'left' | 'center' | 'right' = 'right';
+  let subjectScale = 1.0;
+  let subjectFlipped = false;
+
+  let loadedAiBgImage: HTMLImageElement | null = null;
+  let loadedSubjectImage: HTMLImageElement | null = null;
+
+  const presets: Record<
+    string,
+    { bg1: string; bg2: string; textColor: string; badgeBg: string; badgeText: string; label: string }
+  > = {
+    'dark-yellow': {
+      bg1: '#121212',
+      bg2: '#1f1f1f',
+      textColor: '#FFDF00',
+      badgeBg: '#EE0000',
+      badgeText: '#FFFFFF',
+      label: 'Charcoal + Electric Yellow',
+    },
+    'neon-cyan': {
+      bg1: '#051329',
+      bg2: '#0b254a',
+      textColor: '#50E3C2',
+      badgeBg: '#0070F3',
+      badgeText: '#FFFFFF',
+      label: 'Midnight + Cyber Cyan',
+    },
+    'crimson': {
+      bg1: '#220707',
+      bg2: '#3d0f0f',
+      textColor: '#FF4D4D',
+      badgeBg: '#FFDF00',
+      badgeText: '#121212',
+      label: 'Dark Blood + Crimson',
+    },
+    'purple': {
+      bg1: '#170a2c',
+      bg2: '#2b1452',
+      textColor: '#FFFFFF',
+      badgeBg: '#7928CA',
+      badgeText: '#FFFFFF',
+      label: 'Deep Violet + White',
+    },
+  };
+
+  function initThumbnailStudio() {
+    const canvas = document.getElementById('studioCanvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const headlineInput = document.getElementById('headlineInput') as HTMLInputElement;
+    const sublabelInput = document.getElementById('sublabelInput') as HTMLInputElement;
+    const badgeInput = document.getElementById('badgeInput') as HTMLInputElement;
+
+    const aiForm = document.getElementById('aiImageGenForm') as HTMLFormElement;
+    const aiTopicInput = document.getElementById('aiTopicInput') as HTMLInputElement;
+    const aiNicheSelect = document.getElementById('aiNicheSelect') as HTMLSelectElement;
+    const aiStyleSelect = document.getElementById('aiStyleSelect') as HTMLSelectElement;
+    const aiPromptBox = document.getElementById('aiPromptBox');
+    const canvasAiLoader = document.getElementById('canvasAiLoader');
+
+    const imageFileInput = document.getElementById('imageFileInput') as HTMLInputElement;
+    const dropZone = document.getElementById('dropZone');
+    const scaleSlider = document.getElementById('scaleSlider') as HTMLInputElement;
+    const scaleValueText = document.getElementById('scaleValueText');
+    const toggleGlowCheckbox = document.getElementById('toggleGlowOutline') as HTMLInputElement;
+    const subjectStatusText = document.getElementById('subjectStatusText');
+
+    function renderCanvas() {
+      if (!ctx || !canvas) return;
+
+      const bold = (headlineInput?.value || "DON'T DO THIS!").toUpperCase();
+      const sub = sublabelInput?.value || 'The 2026 Blueprint';
+      const badge = (badgeInput?.value || 'MUST WATCH').toUpperCase();
+
+      const palette = presets[activeTheme] || presets['dark-yellow'];
+
+      // 1. Draw Background Layer (AI image or gradient fallback)
+      if (loadedAiBgImage && loadedAiBgImage.complete && loadedAiBgImage.naturalWidth > 0) {
+        ctx.drawImage(loadedAiBgImage, 0, 0, 1280, 720);
+
+        // Add subtle dark gradient scrim on the left side to keep bold typography razor-sharp
+        const scrim = ctx.createLinearGradient(0, 0, 800, 0);
+        scrim.addColorStop(0, 'rgba(0, 0, 0, 0.88)');
+        scrim.addColorStop(0.5, 'rgba(0, 0, 0, 0.5)');
+        scrim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, 1280, 720);
+      } else {
+        // Gradient fallback
+        const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+        grad.addColorStop(0, palette.bg1);
+        grad.addColorStop(1, palette.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1280, 720);
+
+        // Ambient radial light bloom
+        const glow = ctx.createRadialGradient(250, 200, 10, 250, 200, 450);
+        glow.addColorStop(0, palette.textColor + '35');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1280, 720);
+      }
+
+      // 2. Draw Subject / Creator Image Layer
+      if (loadedSubjectImage && loadedSubjectImage.complete && loadedSubjectImage.naturalWidth > 0) {
+        ctx.save();
+
+        const naturalW = loadedSubjectImage.naturalWidth;
+        const naturalH = loadedSubjectImage.naturalHeight;
+        const targetH = 680 * subjectScale;
+        const targetW = (naturalW / naturalH) * targetH;
+
+        let posX = 1280 - targetW + 20; // Default Right
+        let posY = 720 - targetH;
+
+        if (subjectPlacement === 'left') {
+          posX = 20;
+        } else if (subjectPlacement === 'center') {
+          posX = (1280 - targetW) / 2;
+        }
+
+        // Draw glowing neon outline rim light if enabled
+        if (isGlowEnabled) {
+          ctx.save();
+          ctx.shadowColor = activeGlowColor;
+          ctx.shadowBlur = 35;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0;
+
+          // Multi-pass glow for intense neon halo
+          for (let i = 0; i < 3; i++) {
+            if (subjectFlipped) {
+              ctx.save();
+              ctx.translate(posX + targetW, 0);
+              ctx.scale(-1, 1);
+              ctx.drawImage(loadedSubjectImage, 0, posY, targetW, targetH);
+              ctx.restore();
+            } else {
+              ctx.drawImage(loadedSubjectImage, posX, posY, targetW, targetH);
+            }
+          }
+          ctx.restore();
+        }
+
+        // Drop shadow for depth
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetX = 10;
+        ctx.shadowOffsetY = 10;
+
+        if (subjectFlipped) {
+          ctx.translate(posX + targetW, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(loadedSubjectImage, 0, posY, targetW, targetH);
+        } else {
+          ctx.drawImage(loadedSubjectImage, posX, posY, targetW, targetH);
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // 3. Draw Sticker Badge Tag
+      if (badge.trim()) {
+        ctx.save();
+        ctx.fillStyle = palette.badgeBg;
+        ctx.beginPath();
+        ctx.roundRect(80, 130, 260, 54, 8);
+        ctx.fill();
+
+        ctx.fillStyle = palette.badgeText;
+        ctx.font = 'bold 24px "Geist Mono", monospace';
+        ctx.fillText(badge, 105, 166);
+        ctx.restore();
+      }
+
+      // 4. Draw Bold Main Headline
+      ctx.save();
+      ctx.fillStyle = palette.textColor;
+      ctx.font = '900 88px "Geist", Arial, sans-serif';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetX = 5;
+      ctx.shadowOffsetY = 7;
+      ctx.fillText(bold, 80, 310);
+      ctx.restore();
+
+      // 5. Draw Subtext
+      if (sub.trim()) {
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 44px "Geist", Arial, sans-serif';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 14;
+        ctx.fillText(sub, 80, 400);
+        ctx.restore();
+      }
+
+      // 6. Watermark
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.font = '500 20px "Geist Mono", monospace';
+      ctx.fillText('freeaicontentcreation.com', 80, 660);
+      ctx.restore();
+
+      // 7. Optional Safe Margins Overlay (YouTube 80px border & timestamp guard)
+      if (showSafeZone) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(238, 0, 0, 0.6)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 8]);
+        ctx.strokeRect(60, 60, 1280 - 120, 720 - 120);
+
+        // Safe area badge
+        ctx.fillStyle = 'rgba(238, 0, 0, 0.8)';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('SAFE TEXT BOUNDARY (AVOID EDGES & DURATION BADGE)', 70, 90);
+
+        // YouTube timestamp guard bottom-right (approx 120x45)
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+        ctx.fillRect(1120, 640, 130, 50);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('12:45', 1150, 672);
+        ctx.restore();
+      }
+    }
+
+    // Load AI image into background
+    function loadAiBackgroundUrl(url: string) {
+      canvasAiLoader?.classList.remove('hidden');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        loadedAiBgImage = img;
+        canvasAiLoader?.classList.add('hidden');
+        renderCanvas();
+      };
+      img.onerror = () => {
+        console.warn('Failed to load external AI image, keeping canvas gradient.');
+        canvasAiLoader?.classList.add('hidden');
+        renderCanvas();
+      };
+      img.src = url;
+    }
+
+    // Load subject image
+    function loadSubjectFromSource(src: string, label = 'Custom Image') {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        loadedSubjectImage = img;
+        if (subjectStatusText) {
+          subjectStatusText.textContent = `✓ ${label}`;
+          subjectStatusText.classList.add('text-emerald-500');
+        }
+        renderCanvas();
+      };
+      img.src = src;
+    }
+
+    // Handle AI Generation Form Submit
+    aiForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const topic = aiTopicInput?.value.trim() || 'How to Build an AI Agent in 2026';
+      const niche = aiNicheSelect?.value || 'Tech & AI';
+      const style = aiStyleSelect?.value || 'Cinematic Neon 3D';
+      const geminiKey = localStorage.getItem('gemini_api_key') || '';
+      const mistralKey = localStorage.getItem('mistral_api_key') || '';
+      const userApiKey = geminiKey || mistralKey || '';
+
+      canvasAiLoader?.classList.remove('hidden');
+
+      try {
+        const response = await fetch('/api/generate-thumbnail', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic,
+            niche,
+            style,
+            hasSubject: !!loadedSubjectImage,
+            customApiKey: userApiKey,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error('API generate-thumbnail failed');
+        }
+
+        const resData = await response.json();
+        const data = resData.data;
+
+        // Apply generated texts
+        if (headlineInput) headlineInput.value = data.headline;
+        if (sublabelInput) sublabelInput.value = data.sublabel;
+        if (badgeInput) badgeInput.value = data.badgeText;
+        if (aiPromptBox) aiPromptBox.textContent = data.visualPrompt;
+
+        // Apply theme if matched
+        if (data.themePreset && presets[data.themePreset]) {
+          activeTheme = data.themePreset;
+          updateActiveThemeUI();
+        }
+
+        // Load the AI Image synthesized via Mistral prompt
+        if (data.aiImageUrl) {
+          loadAiBackgroundUrl(data.aiImageUrl);
+        } else {
+          canvasAiLoader?.classList.add('hidden');
+          renderCanvas();
+        }
+      } catch (err) {
+        console.error('Error generating AI thumbnail:', err);
+        canvasAiLoader?.classList.add('hidden');
+        // Fallback local render
+        loadAiBackgroundUrl(
+          `https://image.pollinations.ai/prompt/${encodeURIComponent(topic + ' cyberpunk neon cinematic background')}?width=1280&height=720&model=flux&nologo=true`
+        );
+      }
+    });
+
+    // File Upload handling
+    dropZone?.addEventListener('click', () => {
+      imageFileInput?.click();
+    });
+
+    imageFileInput?.addEventListener('change', (e) => {
+      const files = (e.target as HTMLInputElement).files;
+      if (files && files[0]) {
+        handleImageFile(files[0]);
+      }
+    });
+
+    dropZone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-[#0070f3]', 'dark:border-[#50e3c2]');
+    });
+
+    dropZone?.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-[#0070f3]', 'dark:border-[#50e3c2]');
+    });
+
+    dropZone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-[#0070f3]', 'dark:border-[#50e3c2]');
+      if (e.dataTransfer?.files && e.dataTransfer.files[0]) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    function handleImageFile(file: File) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please choose a valid image file (PNG, JPG, WebP)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        loadSubjectFromSource(result, file.name);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Cutout Presets buttons
+    document.querySelectorAll('.preset-cutout-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLElement;
+        const src = target.dataset.presetImg;
+        if (src) {
+          loadSubjectFromSource(src, target.textContent?.trim() || 'Preset');
+        }
+      });
+    });
+
+    // Clear subject
+    document.getElementById('clearSubjectBtn')?.addEventListener('click', () => {
+      loadedSubjectImage = null;
+      if (subjectStatusText) {
+        subjectStatusText.textContent = 'No Image Loaded';
+        subjectStatusText.classList.remove('text-emerald-500');
+      }
+      renderCanvas();
+    });
+
+    // Placement buttons
+    document.querySelectorAll('.subject-pos-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const pos = (e.currentTarget as HTMLElement).dataset.pos as 'left' | 'center' | 'right';
+        if (pos) {
+          subjectPlacement = pos;
+          document.querySelectorAll('.subject-pos-btn').forEach((b) => {
+            b.classList.remove('bg-white', 'dark:bg-[#262626]', 'text-[#171717]', 'dark:text-white', 'font-bold');
+          });
+          (e.currentTarget as HTMLElement).classList.add(
+            'bg-white',
+            'dark:bg-[#262626]',
+            'text-[#171717]',
+            'dark:text-white',
+            'font-bold'
+          );
+          renderCanvas();
+        }
+      });
+    });
+
+    // Flip button
+    document.getElementById('flipSubjectBtn')?.addEventListener('click', () => {
+      subjectFlipped = !subjectFlipped;
+      renderCanvas();
+    });
+
+    // Scale slider
+    scaleSlider?.addEventListener('input', () => {
+      subjectScale = parseInt(scaleSlider.value, 10) / 100;
+      if (scaleValueText) scaleValueText.textContent = `${scaleSlider.value}%`;
+      renderCanvas();
+    });
+
+    // Toggle Glow
+    toggleGlowCheckbox?.addEventListener('change', () => {
+      isGlowEnabled = toggleGlowCheckbox.checked;
+      renderCanvas();
+    });
+
+    // Glow color buttons
+    document.querySelectorAll('.glow-color-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const color = (e.currentTarget as HTMLElement).dataset.glow;
+        if (color) {
+          activeGlowColor = color;
+          document.querySelectorAll('.glow-color-btn').forEach((b) => {
+            (b as HTMLElement).style.border = '2px solid transparent';
+          });
+          (e.currentTarget as HTMLElement).style.border = '2px solid white';
+          if (!isGlowEnabled && toggleGlowCheckbox) {
+            toggleGlowCheckbox.checked = true;
+            isGlowEnabled = true;
+          }
+          renderCanvas();
+        }
+      });
+    });
+
+    // Safe Zone toggle
+    document.getElementById('toggleSafeZoneBtn')?.addEventListener('click', () => {
+      showSafeZone = !showSafeZone;
+      renderCanvas();
+    });
+
+    // Palette theme pills
+    document.querySelectorAll('.palette-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const p = (e.currentTarget as HTMLElement).dataset.preset;
+        if (p && presets[p]) {
+          activeTheme = p;
+          updateActiveThemeUI();
+          renderCanvas();
+        }
+      });
+    });
+
+    function updateActiveThemeUI() {
+      const activeLabel = document.getElementById('activeThemeLabel');
+      if (activeLabel && presets[activeTheme]) {
+        activeLabel.textContent = presets[activeTheme].label;
+      }
+    }
+
+    // Input listeners
+    [headlineInput, sublabelInput, badgeInput].forEach((input) => {
+      input?.addEventListener('input', renderCanvas);
+    });
+
+    // Export PNG
+    document.getElementById('exportPngBtn')?.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `youtube-thumbnail-1280x720-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Copy Prompt
+    document.getElementById('copyAiPromptBtn')?.addEventListener('click', () => {
+      const promptText = aiPromptBox?.textContent?.trim() || '';
+      if (promptText) {
+        navigator.clipboard.writeText(promptText);
+        alert('Prompt copied to clipboard!');
+      }
+    });
+
+    // Initial default render: load avatar preset into canvas
+    loadSubjectFromSource('/assets/cutouts/creator-avatar.svg', 'Creator Preset');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThumbnailStudio);
+  } else {
+    initThumbnailStudio();
+  }
+</script>

@@ -1,0 +1,983 @@
+---
+// GeneratorApp: Main Interactive YouTube Creator Suite with Dark/Light Mode & Background Graphics
+---
+
+<section id="suite" class="relative w-full py-12 md:py-20 border-b border-[#ebebeb] dark:border-[#222222] bg-[#fafafa] dark:bg-[#000000] transition-colors duration-200 overflow-hidden">
+  
+  <!-- Subtle Background Ambient Light Glow & Technical Grid Image for Suite -->
+  <div class="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 flex items-center justify-center">
+    <img src="/assets/bg-glow-mesh.svg" alt="" aria-hidden="true" class="w-full max-w-[1400px] object-cover select-none" />
+  </div>
+
+  <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 z-10">
+    
+    <!-- Eyebrow & Headline -->
+    <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0070f3] dark:bg-[#50e3c2]"></span>
+        <span class="font-mono text-[11px] font-medium text-[#171717] dark:text-[#ededed] uppercase tracking-wider">
+          MISTRAL AI ARCHITECTURE READY
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#171717] dark:text-white">
+        Generate Viral Titles, Descriptions & Thumbnails
+      </h2>
+      <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
+        Everything you need to outrank the algorithm. Enter your topic once, and receive click-scored titles, structured SEO descriptions, and thumbnail prompts in seconds.
+      </p>
+    </div>
+
+    <!-- Category Pill Switcher per DESIGN.md (rounded 64px) with Dark Mode -->
+    <div class="flex items-center justify-center mb-8 overflow-x-auto pb-2 scrollbar-none">
+      <div class="inline-flex p-1 bg-[#f2f2f2] dark:bg-[#141414] rounded-full border border-[#ebebeb] dark:border-[#262626] gap-1 shadow-inner">
+        <button
+          type="button"
+          data-tab="all"
+          class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all cursor-pointer bg-white dark:bg-[#262626] text-[#171717] dark:text-white shadow-whisper"
+        >
+          ⚡ All-in-One Suite
+        </button>
+        <button
+          type="button"
+          data-tab="titles"
+          class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all cursor-pointer text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white"
+        >
+          🏷️ Titles
+        </button>
+        <button
+          type="button"
+          data-tab="descriptions"
+          class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all cursor-pointer text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white"
+        >
+          📝 Descriptions
+        </button>
+        <button
+          type="button"
+          data-tab="thumbnails"
+          class="tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all cursor-pointer text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white"
+        >
+          🖼️ Thumbnail Studio
+        </button>
+      </div>
+    </div>
+
+    <!-- Generator Input Card (Geist Hairline card #ffffff / dark:#0d0d0d, 12px rounded, 1px border) -->
+    <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto mb-12 transition-colors">
+      <form id="generatorForm" class="space-y-4">
+        <!-- Main Topic Input -->
+        <div>
+          <label for="topicInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Video Topic / Core Idea <span class="text-[#ee0000]">*</span>
+          </label>
+          <div class="relative">
+            <input
+              id="topicInput"
+              type="text"
+              required
+              placeholder="e.g. How to Build an AI Agent with Python in 2026"
+              class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-[#ededed] text-sm sm:text-base border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white focus:ring-1 focus:ring-[#171717] dark:focus:ring-white rounded-[6px] px-3.5 py-2.5 transition-all outline-none placeholder:text-[#a1a1a1] dark:placeholder:text-[#666666]"
+            />
+          </div>
+        </div>
+
+        <!-- Options Grid: Niche, Tone, Keywords -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+          <!-- Niche -->
+          <div>
+            <label for="nicheSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+              Niche / Category
+            </label>
+            <select
+              id="nicheSelect"
+              class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-[#ededed] text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
+            >
+              <option value="Tech & Artificial Intelligence">Tech & AI</option>
+              <option value="Coding & Software Development">Coding & Web Dev</option>
+              <option value="Creator Economy & YouTube">Creator Economy</option>
+              <option value="Finance & Investing">Finance & Investing</option>
+              <option value="Gaming & Esports">Gaming</option>
+              <option value="Education & Tutorial">Education & Tutorials</option>
+              <option value="Fitness & Health">Fitness & Health</option>
+              <option value="Vlog & Entertainment">Vlog & Entertainment</option>
+            </select>
+          </div>
+
+          <!-- Tone / Hook Strategy -->
+          <div>
+            <label for="toneSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+              Hook & CTR Style
+            </label>
+            <select
+              id="toneSelect"
+              class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-[#ededed] text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
+            >
+              <option value="Viral & High-CTR">Viral & High-CTR (Curiosity Gap)</option>
+              <option value="Controversial & Contrarian">Controversial & Pattern Interrupt</option>
+              <option value="Step-by-Step & Educational">Step-by-Step Tutorial</option>
+              <option value="Storytelling & Transformation">Storytelling (30-Day Case Study)</option>
+              <option value="Direct & Minimalist">Direct & Punchy</option>
+            </select>
+          </div>
+
+          <!-- Target Audience / Keywords -->
+          <div>
+            <label for="keywordsInput" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+              Keywords (Optional)
+            </label>
+            <input
+              id="keywordsInput"
+              type="text"
+              placeholder="e.g. beginner, mistral, 2026"
+              class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-[#ededed] text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all placeholder:text-[#a1a1a1] dark:placeholder:text-[#666666]"
+            />
+          </div>
+        </div>
+
+        <!-- Quick Topic Suggestion Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-[#8f8f8f] dark:text-[#737373]">
+          <span class="font-mono text-[11px] uppercase">Try:</span>
+          <button type="button" class="quick-topic px-2.5 py-0.5 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed] hover:bg-[#ebebeb] dark:hover:bg-[#262626] transition-colors cursor-pointer">
+            Build AI Agents with Mistral
+          </button>
+          <button type="button" class="quick-topic px-2.5 py-0.5 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed] hover:bg-[#ebebeb] dark:hover:bg-[#262626] transition-colors cursor-pointer">
+            I Tested 50 YouTube Titles
+          </button>
+          <button type="button" class="quick-topic px-2.5 py-0.5 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed] hover:bg-[#ebebeb] dark:hover:bg-[#262626] transition-colors cursor-pointer">
+            Make $1000/mo Content Creation
+          </button>
+          <button type="button" class="quick-topic px-2.5 py-0.5 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed] hover:bg-[#ebebeb] dark:hover:bg-[#262626] transition-colors cursor-pointer">
+            Stop Editing YouTube Videos Like This
+          </button>
+        </div>
+
+        <!-- Action Row -->
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#ebebeb] dark:border-[#222222]">
+          <div class="flex items-center gap-2 text-xs text-[#8f8f8f] dark:text-[#737373]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="currentEngineLabel">Instant Engine Ready (Mistral AI compatible)</span>
+          </div>
+
+          <button
+            id="generateSubmitBtn"
+            type="submit"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-sm font-medium shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+          >
+            <span id="btnIcon">⚡</span>
+            <span id="btnText">Generate Everything Free</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingIndicator" class="hidden text-center py-12 space-y-3">
+      <div class="inline-block w-7 h-7 border-2 border-[#171717] dark:border-white border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1]">
+        Synthesizing High-CTR YouTube Metadata & Thumbnail Prompts...
+      </p>
+    </div>
+
+    <!-- Results Workspace Section -->
+    <div id="resultsContainer" class="space-y-12">
+      
+      <!-- Section 1: Titles Section -->
+      <div id="titlesSection" class="scroll-mt-24 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+          <div>
+            <span class="font-mono text-xs uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold tracking-wider">Module 01</span>
+            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#171717] dark:text-white">
+              Ranked YouTube Titles & CTR Scores
+            </h3>
+          </div>
+          <div class="text-xs text-[#8f8f8f] dark:text-[#737373] flex items-center gap-2 font-mono">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+            Mobile Safe &lt;60 chars recommended
+          </div>
+        </div>
+
+        <div id="titlesList" class="grid grid-cols-1 gap-3">
+          <!-- Populated dynamically with dark mode support -->
+        </div>
+      </div>
+
+      <!-- Section 2: Real-time Live YouTube Mockup Card with Dark/Light Mode -->
+      <div id="previewSection" class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 transition-colors">
+        <div class="flex items-center justify-between mb-4 pb-2 border-b border-[#ebebeb] dark:border-[#222222]">
+          <div class="flex items-center gap-2">
+            <span class="text-red-600 font-bold text-sm tracking-tighter">▶ YouTube</span>
+            <span class="text-xs font-mono uppercase text-[#8f8f8f] dark:text-[#737373]">Live Feed Simulation</span>
+          </div>
+          <span class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] bg-[#0070f3]/10 dark:bg-[#0070f3]/20 px-2 py-0.5 rounded-full">
+            Real-Time Mobile & Desktop Preview
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <!-- Desktop/Tablet Feed Card Mockup -->
+          <div class="bg-[#f9f9f9] dark:bg-[#121212] border border-[#ebebeb] dark:border-[#222222] rounded-lg p-3 space-y-3">
+            <div class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">Desktop Feed Appearance</div>
+            
+            <div class="space-y-2">
+              <!-- Mock Thumbnail Image Container -->
+              <div id="mockThumbnailContainer" class="relative aspect-video w-full rounded-lg overflow-hidden bg-[#171717] flex items-center justify-center text-white border border-[#333]">
+                <div id="mockThumbGraphic" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <span id="mockThumbBadge" class="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#ee0000] text-white px-2 py-0.5 rounded-sm mb-2">
+                    MUST WATCH
+                  </span>
+                  <h4 id="mockThumbText" class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#ffdf00] drop-shadow-md leading-tight">
+                    DON'T DO THIS!
+                  </h4>
+                  <p id="mockThumbSubtext" class="text-xs text-white/90 font-medium mt-1">
+                    The 2026 Blueprint
+                  </p>
+                </div>
+                <span class="absolute bottom-1.5 right-1.5 bg-black/80 text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded">
+                  14:28
+                </span>
+              </div>
+
+              <!-- Video Metadata Row -->
+              <div class="flex gap-2.5 pt-1">
+                <div class="w-8 h-8 rounded-full bg-[#171717] dark:bg-white text-white dark:text-black flex items-center justify-center text-xs font-bold font-mono shrink-0">
+                  AI
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <h5 id="mockVideoTitle" class="text-xs sm:text-sm font-semibold text-[#171717] dark:text-white line-clamp-2 leading-snug">
+                    I Tried YouTube Automation For 30 Days (Here's What Happened)
+                  </h5>
+                  <div class="text-[11px] text-[#8f8f8f] dark:text-[#737373] flex items-center gap-1.5">
+                    <span>Free AI Content Creation</span>
+                    <span>•</span>
+                    <span>142K views</span>
+                    <span>•</span>
+                    <span>2 days ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Search Results Mockup -->
+          <div class="bg-[#f9f9f9] dark:bg-[#121212] border border-[#ebebeb] dark:border-[#222222] rounded-lg p-3 space-y-3">
+            <div class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">Mobile Search Results Appearance</div>
+            
+            <div class="flex gap-3 items-start">
+              <div class="relative w-36 aspect-video rounded-md overflow-hidden bg-[#171717] shrink-0 flex items-center justify-center border border-[#333]">
+                <div id="mockMobileThumbGraphic" class="p-1 text-center">
+                  <span id="mockMobileThumbBadge" class="text-[8px] font-mono font-bold bg-[#ee0000] text-white px-1 py-0.2 rounded-xs">
+                    MUST WATCH
+                  </span>
+                  <div id="mockMobileThumbText" class="text-[10px] font-black uppercase text-[#ffdf00] leading-none mt-1">
+                    DON'T DO THIS!
+                  </div>
+                </div>
+                <span class="absolute bottom-1 right-1 bg-black/80 text-white text-[8px] font-mono px-1 rounded">
+                  14:28
+                </span>
+              </div>
+
+              <div class="min-w-0 space-y-1">
+                <h5 id="mockMobileVideoTitle" class="text-xs font-semibold text-[#171717] dark:text-white line-clamp-2 leading-tight">
+                  I Tried YouTube Automation For 30 Days (Here's What Happened)
+                </h5>
+                <div class="text-[10px] text-[#8f8f8f] dark:text-[#737373]">
+                  Free AI Content Creation • 142K views
+                </div>
+                <p id="mockMobileHook" class="text-[10px] text-[#4d4d4d] dark:text-[#a1a1a1] line-clamp-2 leading-tight hidden sm:block">
+                  Looking to master this topic? In this video, we break down the exact blueprint and actionable steps...
+                </p>
+              </div>
+            </div>
+
+            <!-- Algorithm Insight Box -->
+            <div class="bg-white dark:bg-[#0a0a0a] rounded-md p-2.5 border border-[#ebebeb] dark:border-[#222222] text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1">
+              <span class="font-mono font-medium text-[#171717] dark:text-[#ededed] uppercase block">💡 CTR Optimization Insight</span>
+              <p>
+                Mobile users decide whether to click within <strong>1.5 seconds</strong>. Notice how the front-loaded keyword in your title and the high-contrast yellow thumbnail text align to create irresistible curiosity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Description Section with Dark Mode -->
+      <div id="descriptionsSection" class="scroll-mt-24 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+          <div>
+            <span class="font-mono text-xs uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold tracking-wider">Module 02</span>
+            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#171717] dark:text-white">
+              High-Converting YouTube Description
+            </h3>
+          </div>
+          <button
+            id="copyFullDescriptionBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-medium transition-all cursor-pointer shadow-whisper"
+          >
+            <span>📋</span>
+            <span>Copy Full Description</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Main Description Viewer & Editor (2 Cols) -->
+          <div class="lg:col-span-2 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-6 space-y-4 transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold">
+                  Above-the-Fold Hook (First 2 Lines)
+                </span>
+                <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">Visible before 'Show More'</span>
+              </div>
+              <div id="descHookBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs sm:text-sm text-[#171717] dark:text-[#ededed] font-sans leading-relaxed whitespace-pre-line">
+                <!-- Hook lines populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Chapters / Timestamps -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold">
+                  Timestamps & Chapters
+                </span>
+                <button id="copyTimestampsBtn" type="button" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
+                  Copy Timestamps
+                </button>
+              </div>
+              <div id="descChaptersBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs font-mono text-[#171717] dark:text-[#ededed] space-y-1">
+                <!-- Chapters populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Full Raw Markdown Box -->
+            <div>
+              <label for="descRawArea" class="block text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold mb-1.5">
+                Full Description (Ready to Paste into YouTube Studio)
+              </label>
+              <textarea
+                id="descRawArea"
+                rows="8"
+                class="w-full bg-[#fafafa] dark:bg-[#141414] text-[#171717] dark:text-[#ededed] text-xs font-mono border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-md p-3 outline-none resize-y leading-relaxed"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Tags, SEO, & Hashtags Column -->
+          <div class="space-y-4">
+            <!-- Hashtags Box -->
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 space-y-2.5 transition-colors">
+              <span class="text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold block">
+                Trending Hashtags
+              </span>
+              <div id="hashtagsList" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Key Takeaways -->
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 space-y-2.5 transition-colors">
+              <span class="text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold block">
+                Video Highlights & Bullets
+              </span>
+              <div id="bulletsList" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Algorithm Secret Tip -->
+            <div class="bg-[#fafafa] dark:bg-[#121212] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-4 text-xs text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1.5">
+              <span class="font-mono font-medium text-[#171717] dark:text-[#ededed] uppercase block">🎯 SEO Best Practice</span>
+              <p>
+                YouTube uses your first 200 characters to index your video in Google Search results. Keep your main keyword in line 1!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Thumbnail Studio Section with Dark Mode -->
+      <div id="thumbnailsSection" class="scroll-mt-24 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+          <div>
+            <span class="font-mono text-xs uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold tracking-wider">Module 03</span>
+            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#171717] dark:text-white">
+              Interactive Thumbnail Studio & AI Prompt Builder
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="downloadThumbnailPngBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-medium transition-all cursor-pointer shadow-whisper"
+            >
+              <span>📥</span>
+              <span>Export 1280x720 PNG</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive Canvas / SVG Graphic (7 Cols) -->
+          <div class="lg:col-span-7 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-5 space-y-4 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
+              <span>16:9 Standard YouTube Canvas (1280 x 720)</span>
+              <span id="canvasStatusText" class="text-emerald-600 dark:text-emerald-400">Live Rendered</span>
+            </div>
+
+            <!-- The Visual Thumbnail Canvas Element -->
+            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#ebebeb] dark:border-[#262626] shadow-sm bg-[#121212]">
+              <canvas id="thumbnailCanvas" width="1280" height="720" class="w-full h-full object-contain"></canvas>
+            </div>
+
+            <!-- Live Text Customizer Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+              <div>
+                <label for="thumbTextControl" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Bold Headline
+                </label>
+                <input
+                  id="thumbTextControl"
+                  type="text"
+                  value="DON'T DO THIS!"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs font-semibold text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-1.5 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="thumbSubtextControl" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Sub-label
+                </label>
+                <input
+                  id="thumbSubtextControl"
+                  type="text"
+                  value="The 2026 Blueprint"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-1.5 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="thumbBadgeControl" class="block text-[11px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+                  Sticker Badge
+                </label>
+                <input
+                  id="thumbBadgeControl"
+                  type="text"
+                  value="MUST WATCH"
+                  class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-1.5 outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Color Palette Preset Pills -->
+            <div class="flex items-center gap-2 pt-1 text-xs overflow-x-auto pb-1">
+              <span class="font-mono text-[11px] text-[#8f8f8f] dark:text-[#737373] uppercase shrink-0">Theme:</span>
+              <button type="button" data-preset="dark-yellow" class="thumb-palette-btn px-2 py-0.5 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#121212] text-[#ffdf00] font-mono text-[10px] cursor-pointer shrink-0">
+                Charcoal + Electric Yellow
+              </button>
+              <button type="button" data-preset="neon-cyan" class="thumb-palette-btn px-2 py-0.5 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#051329] text-[#50e3c2] font-mono text-[10px] cursor-pointer shrink-0">
+                Midnight + Cyber Cyan
+              </button>
+              <button type="button" data-preset="crimson" class="thumb-palette-btn px-2 py-0.5 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#220707] text-[#ff4d4d] font-mono text-[10px] cursor-pointer shrink-0">
+                Dark Blood + Crimson
+              </button>
+              <button type="button" data-preset="purple" class="thumb-palette-btn px-2 py-0.5 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#170a2c] text-[#d8ccf1] font-mono text-[10px] cursor-pointer shrink-0">
+                Deep Violet + White
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: AI Image Generation Prompt (5 Cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-3 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono uppercase text-[#171717] dark:text-[#ededed] font-semibold">
+                  AI Image Generator Prompt
+                </span>
+                <button
+                  id="copyPromptBtn"
+                  type="button"
+                  class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer flex items-center gap-1"
+                >
+                  <span>📋</span>
+                  <span>Copy Prompt</span>
+                </button>
+              </div>
+
+              <p class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1]">
+                Engineered for <strong>FLUX, Midjourney v6, or DALL-E 3</strong>. Paste this prompt directly into your favorite image model to generate high-resolution thumbnail background artwork:
+              </p>
+
+              <div id="aiPromptBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs font-mono text-[#171717] dark:text-[#ededed] leading-relaxed select-all">
+                <!-- Prompt populated dynamically -->
+              </div>
+
+              <div class="border-t border-[#ebebeb] dark:border-[#222222] pt-3 text-xs space-y-2">
+                <span class="font-mono text-[11px] uppercase text-[#8f8f8f] dark:text-[#737373] block">Composition Recommendation:</span>
+                <p id="compositionTipBox" class="text-[#4d4d4d] dark:text-[#a1a1a1]">
+                  Keep text under 4 words, placed strictly on the left or top right to avoid YouTube’s bottom-right video duration timestamp badge.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pro Tip Box -->
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-4 text-xs text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1 transition-colors">
+              <span class="font-mono font-medium text-[#171717] dark:text-[#ededed] uppercase block">📸 Creator Tip</span>
+              <p>
+                Export the 1280x720 graphic directly from the canvas, or generate an image with the AI prompt and upload it as your YouTube thumbnail banner!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Client-side Interactive Script -->
+<script>
+  import { generateMockResults, callMistralAI } from '../lib/mistral';
+  import type { SuiteResult } from '../lib/types';
+
+  let currentResults: SuiteResult | null = null;
+  let activeTheme = 'dark-yellow';
+
+  // Palette configs for Canvas drawing
+  const themePresets: Record<string, { bg1: string; bg2: string; textColor: string; badgeBg: string; badgeText: string }> = {
+    'dark-yellow': { bg1: '#121212', bg2: '#1f1f1f', textColor: '#FFDF00', badgeBg: '#EE0000', badgeText: '#FFFFFF' },
+    'neon-cyan': { bg1: '#051329', bg2: '#0b254a', textColor: '#50E3C2', badgeBg: '#0070F3', badgeText: '#FFFFFF' },
+    'crimson': { bg1: '#220707', bg2: '#3d0f0f', textColor: '#FF4D4D', badgeBg: '#FFDF00', badgeText: '#121212' },
+    'purple': { bg1: '#170a2c', bg2: '#2b1452', textColor: '#FFFFFF', badgeBg: '#7928CA', badgeText: '#FFFFFF' },
+  };
+
+  function initApp() {
+    const form = document.getElementById('generatorForm') as HTMLFormElement;
+    const topicInput = document.getElementById('topicInput') as HTMLInputElement;
+    const nicheSelect = document.getElementById('nicheSelect') as HTMLSelectElement;
+    const toneSelect = document.getElementById('toneSelect') as HTMLSelectElement;
+    const keywordsInput = document.getElementById('keywordsInput') as HTMLInputElement;
+    const loadingIndicator = document.getElementById('loadingIndicator');
+
+    // Tab buttons
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLElement;
+        const tab = target.dataset.tab;
+
+        tabBtns.forEach((b) => {
+          b.classList.remove('bg-white', 'dark:bg-[#262626]', 'text-[#171717]', 'dark:text-white', 'shadow-whisper');
+          b.classList.add('text-[#4d4d4d]', 'dark:text-[#a1a1a1]');
+        });
+        target.classList.add('bg-white', 'dark:bg-[#262626]', 'text-[#171717]', 'dark:text-white', 'shadow-whisper');
+        target.classList.remove('text-[#4d4d4d]', 'dark:text-[#a1a1a1]');
+
+        const titlesSec = document.getElementById('titlesSection');
+        const descSec = document.getElementById('descriptionsSection');
+        const thumbSec = document.getElementById('thumbnailsSection');
+
+        if (tab === 'titles') {
+          titlesSec?.scrollIntoView({ behavior: 'smooth' });
+        } else if (tab === 'descriptions') {
+          descSec?.scrollIntoView({ behavior: 'smooth' });
+        } else if (tab === 'thumbnails') {
+          thumbSec?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          document.getElementById('suite')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Quick topic pills
+    document.querySelectorAll('.quick-topic').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (topicInput) {
+          topicInput.value = btn.textContent?.trim() || '';
+          form.dispatchEvent(new Event('submit'));
+        }
+      });
+    });
+
+    function updateApiKeyStatus() {
+      const geminiKey = localStorage.getItem('gemini_api_key');
+      const mistralKey = localStorage.getItem('mistral_api_key');
+      if (geminiKey && geminiKey.trim().length > 0) {
+        if (currentEngineLabel) currentEngineLabel.textContent = 'Connected to Google Gemini 1.5 Flash API';
+      } else if (mistralKey && mistralKey.trim().length > 0) {
+        if (currentEngineLabel) currentEngineLabel.textContent = 'Connected to Mistral AI Live API';
+      } else {
+        if (currentEngineLabel) currentEngineLabel.textContent = 'Instant Creator Engine (Gemini / Mistral API key optional)';
+      }
+    }
+    updateApiKeyStatus();
+    window.addEventListener('api-keys-updated', updateApiKeyStatus);
+
+    // Form submit handler
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const topic = topicInput?.value?.trim();
+      if (!topic) return;
+
+      loadingIndicator?.classList.remove('hidden');
+
+      const options = {
+        topic,
+        niche: nicheSelect?.value,
+        tone: toneSelect?.value,
+        keywords: keywordsInput?.value,
+      };
+
+      const geminiKey = localStorage.getItem('gemini_api_key') || '';
+      const mistralKey = localStorage.getItem('mistral_api_key') || '';
+      const userApiKey = geminiKey || mistralKey || '';
+
+      try {
+        const response = await fetch('/api/generate-metadata', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'all-in-one',
+            topic,
+            niche: options.niche,
+            tone: options.tone,
+            keywords: options.keywords,
+            customApiKey: userApiKey,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`API error: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        const results: SuiteResult = data.data;
+
+        currentResults = results;
+        renderResults(results);
+        showToast(data.savedId ? '✨ Package generated and saved to Neon Database!' : '✨ Package generated!');
+      } catch (err) {
+        console.error('Error generating with backend, using fallback:', err);
+        const fallback = generateMockResults(options);
+        currentResults = fallback;
+        renderResults(fallback);
+      } finally {
+        loadingIndicator?.classList.add('hidden');
+      }
+    });
+
+    // Palette preset buttons
+    document.querySelectorAll('.thumb-palette-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLElement;
+        const preset = target.dataset.preset;
+        if (preset && themePresets[preset]) {
+          activeTheme = preset;
+          redrawThumbnailCanvas();
+        }
+      });
+    });
+
+    // Live canvas inputs
+    const thumbTextControl = document.getElementById('thumbTextControl');
+    const thumbSubtextControl = document.getElementById('thumbSubtextControl');
+    const thumbBadgeControl = document.getElementById('thumbBadgeControl');
+
+    [thumbTextControl, thumbSubtextControl, thumbBadgeControl].forEach((input) => {
+      input?.addEventListener('input', () => {
+        redrawThumbnailCanvas();
+      });
+    });
+
+    // Download Canvas PNG
+    document.getElementById('downloadThumbnailPngBtn')?.addEventListener('click', () => {
+      const canvas = document.getElementById('thumbnailCanvas') as HTMLCanvasElement;
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = `youtube-thumbnail-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Copy buttons
+    document.getElementById('copyFullDescriptionBtn')?.addEventListener('click', () => {
+      const rawArea = document.getElementById('descRawArea') as HTMLTextAreaElement;
+      if (rawArea) {
+        navigator.clipboard.writeText(rawArea.value);
+        showToast('Full description copied to clipboard!');
+      }
+    });
+
+    document.getElementById('copyTimestampsBtn')?.addEventListener('click', () => {
+      if (currentResults) {
+        const text = currentResults.description.chapters.map((c) => `${c.time} - ${c.title}`).join('\n');
+        navigator.clipboard.writeText(text);
+        showToast('Timestamps copied!');
+      }
+    });
+
+    document.getElementById('copyPromptBtn')?.addEventListener('click', () => {
+      const box = document.getElementById('aiPromptBox');
+      if (box && box.textContent) {
+        navigator.clipboard.writeText(box.textContent.trim());
+        showToast('AI prompt copied!');
+      }
+    });
+
+    // Re-render canvas on theme changes if needed
+    window.addEventListener('theme-change', () => {
+      redrawThumbnailCanvas();
+    });
+
+    // Initial render with default topic
+    const initial = generateMockResults({
+      topic: 'How to Build an AI Agent in 2026',
+      niche: 'Tech & Artificial Intelligence',
+      tone: 'Viral & High-CTR',
+    });
+    currentResults = initial;
+    renderResults(initial);
+  }
+
+  function renderResults(res: SuiteResult) {
+    // 1. Render Titles with Dark Mode classes
+    const titlesList = document.getElementById('titlesList');
+    if (titlesList) {
+      titlesList.innerHTML = '';
+      res.titles.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className =
+          'bg-white dark:bg-[#0f0f0f] rounded-lg border border-[#ebebeb] dark:border-[#222222] hover:border-[#171717]/40 dark:hover:border-white/30 p-3.5 sm:p-4 transition-all shadow-whisper flex flex-col sm:flex-row sm:items-center justify-between gap-3 group';
+
+        const isGoodLength = item.charCount <= 60;
+
+        card.innerHTML = `
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-semibold text-[#8f8f8f] dark:text-[#737373]">#0${index + 1}</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed]">
+                ${item.hookType}
+              </span>
+              <span class="text-[11px] font-mono ${isGoodLength ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                ${item.charCount} chars ${isGoodLength ? '✓' : '(aim <60)'}
+              </span>
+            </div>
+            <h4 class="text-sm sm:text-base font-semibold text-[#171717] dark:text-white tracking-tight group-hover:text-[#0070f3] dark:group-hover:text-[#50e3c2] transition-colors">
+              ${item.title}
+            </h4>
+            <p class="text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              ${item.reason}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+            <div class="text-right hidden sm:block">
+              <div class="text-xs font-mono font-bold text-[#171717] dark:text-white">${item.ctrScore}/100</div>
+              <div class="text-[9px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">CTR Potential</div>
+            </div>
+            <button
+              type="button"
+              class="apply-preview-btn px-2.5 py-1 text-xs rounded-[6px] border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-medium transition-colors cursor-pointer"
+              data-title="${item.title.replace(/"/g, '&quot;')}"
+            >
+              Preview
+            </button>
+            <button
+              type="button"
+              class="copy-title-btn px-3 py-1 text-xs rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black font-medium transition-colors cursor-pointer shadow-whisper"
+              data-title="${item.title.replace(/"/g, '&quot;')}"
+            >
+              Copy
+            </button>
+          </div>
+        `;
+
+        titlesList.appendChild(card);
+      });
+
+      // Bind copy and preview handlers
+      document.querySelectorAll('.copy-title-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const title = (e.currentTarget as HTMLElement).dataset.title || '';
+          navigator.clipboard.writeText(title);
+          showToast('Title copied to clipboard!');
+        });
+      });
+
+      document.querySelectorAll('.apply-preview-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const title = (e.currentTarget as HTMLElement).dataset.title || '';
+          updateMockTitle(title);
+          showToast('Updated live YouTube mockup!');
+          document.getElementById('previewSection')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // 2. Render Mock Preview
+    if (res.titles.length > 0) {
+      updateMockTitle(res.titles[0].title);
+    }
+
+    // 3. Render Descriptions
+    const descHookBox = document.getElementById('descHookBox');
+    if (descHookBox) descHookBox.textContent = res.description.hookLines;
+
+    const descChaptersBox = document.getElementById('descChaptersBox');
+    if (descChaptersBox) {
+      descChaptersBox.innerHTML = res.description.chapters
+        .map((c) => `<div><span class="text-[#0070f3] dark:text-[#50e3c2]">${c.time}</span> - <span>${c.title}</span></div>`)
+        .join('');
+    }
+
+    const descRawArea = document.getElementById('descRawArea') as HTMLTextAreaElement;
+    if (descRawArea) descRawArea.value = res.description.rawText;
+
+    const hashtagsList = document.getElementById('hashtagsList');
+    if (hashtagsList) {
+      hashtagsList.innerHTML = res.description.hashtags
+        .map((h) => `<span class="px-2 py-0.5 rounded-full bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2]">${h}</span>`)
+        .join('');
+    }
+
+    const bulletsList = document.getElementById('bulletsList');
+    if (bulletsList) {
+      bulletsList.innerHTML = res.description.bulletPoints
+        .map((b) => `<div class="flex items-start gap-1.5"><span>•</span><span>${b}</span></div>`)
+        .join('');
+    }
+
+    // 4. Render Thumbnail Data
+    const thumbTextControl = document.getElementById('thumbTextControl') as HTMLInputElement;
+    const thumbSubtextControl = document.getElementById('thumbSubtextControl') as HTMLInputElement;
+    const thumbBadgeControl = document.getElementById('thumbBadgeControl') as HTMLInputElement;
+
+    if (thumbTextControl) thumbTextControl.value = res.thumbnail.boldText;
+    if (thumbSubtextControl) thumbSubtextControl.value = res.thumbnail.subText || '';
+    if (thumbBadgeControl) thumbBadgeControl.value = res.thumbnail.badgeText;
+
+    const aiPromptBox = document.getElementById('aiPromptBox');
+    if (aiPromptBox) aiPromptBox.textContent = res.thumbnail.visualPrompt;
+
+    const compositionTipBox = document.getElementById('compositionTipBox');
+    if (compositionTipBox) compositionTipBox.textContent = res.thumbnail.compositionTip;
+
+    redrawThumbnailCanvas();
+  }
+
+  function updateMockTitle(title: string) {
+    const mockVideoTitle = document.getElementById('mockVideoTitle');
+    const mockMobileVideoTitle = document.getElementById('mockMobileVideoTitle');
+    if (mockVideoTitle) mockVideoTitle.textContent = title;
+    if (mockMobileVideoTitle) mockMobileVideoTitle.textContent = title;
+  }
+
+  function redrawThumbnailCanvas() {
+    const canvas = document.getElementById('thumbnailCanvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const thumbTextControl = document.getElementById('thumbTextControl') as HTMLInputElement;
+    const thumbSubtextControl = document.getElementById('thumbSubtextControl') as HTMLInputElement;
+    const thumbBadgeControl = document.getElementById('thumbBadgeControl') as HTMLInputElement;
+
+    const boldText = thumbTextControl?.value || "DON'T DO THIS!";
+    const subText = thumbSubtextControl?.value || 'The 2026 Blueprint';
+    const badgeText = thumbBadgeControl?.value || 'MUST WATCH';
+
+    // Update Mock elements too
+    const mockThumbText = document.getElementById('mockThumbText');
+    const mockThumbSubtext = document.getElementById('mockThumbSubtext');
+    const mockThumbBadge = document.getElementById('mockThumbBadge');
+    const mockMobileThumbText = document.getElementById('mockMobileThumbText');
+    const mockMobileThumbBadge = document.getElementById('mockMobileThumbBadge');
+
+    if (mockThumbText) mockThumbText.textContent = boldText;
+    if (mockThumbSubtext) mockThumbSubtext.textContent = subText;
+    if (mockThumbBadge) mockThumbBadge.textContent = badgeText;
+    if (mockMobileThumbText) mockMobileThumbText.textContent = boldText;
+    if (mockMobileThumbBadge) mockMobileThumbBadge.textContent = badgeText;
+
+    const palette = themePresets[activeTheme] || themePresets['dark-yellow'];
+
+    // 1. Draw Canvas Background Gradient
+    const gradient = ctx.createLinearGradient(0, 0, 1280, 720);
+    gradient.addColorStop(0, palette.bg1);
+    gradient.addColorStop(1, palette.bg2);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    // 2. Draw Decorative Glow Orbs
+    const radGlow = ctx.createRadialGradient(250, 200, 10, 250, 200, 400);
+    radGlow.addColorStop(0, palette.textColor + '25'); // 15% alpha
+    radGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = radGlow;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    // 3. Draw Badge Tag
+    if (badgeText.trim()) {
+      ctx.save();
+      ctx.fillStyle = palette.badgeBg;
+      ctx.beginPath();
+      ctx.roundRect(80, 130, 260, 54, 8);
+      ctx.fill();
+
+      ctx.fillStyle = palette.badgeText;
+      ctx.font = 'bold 24px "Geist Mono", monospace';
+      ctx.fillText(badgeText.toUpperCase(), 105, 166);
+      ctx.restore();
+    }
+
+    // 4. Draw Bold Main Headline
+    ctx.save();
+    ctx.fillStyle = palette.textColor;
+    ctx.font = '900 88px "Geist", Arial, sans-serif';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 6;
+    ctx.fillText(boldText.toUpperCase(), 80, 310);
+    ctx.restore();
+
+    // 5. Draw Subtext
+    if (subText.trim()) {
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 44px "Geist", Arial, sans-serif';
+      ctx.shadowColor = 'rgba(0,0,0,0.7)';
+      ctx.shadowBlur = 12;
+      ctx.fillText(subText, 80, 400);
+      ctx.restore();
+    }
+
+    // 6. Draw Subtle Bottom Watermark
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.font = '500 20px "Geist Mono", monospace';
+    ctx.fillText('freeaicontentcreation.com', 80, 660);
+    ctx.restore();
+  }
+
+  function showToast(msg: string) {
+    const existing = document.getElementById('appToast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.id = 'appToast';
+    toast.className =
+      'fixed bottom-6 right-6 z-50 bg-[#171717] dark:bg-white text-white dark:text-black text-xs font-medium px-4 py-2.5 rounded-full shadow-floating flex items-center gap-2 animate-bounce';
+    toast.innerHTML = `<span>✓</span><span>${msg}</span>`;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.remove();
+    }, 2800);
+  }
+
+  // Initialize on DOM load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+</script>

@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="404 Page Not Found | Free AI Content Creation"
+  description="The page you are looking for could not be found. Explore Free AI Content Creation tools for scripts, titles, descriptions, and thumbnails."
+>
+  <Navbar />
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-16 md:py-24">
+    <div class="max-w-lg w-full text-center space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-3 py-1 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0070f3] dark:bg-[#50e3c2]"></span>
+        Error 404
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#171717] dark:text-white">
+          Page not found
+        </h1>
+        <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved. Jump back to the creator suite below.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="px-5 py-2.5 rounded-lg bg-[#171717] dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/scripts"
+          class="px-5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-white dark:bg-[#121212] text-sm font-medium text-[#171717] dark:text-white hover:border-[#171717] dark:hover:border-[#555555] transition-colors"
+        >
+          Open Script Studio
+        </a>
+      </div>
+
+      <div class="pt-6 border-t border-[#ebebeb] dark:border-[#222222] flex flex-wrap items-center justify-center gap-4 text-xs text-[#4d4d4d] dark:text-[#a1a1a1]">
+        <a href="/titles" class="hover:text-[#171717] dark:hover:text-white transition-colors">Titles &amp; CTR</a>
+        <span>•</span>
+        <a href="/descriptions" class="hover:text-[#171717] dark:hover:text-white transition-colors">Descriptions</a>
+        <span>•</span>
+        <a href="/thumbnails" class="hover:text-[#171717] dark:hover:text-white transition-colors">Thumbnail Studio</a>
+        <span>•</span>
+        <a href="/contact" class="hover:text-[#171717] dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

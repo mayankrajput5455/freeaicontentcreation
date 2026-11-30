@@ -1,0 +1,51 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#000000" />
+  
+  <!-- Ambient Gradients -->
+  <radialGradient id="ogGlow" cx="50%" cy="30%" r="60%">
+    <stop offset="0%" stop-color="#0070F3" stop-opacity="0.35" />
+    <stop offset="50%" stop-color="#7928CA" stop-opacity="0.2" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#ogGlow)" />
+
+  <!-- Subtle Grid -->
+  <pattern id="ogGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222222" stroke-width="0.75" />
+  </pattern>
+  <rect width="1200" height="630" fill="url(#ogGrid)" opacity="0.6" />
+
+  <!-- Accent Circle -->
+  <circle cx="1050" cy="150" r="220" fill="#50E3C2" fill-opacity="0.12" filter="blur(60px)" />
+  <circle cx="150" cy="480" r="240" fill="#7928CA" fill-opacity="0.15" filter="blur(70px)" />
+
+  <!-- Eyebrow Badge -->
+  <rect x="100" y="110" width="380" height="40" rx="20" fill="#111111" stroke="#333333" stroke-width="1.5" />
+  <circle cx="125" cy="130" r="5" fill="#50E3C2" />
+  <text x="145" y="136" font-family="'Geist Mono', monospace" font-size="14" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">BEST FREE AI CONTENT CREATION TOOLS 2026</text>
+
+  <!-- Title -->
+  <text x="100" y="225" font-family="'Geist', Arial, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">Free AI Content Creation</text>
+  <text x="100" y="300" font-family="'Geist', Arial, sans-serif" font-size="44" font-weight="600" fill="#50E3C2" letter-spacing="-1">The Complete YouTube Production Suite</text>
+
+  <!-- Description -->
+  <text x="100" y="380" font-family="'Geist', Arial, sans-serif" font-size="22" font-weight="400" fill="#A1A1A1">Free AI Script Generator • AI Thumbnail Generator for YouTube</text>
+  <text x="100" y="415" font-family="'Geist', Arial, sans-serif" font-size="22" font-weight="400" fill="#A1A1A1">High-CTR Title Generator • SEO Chapter Descriptions • Powered by Mistral AI</text>
+
+  <!-- Feature Pills -->
+  <rect x="100" y="475" width="220" height="46" rx="23" fill="#171717" stroke="#333" />
+  <text x="135" y="504" font-family="'Geist Mono', monospace" font-size="15" fill="#FFFFFF">🎬 Script Generator</text>
+
+  <rect x="340" y="475" width="250" height="46" rx="23" fill="#171717" stroke="#333" />
+  <text x="375" y="504" font-family="'Geist Mono', monospace" font-size="15" fill="#FFFFFF">🖼️ Thumbnail Studio</text>
+
+  <rect x="610" y="475" width="230" height="46" rx="23" fill="#171717" stroke="#333" />
+  <text x="645" y="504" font-family="'Geist Mono', monospace" font-size="15" fill="#FFFFFF">🏷️ Title &amp; CTR Lab</text>
+
+  <rect x="860" y="475" width="240" height="46" rx="23" fill="#171717" stroke="#333" />
+  <text x="895" y="504" font-family="'Geist Mono', monospace" font-size="15" fill="#FFFFFF">📝 SEO Descriptions</text>
+
+  <!-- Footer Link -->
+  <text x="100" y="575" font-family="'Geist Mono', monospace" font-size="18" font-weight="500" fill="#0070F3">https://freeaicontentcreation.com</text>
+  <text x="1000" y="575" font-family="'Geist Mono', monospace" font-size="16" font-weight="500" fill="#666666">100% Free • No Card</text>
+</svg>

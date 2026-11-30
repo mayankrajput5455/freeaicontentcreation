@@ -1,0 +1,113 @@
+---
+// Navbar per DESIGN.md: Multi-Page Navigation with Dark/Light Mode Switcher and AI Engine status
+import ApiKeyModal from './ApiKeyModal.astro';
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-[#e2e4e8] dark:border-[#222222] bg-[#f2f3f5]/85 dark:bg-[#000000]/85 backdrop-blur-md transition-colors duration-200">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <img
+        src="/favicon.svg"
+        alt="Free AI Content Creation"
+        class="w-7 h-7 rounded-[6px] shadow-sm transition-transform group-hover:scale-105 dark:invert"
+      />
+      <span class="text-sm font-semibold tracking-tight text-[#171717] dark:text-white">
+        Free AI Content Creation
+      </span>
+    </a>
+
+    <!-- Center Nav Links for Multi-Page App -->
+    <nav class="hidden md:flex items-center gap-1 text-[13px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+      <a
+        href="/"
+        class={`px-3 py-1.5 rounded-full transition-colors ${currentPath === '/' ? 'text-[#171717] dark:text-white bg-[#ebebeb]/60 dark:bg-[#1f1f1f] font-medium' : 'hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb]/40 dark:hover:bg-[#1a1a1a]'}`}
+      >
+        Home
+      </a>
+      <a
+        href="/scripts"
+        class={`px-3 py-1.5 rounded-full transition-colors flex items-center gap-1 ${currentPath === '/scripts' ? 'text-[#171717] dark:text-white bg-[#ebebeb]/60 dark:bg-[#1f1f1f] font-medium' : 'hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb]/40 dark:hover:bg-[#1a1a1a]'}`}
+      >
+        <span>🎬 Script Studio</span>
+        <span class="text-[9px] font-mono font-medium bg-[#7928ca]/10 dark:bg-[#7928ca]/25 text-[#7928ca] dark:text-[#d8ccf1] px-1.5 py-0.2 rounded-full">New</span>
+      </a>
+      <a
+        href="/titles"
+        class={`px-3 py-1.5 rounded-full transition-colors ${currentPath === '/titles' ? 'text-[#171717] dark:text-white bg-[#ebebeb]/60 dark:bg-[#1f1f1f] font-medium' : 'hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb]/40 dark:hover:bg-[#1a1a1a]'}`}
+      >
+        Titles & CTR
+      </a>
+      <a
+        href="/descriptions"
+        class={`px-3 py-1.5 rounded-full transition-colors ${currentPath === '/descriptions' ? 'text-[#171717] dark:text-white bg-[#ebebeb]/60 dark:bg-[#1f1f1f] font-medium' : 'hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb]/40 dark:hover:bg-[#1a1a1a]'}`}
+      >
+        Descriptions
+      </a>
+      <a
+        href="/thumbnails"
+        class={`px-3 py-1.5 rounded-full transition-colors ${currentPath === '/thumbnails' ? 'text-[#171717] dark:text-white bg-[#ebebeb]/60 dark:bg-[#1f1f1f] font-medium' : 'hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb]/40 dark:hover:bg-[#1a1a1a]'}`}
+      >
+        Thumbnail Studio
+      </a>
+    </nav>
+
+    <!-- Right Controls: Theme Toggle, API Key & CTA -->
+    <div class="flex items-center gap-2">
+      <!-- Dark / Light Mode Toggle Button -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-[6px] text-[#4d4d4d] dark:text-[#ededed] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] hover:border-[#171717]/30 dark:hover:border-white/30 hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] shadow-whisper transition-all cursor-pointer"
+        aria-label="Toggle dark and light mode"
+        title="Toggle dark / light mode"
+      >
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-[#4d4d4d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>
+      </button>
+
+      <!-- Mistral API Key Button -->
+      <button
+        id="apiKeyBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#171717] dark:text-[#ededed] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] hover:border-[#171717]/30 dark:hover:border-white/30 hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] rounded-[6px] shadow-whisper transition-all cursor-pointer"
+        title="Configure your Mistral AI API Key"
+      >
+        <span id="apiKeyStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="apiKeyStatusText" class="font-mono text-[11px]">Mistral AI</span>
+      </button>
+
+      <a
+        href="/scripts"
+        class="hidden sm:inline-flex items-center justify-center text-xs font-medium text-white dark:text-black bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 rounded-full px-3.5 py-1.5 transition-all shadow-sm hover:shadow"
+      >
+        Start Creating
+      </a>
+    </div>
+  </div>
+</header>
+
+<ApiKeyModal />
+
+<script is:inline>
+  const toggleBtn = document.getElementById('themeToggleBtn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: isDark ? 'light' : 'dark' } }));
+    });
+  }
+</script>

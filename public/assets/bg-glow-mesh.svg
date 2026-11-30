@@ -1,0 +1,31 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g filter="url(#blur-glow)" opacity="0.65">
+    <ellipse cx="600" cy="150" rx="450" ry="220" fill="url(#cyan-blue-grad)" />
+    <circle cx="300" cy="280" r="280" fill="url(#violet-pink-grad)" />
+    <circle cx="900" cy="280" r="260" fill="url(#blue-cyan-grad)" />
+    <ellipse cx="600" cy="400" rx="350" ry="180" fill="url(#magenta-glow)" />
+  </g>
+  <defs>
+    <filter id="blur-glow" x="-200" y="-200" width="1600" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="120" result="effect1_foregroundBlur"/>
+    </filter>
+    <radialGradient id="cyan-blue-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 150) rotate(90) scale(220 450)">
+      <stop stop-color="#50E3C2" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#0070F3" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="violet-pink-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 280) scale(280)">
+      <stop stop-color="#7928CA" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#7928CA" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blue-cyan-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 280) scale(260)">
+      <stop stop-color="#00DFD8" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#0070F3" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="magenta-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 400) rotate(90) scale(180 350)">
+      <stop stop-color="#FF0080" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#FF0080" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>

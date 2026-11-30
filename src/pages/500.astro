@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  error?: unknown;
+}
+
+const { error } = Astro.props;
+const devMessage =
+  import.meta.env.DEV && error instanceof Error ? error.message : null;
+---
+
+<Layout
+  title="500 Server Error | Free AI Content Creation"
+  description="Something went wrong on our end. Please try again or return to the Free AI Content Creation home page."
+>
+  <Navbar />
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-16 md:py-24">
+    <div class="max-w-lg w-full text-center space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-3 py-1 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+        Error 500
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#171717] dark:text-white">
+          Something went wrong
+        </h1>
+        <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          An unexpected server error occurred while processing your request. Please refresh the page or try again in a moment.
+        </p>
+      </div>
+
+      {devMessage && (
+        <div class="p-3 rounded-lg border border-red-500/30 bg-red-500/10 text-left text-xs font-mono text-red-600 dark:text-red-400 break-words">
+          {devMessage}
+        </div>
+      )}
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="px-5 py-2.5 rounded-lg bg-[#171717] dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/contact"
+          class="px-5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-white dark:bg-[#121212] text-sm font-medium text-[#171717] dark:text-white hover:border-[#171717] dark:hover:border-[#555555] transition-colors"
+        >
+          Report Issue
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

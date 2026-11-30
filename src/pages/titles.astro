@@ -1,0 +1,381 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import RecentHistory from '../components/RecentHistory.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Free AI Title Generator for YouTube & Live CTR Simulator | Free AI Content Creation"
+  description="Generate viral YouTube titles under 60 characters with our free AI title generator for YouTube. Features algorithmic CTR scoring (0-100) and live mobile & desktop feed preview."
+  keywords="free ai title generator for youtube, ai title generator for youtube, free ai content creation tools 2026, best free ai content creation tools 2026, Free Ai Content Creation"
+>
+  <Navbar />
+  <main class="flex-1">
+    <!-- Breadcrumb Header -->
+    <div class="border-b border-[#ebebeb] dark:border-[#222222] bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md py-4 transition-colors">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2 text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <a href="/" class="hover:text-[#171717] dark:hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#171717] dark:text-white font-medium">Titles & CTR</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-[11px] text-[#0070f3] dark:text-[#50e3c2]">
+          <span class="w-2 h-2 rounded-full bg-[#0070f3] dark:bg-[#50e3c2] animate-pulse"></span>
+          <span>Mobile &lt;60 Chars Guard Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title Studio Workspace -->
+    <section class="relative w-full py-12 md:py-20 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
+      
+      <!-- Subtle Background Ambient Graphic -->
+      <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
+        <img src="/assets/bg-glow-mesh.svg" alt="" aria-hidden="true" class="w-full max-w-[1200px] object-cover select-none" />
+      </div>
+
+      <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 z-10 space-y-10">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
+            <span class="w-2 h-2 rounded-full bg-[#0070f3] dark:bg-[#50e3c2]"></span>
+            <span class="mono-eyebrow text-[#171717] dark:text-white">
+              YOUTUBE CTR OPTIMIZATION LABORATORY
+            </span>
+          </div>
+
+          <h1 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
+            Ranked YouTube Title Generator
+          </h1>
+          
+          <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
+            72% of views happen on mobile where titles over 60 characters get cut off. Generate click-scored, front-loaded title variations and preview them in real time on simulated YouTube feeds.
+          </p>
+        </div>
+
+        <!-- Input Form Card -->
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors">
+          <form id="titlesForm" class="space-y-4">
+            <div>
+              <label for="titleTopicInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+                Video Topic / Main Keyword <span class="text-[#ee0000]">*</span>
+              </label>
+              <input
+                id="titleTopicInput"
+                type="text"
+                required
+                value="How to Build an AI Agent in 2026"
+                placeholder="e.g. Stop Editing YouTube Videos Like This"
+                class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-sm sm:text-base border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3.5 py-2.5 transition-all outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="titleHookSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+                  Hook Style
+                </label>
+                <select
+                  id="titleHookSelect"
+                  class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
+                >
+                  <option value="Viral & High-CTR">Viral & Curiosity Gap (Highest Click Rate)</option>
+                  <option value="Controversial & Contrarian">Controversial & Pattern Interrupt</option>
+                  <option value="Step-by-Step & Educational">High Intent How-To & Tutorial</option>
+                  <option value="Storytelling & Transformation">Storytelling (First-Person Case Study)</option>
+                  <option value="Direct & Minimalist">Direct & Punchy (Under 40 chars)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="titleNicheSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+                  Niche
+                </label>
+                <select
+                  id="titleNicheSelect"
+                  class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
+                >
+                  <option value="Tech & AI">Tech & Artificial Intelligence</option>
+                  <option value="Coding & Web Dev">Coding & Software</option>
+                  <option value="Creator Economy">Creator Economy & Growth</option>
+                  <option value="Finance & Passive Income">Finance & Investing</option>
+                  <option value="Gaming">Gaming & Streaming</option>
+                  <option value="Productivity">Productivity & Education</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#ebebeb] dark:border-[#222222]">
+              <span class="text-xs text-[#8f8f8f] dark:text-[#737373]">
+                Guaranteed mobile length scoring with clickability insights
+              </span>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-sm font-medium shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+              >
+                <span>🏷️</span>
+                <span>Generate Click-Scored Titles</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Title Results List -->
+        <div class="space-y-4 max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
+            <h3 class="text-lg font-semibold text-[#171717] dark:text-white">
+              5 High-Converting Title Variations
+            </h3>
+            <span class="text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
+              Click "Preview" to load into simulator
+            </span>
+          </div>
+
+          <div id="titlesOutputList" class="grid grid-cols-1 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Live YouTube UI Simulator -->
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors space-y-4">
+          <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-red-600 font-bold text-sm">▶ YouTube</span>
+              <span class="text-xs font-mono uppercase text-[#8f8f8f] dark:text-[#737373]">Live Feed Simulation</span>
+            </div>
+            <span class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] bg-[#0070f3]/10 dark:bg-[#0070f3]/20 px-2 py-0.5 rounded-full">
+              Mobile & Desktop Preview
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Desktop Mockup -->
+            <div class="bg-[#f9f9f9] dark:bg-[#121212] border border-[#ebebeb] dark:border-[#222222] rounded-lg p-3 space-y-2">
+              <div class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">Desktop Feed Card</div>
+              
+              <div class="relative aspect-video w-full rounded-md overflow-hidden bg-[#171717] flex items-center justify-center text-white border border-[#333]">
+                <div class="text-center p-3">
+                  <span class="text-[9px] font-mono font-bold uppercase bg-[#ee0000] text-white px-1.5 py-0.5 rounded-xs">
+                    MUST WATCH
+                  </span>
+                  <div class="text-xl font-black uppercase text-[#ffdf00] mt-1">
+                    DON'T DO THIS!
+                  </div>
+                </div>
+                <span class="absolute bottom-1.5 right-1.5 bg-black/80 text-white text-[10px] font-mono px-1 rounded">
+                  12:45
+                </span>
+              </div>
+
+              <div class="flex gap-2.5 pt-1">
+                <div class="w-8 h-8 rounded-full bg-[#171717] dark:bg-white text-white dark:text-black flex items-center justify-center text-xs font-bold font-mono shrink-0">
+                  AI
+                </div>
+                <div class="space-y-0.5 min-w-0">
+                  <h4 id="simDesktopTitle" class="text-xs sm:text-sm font-semibold text-[#171717] dark:text-white line-clamp-2 leading-snug">
+                    I Tried YouTube Automation For 30 Days (Here's What Happened)
+                  </h4>
+                  <div class="text-[10px] text-[#8f8f8f] dark:text-[#737373]">
+                    Free AI Content Creation • 142K views • 2 days ago
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Search Results Mockup -->
+            <div class="bg-[#f9f9f9] dark:bg-[#121212] border border-[#ebebeb] dark:border-[#222222] rounded-lg p-3 space-y-2">
+              <div class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">Mobile Search Appearance</div>
+              
+              <div class="flex gap-3 items-start">
+                <div class="relative w-36 aspect-video rounded-md overflow-hidden bg-[#171717] shrink-0 flex items-center justify-center border border-[#333]">
+                  <div class="text-center p-1">
+                    <span class="text-[8px] font-mono font-bold bg-[#ee0000] text-white px-1 py-0.2 rounded-xs">
+                      MUST WATCH
+                    </span>
+                    <div class="text-[10px] font-black uppercase text-[#ffdf00] mt-0.5">
+                      DON'T DO THIS!
+                    </div>
+                  </div>
+                  <span class="absolute bottom-1 right-1 bg-black/80 text-white text-[8px] font-mono px-1 rounded">
+                    12:45
+                  </span>
+                </div>
+
+                <div class="min-w-0 space-y-1">
+                  <h4 id="simMobileTitle" class="text-xs font-semibold text-[#171717] dark:text-white line-clamp-2 leading-tight">
+                    I Tried YouTube Automation For 30 Days (Here's What Happened)
+                  </h4>
+                  <div class="text-[10px] text-[#8f8f8f] dark:text-[#737373]">
+                    Free AI Content Creation • 142K views
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-[#0a0a0a] rounded p-2 border border-[#ebebeb] dark:border-[#222222] text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+                💡 Notice how the keyword is placed at the front so mobile searchers never see an ellipsis (`...`).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Recent History from Neon PostgreSQL -->
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6">
+      <RecentHistory type="title" title="Recently Generated Titles in Database" />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import { generateMockResults, callMistralAI } from '../lib/mistral';
+
+  function initTitlesPage() {
+    const form = document.getElementById('titlesForm');
+    const topicInput = document.getElementById('titleTopicInput') as HTMLInputElement;
+    const hookSelect = document.getElementById('titleHookSelect') as HTMLSelectElement;
+    const nicheSelect = document.getElementById('titleNicheSelect') as HTMLSelectElement;
+    const outputList = document.getElementById('titlesOutputList');
+    const simDesktopTitle = document.getElementById('simDesktopTitle');
+    const simMobileTitle = document.getElementById('simMobileTitle');
+
+    function renderTitles(titles: any[]) {
+      if (!outputList) return;
+      outputList.innerHTML = '';
+
+      titles.forEach((item, index) => {
+        const isGoodLength = item.charCount <= 60;
+        const card = document.createElement('div');
+        card.className =
+          'bg-white dark:bg-[#0f0f0f] rounded-lg border border-[#ebebeb] dark:border-[#222222] hover:border-[#171717]/40 dark:hover:border-white/30 p-3.5 sm:p-4 transition-all shadow-whisper flex flex-col sm:flex-row sm:items-center justify-between gap-3 group';
+
+        card.innerHTML = `
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-semibold text-[#8f8f8f] dark:text-[#737373]">#0${index + 1}</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed]">
+                ${item.hookType}
+              </span>
+              <span class="text-[11px] font-mono ${isGoodLength ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                ${item.charCount} chars ${isGoodLength ? '✓ (Mobile Safe)' : '(Aim <60)'}
+              </span>
+            </div>
+            <h4 class="text-sm sm:text-base font-semibold text-[#171717] dark:text-white tracking-tight group-hover:text-[#0070f3] dark:group-hover:text-[#50e3c2] transition-colors">
+              ${item.title}
+            </h4>
+            <p class="text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              ${item.reason}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+            <div class="text-right hidden sm:block">
+              <div class="text-xs font-mono font-bold text-[#171717] dark:text-white">${item.ctrScore}/100</div>
+              <div class="text-[9px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">CTR Score</div>
+            </div>
+            <button
+              type="button"
+              class="preview-title-btn px-2.5 py-1 text-xs rounded-[6px] border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-medium transition-colors cursor-pointer"
+              data-title="${item.title.replace(/"/g, '&quot;')}"
+            >
+              Preview
+            </button>
+            <button
+              type="button"
+              class="copy-title-btn px-3 py-1 text-xs rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black font-medium transition-colors cursor-pointer shadow-whisper"
+              data-title="${item.title.replace(/"/g, '&quot;')}"
+            >
+              Copy
+            </button>
+          </div>
+        `;
+
+        outputList.appendChild(card);
+      });
+
+      // Bind handlers
+      document.querySelectorAll('.copy-title-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const t = (e.currentTarget as HTMLElement).dataset.title || '';
+          navigator.clipboard.writeText(t);
+          alert('Title copied to clipboard!');
+        });
+      });
+
+      document.querySelectorAll('.preview-title-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const t = (e.currentTarget as HTMLElement).dataset.title || '';
+          if (simDesktopTitle) simDesktopTitle.textContent = t;
+          if (simMobileTitle) simMobileTitle.textContent = t;
+        });
+      });
+    }
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const topic = topicInput?.value.trim() || 'How to Build an AI Agent in 2026';
+      const geminiKey = localStorage.getItem('gemini_api_key') || '';
+      const mistralKey = localStorage.getItem('mistral_api_key') || '';
+      const userApiKey = geminiKey || mistralKey || '';
+
+      const options = {
+        topic,
+        tone: hookSelect?.value,
+        niche: nicheSelect?.value,
+      };
+
+      try {
+        const response = await fetch('/api/generate-metadata', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'title',
+            topic,
+            tone: options.tone,
+            niche: options.niche,
+            customApiKey: userApiKey,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`API error: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        const res = data.data;
+        renderTitles(res.titles);
+        if (res.titles.length > 0) {
+          if (simDesktopTitle) simDesktopTitle.textContent = res.titles[0].title;
+          if (simMobileTitle) simMobileTitle.textContent = res.titles[0].title;
+        }
+      } catch (err) {
+        console.error('API generate error, using fallback:', err);
+        const fallback = generateMockResults(options);
+        renderTitles(fallback.titles);
+        if (fallback.titles.length > 0) {
+          if (simDesktopTitle) simDesktopTitle.textContent = fallback.titles[0].title;
+          if (simMobileTitle) simMobileTitle.textContent = fallback.titles[0].title;
+        }
+      }
+    });
+
+    // Initial render
+    const initial = generateMockResults({
+      topic: 'How to Build an AI Agent in 2026',
+      niche: 'Tech & AI',
+      tone: 'Viral & High-CTR',
+    });
+    renderTitles(initial.titles);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTitlesPage);
+  } else {
+    initTitlesPage();
+  }
+</script>

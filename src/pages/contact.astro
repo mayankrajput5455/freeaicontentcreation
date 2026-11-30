@@ -1,0 +1,132 @@
+---
+import InfoPageLayout from '../layouts/InfoPageLayout.astro';
+---
+
+<InfoPageLayout
+  title="Contact Us | Free AI Content Creation"
+  description="Get in touch with the Free AI Content Creation team for support, feedback, bug reports, or partnership inquiries."
+  badge="Contact"
+  heading="Contact Us"
+  subtitle="Have a question, feature suggestion, or bug report? Send us a message and we will get back to you as soon as possible."
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="md:col-span-2 p-6 rounded-xl border border-[#ebebeb] dark:border-[#222222] bg-white dark:bg-[#0a0a0a]">
+      <form id="contact-form" class="space-y-4">
+        <div>
+          <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+            Your Name
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            placeholder="Alex Rivera"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-[#fafafa] dark:bg-[#121212] text-sm text-[#171717] dark:text-white placeholder-[#8f8f8f] focus:outline-none focus:border-[#171717] dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+            Email Address
+          </label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-[#fafafa] dark:bg-[#121212] text-sm text-[#171717] dark:text-white placeholder-[#8f8f8f] focus:outline-none focus:border-[#171717] dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+            Topic
+          </label>
+          <select
+            id="contact-subject"
+            name="subject"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-[#fafafa] dark:bg-[#121212] text-sm text-[#171717] dark:text-white focus:outline-none focus:border-[#171717] dark:focus:border-white transition-colors"
+          >
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Feature Request">Feature Request</option>
+            <option value="Bug Report">Bug Report</option>
+            <option value="Privacy & Legal">Privacy &amp; Legal</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            required
+            placeholder="Tell us how we can help..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-[#e2e4e8] dark:border-[#262626] bg-[#fafafa] dark:bg-[#121212] text-sm text-[#171717] dark:text-white placeholder-[#8f8f8f] focus:outline-none focus:border-[#171717] dark:focus:border-white transition-colors resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#171717] dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            Send Message
+          </button>
+          <p id="contact-status" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] hidden" role="status"></p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="space-y-4">
+      <div class="p-5 rounded-xl border border-[#ebebeb] dark:border-[#222222] bg-white dark:bg-[#0a0a0a] space-y-2">
+        <h2 class="text-sm font-semibold text-[#171717] dark:text-white">Direct Email</h2>
+        <p class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1]">
+          Prefer email? Reach us directly at:
+        </p>
+        <a
+          href="mailto:support@freeaicontentcreation.com"
+          class="inline-block text-xs font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline break-all"
+        >
+          support@freeaicontentcreation.com
+        </a>
+      </div>
+
+      <div class="p-5 rounded-xl border border-[#ebebeb] dark:border-[#222222] bg-white dark:bg-[#0a0a0a] space-y-2">
+        <h2 class="text-sm font-semibold text-[#171717] dark:text-white">Helpful Links</h2>
+        <ul class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1.5">
+          <li><a href="/about" class="hover:text-[#171717] dark:hover:text-white transition-colors">About Us</a></li>
+          <li><a href="/privacy-policy" class="hover:text-[#171717] dark:hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-[#171717] dark:hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</InfoPageLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const subject = String(data.get('subject') ?? 'General Inquiry').trim();
+    const message = String(data.get('message') ?? '').trim();
+
+    const mailtoSubject = encodeURIComponent(`[${subject}] Message from ${name}`);
+    const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:support@freeaicontentcreation.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    if (statusEl) {
+      statusEl.textContent = 'Opening your email client with your message pre-filled.';
+      statusEl.classList.remove('hidden');
+    }
+  });
+</script>

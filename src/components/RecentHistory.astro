@@ -1,0 +1,150 @@
+---
+// RecentHistory: Displays recently saved generations from Neon PostgreSQL database
+interface Props {
+  type?: 'script' | 'title' | 'description' | 'thumbnail' | 'all-in-one';
+  title?: string;
+}
+
+const { type, title = 'Recent Saved Creations (Cloud Database)' } = Astro.props;
+---
+
+<section class="w-full max-w-4xl mx-auto py-8">
+  <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-6 transition-colors space-y-4">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <h3 class="text-sm font-semibold text-[#171717] dark:text-white uppercase tracking-wider font-mono">
+          {title}
+        </h3>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] bg-[#0070f3]/10 dark:bg-[#0070f3]/20 px-2 py-0.5 rounded-full">
+          Neon Serverless PostgreSQL
+        </span>
+        <button
+          id="refreshHistoryBtn"
+          type="button"
+          class="text-xs font-mono text-[#8f8f8f] dark:text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
+        >
+          ↻ Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- History List Container -->
+    <div id="historyListContainer" class="space-y-2.5">
+      <div class="text-center py-6 text-xs text-[#8f8f8f] dark:text-[#737373] font-mono">
+        Loading saved records from database...
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ filterType: type }}>
+  async function fetchHistory() {
+    const container = document.getElementById('historyListContainer');
+    if (!container) return;
+
+    try {
+      const url = filterType ? `/api/history?type=${filterType}&limit=6` : '/api/history?limit=6';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Failed to fetch history');
+      const data = await res.json();
+      const items = data.history || [];
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 text-xs text-[#8f8f8f] dark:text-[#737373] font-mono">
+            No saved creations yet in your database. Generate your first video package above!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className =
+          'p-3 rounded-lg bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs transition-colors hover:border-[#171717]/30 dark:hover:border-white/20';
+
+        const date = new Date(item.created_at).toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+
+        const formatBadge = item.format === 'shorts' ? '📱 9:16 Shorts' : '🎬 16:9 Long Video';
+        const typeBadge = item.type.toUpperCase();
+
+        row.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 font-mono text-[10px]">
+              <span class="px-1.5 py-0.5 rounded bg-[#f2f2f2] dark:bg-[#222222] text-[#171717] dark:text-[#ededed] font-medium">
+                ${typeBadge}
+              </span>
+              <span class="text-[#7928ca] dark:text-[#d8ccf1]">
+                ${formatBadge}
+              </span>
+              <span class="text-[#8f8f8f] dark:text-[#737373]">
+                ${date}
+              </span>
+            </div>
+            <div class="font-medium text-[#171717] dark:text-white truncate">
+              ${escapeHtml(item.topic)}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              class="copy-history-topic-btn px-2.5 py-1 text-[11px] rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#1a1a1a] hover:bg-[#f2f2f2] dark:hover:bg-[#252525] text-[#171717] dark:text-[#ededed] font-mono transition-colors cursor-pointer"
+              data-topic="${escapeHtml(item.topic)}"
+            >
+              Copy Topic
+            </button>
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+
+      // Bind copy buttons
+      document.querySelectorAll('.copy-history-topic-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const t = e.currentTarget.dataset.topic || '';
+          navigator.clipboard.writeText(t);
+          alert('Topic copied: ' + t);
+        });
+      });
+    } catch (err) {
+      console.error('History load error:', err);
+      container.innerHTML = `
+        <div class="text-center py-4 text-xs text-amber-600 dark:text-amber-400 font-mono">
+          Unable to connect to database history endpoint.
+        </div>
+      `;
+    }
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  document.getElementById('refreshHistoryBtn')?.addEventListener('click', () => {
+    fetchHistory();
+  });
+
+  // Fetch on mount
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fetchHistory);
+  } else {
+    fetchHistory();
+  }
+</script>

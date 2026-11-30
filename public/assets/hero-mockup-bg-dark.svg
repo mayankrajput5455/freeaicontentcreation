@@ -1,0 +1,26 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dark Mode Studio Mockup Background Pattern -->
+  <defs>
+    <linearGradient id="mockupDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0d0e" />
+      <stop offset="50%" stop-color="#111215" />
+      <stop offset="100%" stop-color="#090a0b" />
+    </linearGradient>
+    <radialGradient id="mockupDarkGlow" cx="80%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#50e3c2" stop-opacity="0.14" />
+      <stop offset="60%" stop-color="#0070f3" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="mockupDarkGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1f232b" stroke-width="0.75" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#mockupDarkGrad)" />
+  <rect width="800" height="450" fill="url(#mockupDarkGlow)" />
+  <rect width="800" height="450" fill="url(#mockupDarkGrid)" opacity="0.7" />
+
+  <!-- Accent Geometry -->
+  <circle cx="120" cy="80" r="130" fill="#7928ca" fill-opacity="0.12" filter="blur(40px)" />
+  <circle cx="680" cy="360" r="140" fill="#50e3c2" fill-opacity="0.1" filter="blur(50px)" />
+</svg>
