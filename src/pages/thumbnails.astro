@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
   keywords="free ai thumbnail generator, free ai thumbnail generator for youtube, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, best free ai content creation tools 2026, Free AI Content Creator"
 >
   <Navbar />
-  <main class="flex-1 pt-28 sm:pt-40 md:pt-48">
+  <main class="flex-1 pt-16 sm:pt-28 md:pt-36 lg:pt-40">
     <section class="relative w-full py-8 md:py-12 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
 
       <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
@@ -37,8 +37,8 @@ import Footer from '../components/Footer.astro';
           </p>
         </div>
 
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto space-y-5 transition-colors">
-          <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-7 max-w-4xl mx-auto space-y-5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <h2 class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
@@ -234,8 +234,8 @@ import Footer from '../components/Footer.astro';
               </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
-              <div class="col-span-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5 pt-1">
+              <div class="sm:col-span-2">
                 <label for="headlineInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
                   Bold Headline <span class="text-amber-500 font-bold">*</span>
                 </label>
@@ -271,7 +271,7 @@ import Footer from '../components/Footer.astro';
                 />
               </div>
 
-              <div>
+              <div class="sm:col-span-2 md:col-span-1">
                 <label for="statPillInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
                   Stat Pill
                 </label>
@@ -345,7 +345,7 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <div class="lg:col-span-5 flex flex-col gap-4 h-full">
-            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-4 transition-colors">
+            <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-5 space-y-4 transition-colors">
               <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
                 <div class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-[#7928ca]"></span>
@@ -356,7 +356,7 @@ import Footer from '../components/Footer.astro';
               </div>
 
               <div id="subjectControlsPanel" class="space-y-3">
-                <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <label class="block text-[10px] font-mono uppercase text-[#8f8f8f] dark:text-[#737373] mb-1">
                       Placement
@@ -403,7 +403,7 @@ import Footer from '../components/Footer.astro';
                   />
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <div class="flex items-center justify-between text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373] mb-1">
                       <span>MOVE X:</span>
@@ -443,25 +443,25 @@ import Footer from '../components/Footer.astro';
                     <span class="text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373]">MrBeast Style</span>
                   </div>
 
-                  <div id="glowColorOptions" class="flex items-center gap-2 pt-1">
-                    <button type="button" data-glow="#50E3C2" class="glow-color-btn w-6 h-6 rounded-full bg-[#50E3C2] border-2 border-white dark:border-[#121212] cursor-pointer shadow-sm"></button>
-                    <button type="button" data-glow="#FFDF00" class="glow-color-btn w-6 h-6 rounded-full bg-[#FFDF00] border-2 border-transparent cursor-pointer shadow-sm"></button>
-                    <button type="button" data-glow="#FF0080" class="glow-color-btn w-6 h-6 rounded-full bg-[#FF0080] border-2 border-transparent cursor-pointer shadow-sm"></button>
-                    <button type="button" data-glow="#FFFFFF" class="glow-color-btn w-6 h-6 rounded-full bg-[#FFFFFF] border-2 border-transparent cursor-pointer shadow-sm"></button>
-                    <button type="button" data-glow="#0070F3" class="glow-color-btn w-6 h-6 rounded-full bg-[#0070F3] border-2 border-transparent cursor-pointer shadow-sm"></button>
+                  <div id="glowColorOptions" class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-glow="#50E3C2" class="glow-color-btn w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-[#50E3C2] border-2 border-white dark:border-[#121212] cursor-pointer shadow-sm" aria-label="Cyber cyan rim glow"></button>
+                    <button type="button" data-glow="#FFDF00" class="glow-color-btn w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-[#FFDF00] border-2 border-transparent cursor-pointer shadow-sm" aria-label="Electric yellow rim glow"></button>
+                    <button type="button" data-glow="#FF0080" class="glow-color-btn w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-[#FF0080] border-2 border-transparent cursor-pointer shadow-sm" aria-label="Neon pink rim glow"></button>
+                    <button type="button" data-glow="#FFFFFF" class="glow-color-btn w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-[#FFFFFF] border-2 border-transparent cursor-pointer shadow-sm" aria-label="White rim glow"></button>
+                    <button type="button" data-glow="#0070F3" class="glow-color-btn w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-[#0070F3] border-2 border-transparent cursor-pointer shadow-sm" aria-label="Electric blue rim glow"></button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="flex-1 flex flex-col bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-2.5 transition-colors">
-              <div class="flex items-center justify-between text-[11px] font-mono">
+            <div class="flex-1 flex flex-col bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-5 space-y-2.5 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                 <span class="text-[#8f8f8f] dark:text-[#737373]">Engineered AI Visual Prompt:</span>
                 <button id="copyAiPromptBtn" type="button" class="text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
                   Copy Prompt
                 </button>
               </div>
-              <div id="aiPromptBox" class="flex-1 bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-[11px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed select-all"></div>
+              <div id="aiPromptBox" class="flex-1 bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-[11px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed select-all break-words"></div>
             </div>
           </div>
         </div>

@@ -16,7 +16,7 @@ const { type, title = 'Personal Saved History' } = Astro.props;
           {title}
         </h3>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
         <span id="recentHistoryOwnerBadge" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] bg-[#0070f3]/10 dark:bg-[#0070f3]/20 px-2 py-0.5 rounded-full">
           Personal Vault
         </span>
@@ -129,7 +129,7 @@ const { type, title = 'Personal Saved History' } = Astro.props;
 
         row.innerHTML = `
           <div class="space-y-1 min-w-0">
-            <div class="flex items-center gap-2 font-mono text-[10px]">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[10px]">
               <span class="px-1.5 py-0.5 rounded bg-[#f2f2f2] dark:bg-[#222222] text-[#171717] dark:text-[#ededed] font-medium">
                 ${escapeHtml(typeBadge)}
               </span>

@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
   keywords="free ai description generator for youtube, ai description generator for youtube, free ai content creation tools, best free ai content creation tools 2026, Free AI Content Creator"
 >
   <Navbar />
-  <main class="flex-1 pt-28 sm:pt-40 md:pt-48">
+  <main class="flex-1 pt-16 sm:pt-28 md:pt-36 lg:pt-40">
     <section class="relative w-full py-8 md:py-12 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
 
       <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
@@ -37,7 +37,7 @@ import Footer from '../components/Footer.astro';
           </p>
         </div>
 
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors">
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-7 max-w-4xl mx-auto transition-colors">
           <form id="descStudioForm" class="space-y-4">
             <div>
               <label for="descTopicInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
@@ -109,17 +109,17 @@ import Footer from '../components/Footer.astro';
         </div>
 
         <div id="descResultsWrapper" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
-          <div class="lg:col-span-2 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
+          <div class="lg:col-span-2 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-5 space-y-4 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
               <span class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
                 Above-the-Fold Hook (First 2 Lines)
               </span>
               <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Above 'Show More'</span>
             </div>
-            <div id="hookDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs sm:text-sm text-[#171717] dark:text-[#ededed] font-sans leading-relaxed whitespace-pre-line">
+            <div id="hookDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs sm:text-sm text-[#171717] dark:text-[#ededed] font-sans leading-relaxed whitespace-pre-line break-words">
             </div>
 
-            <div class="flex items-center justify-between pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <span class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
                 Timestamps & Video Chapters
               </span>
@@ -127,11 +127,11 @@ import Footer from '../components/Footer.astro';
                 Copy Chapters Only
               </button>
             </div>
-            <div id="chaptersDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs font-mono text-[#171717] dark:text-[#ededed] space-y-1">
+            <div id="chaptersDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs font-mono text-[#171717] dark:text-[#ededed] space-y-1 break-words">
             </div>
 
             <div class="space-y-1.5 pt-1">
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
                   Complete Formatted Description
                 </span>

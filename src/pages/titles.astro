@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
   keywords="free ai title generator for youtube, ai title generator for youtube, free ai content creation tools 2026, best free ai content creation tools 2026, Free AI Content Creator"
 >
   <Navbar />
-  <main class="flex-1 pt-28 sm:pt-40 md:pt-48">
+  <main class="flex-1 pt-16 sm:pt-28 md:pt-36 lg:pt-40">
     <section class="relative w-full py-8 md:py-12 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
 
       <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
@@ -37,7 +37,7 @@ import Footer from '../components/Footer.astro';
           </p>
         </div>
 
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors">
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-7 max-w-4xl mx-auto transition-colors">
           <form id="titlesForm" class="space-y-4">
             <div>
               <label for="titleTopicInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
@@ -112,8 +112,8 @@ import Footer from '../components/Footer.astro';
 
         <div id="titlesResultsWrapper" class="hidden space-y-8">
         <div class="space-y-4 max-w-4xl mx-auto">
-          <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
-            <h3 class="text-lg font-semibold text-[#171717] dark:text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
+            <h3 class="text-base sm:text-lg font-semibold text-[#171717] dark:text-white">
               5 High-Converting Title Variations
             </h3>
             <span class="text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
@@ -125,8 +125,8 @@ import Footer from '../components/Footer.astro';
           </div>
         </div>
 
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors space-y-4">
-          <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-3">
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 sm:p-7 max-w-4xl mx-auto transition-colors space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebebeb] dark:border-[#222222] pb-3">
             <div class="flex items-center gap-2">
               <span class="text-red-600 font-bold text-sm">▶ YouTube</span>
               <span class="text-xs font-mono uppercase text-[#8f8f8f] dark:text-[#737373]">Live Feed Simulation</span>
@@ -172,8 +172,8 @@ import Footer from '../components/Footer.astro';
             <div class="bg-[#f9f9f9] dark:bg-[#121212] border border-[#ebebeb] dark:border-[#222222] rounded-lg p-3 space-y-2">
               <div class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">Mobile Search Appearance</div>
 
-              <div class="flex gap-3 items-start">
-                <div class="relative w-36 aspect-video rounded-md overflow-hidden bg-[#171717] shrink-0 flex items-center justify-center border border-[#333]">
+              <div class="flex gap-2.5 sm:gap-3 items-start">
+                <div class="relative w-28 sm:w-36 aspect-video rounded-md overflow-hidden bg-[#171717] shrink-0 flex items-center justify-center border border-[#333]">
                   <div class="text-center p-1">
                     <span class="text-[8px] font-mono font-bold bg-[#ee0000] text-white px-1 py-0.2 rounded-xs">
                       MUST WATCH
@@ -240,7 +240,7 @@ import Footer from '../components/Footer.astro';
 
         card.innerHTML = `
           <div class="space-y-1.5 min-w-0 flex-1">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-[#8f8f8f] dark:text-[#737373]">#0${index + 1}</span>
               <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#171717] dark:text-[#ededed]">
                 ${item.hookType}
@@ -249,7 +249,7 @@ import Footer from '../components/Footer.astro';
                 ${item.charCount} chars ${isGoodLength ? '✓ (Mobile Safe)' : '(Aim <60)'}
               </span>
             </div>
-            <h4 class="text-sm sm:text-base font-semibold text-[#171717] dark:text-white tracking-tight group-hover:text-[#0070f3] dark:group-hover:text-[#50e3c2] transition-colors">
+            <h4 class="text-sm sm:text-base font-semibold text-[#171717] dark:text-white tracking-tight group-hover:text-[#0070f3] dark:group-hover:text-[#50e3c2] transition-colors break-words">
               ${item.title}
             </h4>
             <p class="text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
@@ -257,25 +257,27 @@ import Footer from '../components/Footer.astro';
             </p>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
-            <div class="text-right hidden sm:block">
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-[#ebebeb] dark:border-[#222222]">
+            <div class="flex items-center gap-1.5 sm:block sm:text-right">
               <div class="text-xs font-mono font-bold text-[#171717] dark:text-white">${item.ctrScore}/100</div>
               <div class="text-[9px] font-mono text-[#8f8f8f] dark:text-[#737373] uppercase">CTR Score</div>
             </div>
-            <button
-              type="button"
-              class="preview-title-btn px-2.5 py-1 text-xs rounded-[6px] border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-medium transition-colors cursor-pointer"
-              data-title="${item.title.replace(/"/g, '&quot;')}"
-            >
-              Preview
-            </button>
-            <button
-              type="button"
-              class="copy-title-btn px-3 py-1 text-xs rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black font-medium transition-colors cursor-pointer shadow-whisper"
-              data-title="${item.title.replace(/"/g, '&quot;')}"
-            >
-              Copy
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="preview-title-btn px-2.5 py-1 text-xs rounded-[6px] border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#ebebeb] dark:hover:bg-[#1f1f1f] text-[#171717] dark:text-[#ededed] font-medium transition-colors cursor-pointer"
+                data-title="${item.title.replace(/"/g, '&quot;')}"
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                class="copy-title-btn px-3 py-1 text-xs rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black font-medium transition-colors cursor-pointer shadow-whisper"
+                data-title="${item.title.replace(/"/g, '&quot;')}"
+              >
+                Copy
+              </button>
+            </div>
           </div>
         `;
 
