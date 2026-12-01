@@ -1,16 +1,18 @@
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import type { AstroCookies } from 'astro';
+import { getServerEnv } from './env';
 
 const SESSION_COOKIE_NAME = 'creator_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
 
 function getSessionSecret(): string {
-  if (process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 16) {
-    return process.env.AUTH_SECRET;
+  const explicitSecret = getServerEnv('AUTH_SECRET');
+  if (explicitSecret && explicitSecret.length >= 16) {
+    return explicitSecret;
   }
   const seed =
-    process.env.DATABASE_URL ||
-    'freeaicontentcreation-creator-session-secret-2026';
+    getServerEnv('DATABASE_URL') ||
+    'freeaicontentcreator-creator-session-secret-2026';
   return createHash('sha256').update(seed).digest('hex');
 }
 

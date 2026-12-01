@@ -3,8 +3,8 @@ import InfoPageLayout from '../layouts/InfoPageLayout.astro';
 ---
 
 <InfoPageLayout
-  title="Contact Us | Free AI Content Creation"
-  description="Get in touch with the Free AI Content Creation team for support, feedback, bug reports, or partnership inquiries."
+  title="Contact Us | Free AI Content Creator"
+  description="Get in touch with the Free AI Content Creator team for support, feedback, bug reports, or partnership inquiries."
   badge="Contact"
   heading="Contact Us"
   subtitle="Have a question, feature suggestion, or bug report? Send us a message and we will get back to you as soon as possible."
@@ -89,10 +89,10 @@ import InfoPageLayout from '../layouts/InfoPageLayout.astro';
           Prefer email? Reach us directly at:
         </p>
         <a
-          href="mailto:support@freeaicontentcreation.com"
+          href="mailto:support@freeaicontentcreator.com"
           class="inline-block text-xs font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline break-all"
         >
-          support@freeaicontentcreation.com
+          support@freeaicontentcreator.com
         </a>
       </div>
 
@@ -123,7 +123,7 @@ import InfoPageLayout from '../layouts/InfoPageLayout.astro';
 
     const mailtoSubject = encodeURIComponent(`[${subject}] Message from ${name}`);
     const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:support@freeaicontentcreation.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    window.location.href = `mailto:support@freeaicontentcreator.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     if (statusEl) {
       statusEl.textContent = 'Opening your email client with your message pre-filled.';

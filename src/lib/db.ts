@@ -1,10 +1,13 @@
 import { neon } from '@neondatabase/serverless';
+import { getServerEnv } from './env';
 
-const databaseUrl =
-  process.env.DATABASE_URL ||
+const FALLBACK_DATABASE_URL =
   'postgresql://neondb_owner:npg_igYOFcuh4l7x@ep-sparkling-pine-ay4nt8sr.c-5.us-east-2.aws.neon.tech/neondb?sslmode=require';
 
-const sql = neon(databaseUrl);
+function getSql() {
+  const databaseUrl = getServerEnv('DATABASE_URL') || FALLBACK_DATABASE_URL;
+  return neon(databaseUrl);
+}
 
 interface SavedGeneration {
   id: number;
@@ -27,12 +30,24 @@ let schemaReadyPromise: Promise<void> | null = null;
 
 async function ensureDatabaseSchema(): Promise<void> {
   if (!schemaReadyPromise) {
+    const sql = getSql();
     schemaReadyPromise = (async () => {
       await sql`
         CREATE TABLE IF NOT EXISTS creator_accounts (
           id SERIAL PRIMARY KEY,
           username VARCHAR(64) UNIQUE NOT NULL,
           password_hash TEXT NOT NULL,
+          created_at TIMESTAMPTZ DEFAULT NOW()
+        );
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS generations (
+          id SERIAL PRIMARY KEY,
+          username VARCHAR(64),
+          type VARCHAR(50) NOT NULL,
+          format VARCHAR(20) DEFAULT 'long',
+          topic TEXT NOT NULL,
+          payload JSONB NOT NULL,
           created_at TIMESTAMPTZ DEFAULT NOW()
         );
       `;
@@ -54,6 +69,7 @@ async function ensureDatabaseSchema(): Promise<void> {
 
 export async function getCreatorAccount(username: string): Promise<CreatorAccount | null> {
   await ensureDatabaseSchema();
+  const sql = getSql();
   const rows = await sql`
     SELECT id, username, password_hash, created_at
     FROM creator_accounts
@@ -68,6 +84,7 @@ export async function createCreatorAccount(
   passwordHash: string
 ): Promise<{ id: number; username: string }> {
   await ensureDatabaseSchema();
+  const sql = getSql();
   const rows = await sql`
     INSERT INTO creator_accounts (username, password_hash)
     VALUES (${username}, ${passwordHash})
@@ -85,6 +102,7 @@ export async function saveGeneration(
 ): Promise<number | null> {
   try {
     await ensureDatabaseSchema();
+    const sql = getSql();
     const rows = await sql`
       INSERT INTO generations (username, type, format, topic, payload)
       VALUES (${username || null}, ${type}, ${format}, ${topic}, ${JSON.stringify(payload)})
@@ -108,6 +126,7 @@ export async function getRecentGenerations(
       return [];
     }
 
+    const sql = getSql();
     if (type) {
       const rows = await sql`
         SELECT id, username, type, format, topic, payload, created_at
@@ -139,6 +158,7 @@ export async function deleteUserGeneration(
 ): Promise<boolean> {
   try {
     await ensureDatabaseSchema();
+    const sql = getSql();
     const rows = await sql`
       DELETE FROM generations
       WHERE id = ${id} AND username = ${username}

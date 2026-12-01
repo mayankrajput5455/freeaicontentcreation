@@ -183,7 +183,7 @@ ${parsed.description?.summary || ''}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES:
-• Free Creator Suite: https://freeaicontentcreation.com
+• Free Creator Suite: https://freeaicontentcreator.com
 
 ${parsed.description?.cta || ''}
 ${(parsed.description?.hashtags || []).join(' ')}`;
@@ -302,7 +302,7 @@ ${parsed.description?.summary || ''}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES:
-• Free Creator Suite: https://freeaicontentcreation.com
+• Free Creator Suite: https://freeaicontentcreator.com
 
 ${parsed.description?.cta || ''}
 ${(parsed.description?.hashtags || []).join(' ')}`;

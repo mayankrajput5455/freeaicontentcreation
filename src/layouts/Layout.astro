@@ -12,14 +12,14 @@ interface Props {
 }
 
 const {
-  title = "Free AI Content Creation | Best Free AI Content Creation Tools 2026",
-  description = "Free AI Content Creation is the complete suite for creators in 2026. Use our free AI script generator for video, AI thumbnail generator for YouTube, title generator, and description generator powered by Mistral AI.",
+  title = "Free AI Content Creator | Best Free AI Content Creation Tools 2026",
+  description = "Free AI Content Creator is the complete suite for creators in 2026. Use our free AI script generator for video, AI thumbnail generator for YouTube, title generator, and description generator powered by Mistral AI.",
   canonicalPath = Astro.url.pathname,
   ogType = "website",
-  keywords = "Free Ai Content Creation, free ai content creation, free ai content creation tools, best free ai content creation tools 2026, free ai content creation tools 2026, free ai script generator, free ai script generator for video, script generator, script generator tool, ai script generator, ai script generator tool, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, free ai thumbnail generator, free ai thumbnail generator for youtube, free ai title generator for youtube, ai title generator for youtube, free ai description generator for youtube, ai description generator for youtube",
+  keywords = "Free AI Content Creator, free ai content creator, free ai content creator tools, best free ai content creation tools 2026, free ai content creation tools 2026, free ai script generator, free ai script generator for video, script generator, script generator tool, ai script generator, ai script generator tool, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, free ai thumbnail generator, free ai thumbnail generator for youtube, free ai title generator for youtube, ai title generator for youtube, free ai description generator for youtube, ai description generator for youtube",
 } = Astro.props;
 
-const siteUrl = "https://freeaicontentcreation.com";
+const siteUrl = "https://freeaicontentcreator.com";
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
 const ogImageUrl = `${siteUrl}/assets/og-image.svg`;
 
@@ -40,27 +40,27 @@ try {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Free Ai Content Creation" />
+    <meta name="apple-mobile-web-app-title" content="Free AI Content Creator" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Free AI Content Creation" />
+    <meta name="author" content="Free AI Content Creator" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Free AI Content Creation" />
+    <meta property="og:site_name" content="Free AI Content Creator" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Free AI Content Creation - The #1 YouTube Production & Optimization Suite" />
+    <meta property="og:image:alt" content="Free AI Content Creator - The #1 YouTube Production & Optimization Suite" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -68,7 +68,7 @@ try {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:creator" content="@freeaicontent" />
+    <meta name="twitter:creator" content="@freeaicontentcreator" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,20 +82,20 @@ try {
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://freeaicontentcreation.com/#website",
-          "url": "https://freeaicontentcreation.com",
-          "name": "Free AI Content Creation",
+          "@id": "https://freeaicontentcreator.com/#website",
+          "url": "https://freeaicontentcreator.com",
+          "name": "Free AI Content Creator",
           "description": "The best free AI content creation tools 2026: AI script generator, thumbnail generator for YouTube, title generator, and description generator.",
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://freeaicontentcreation.com/scripts?topic={search_term_string}",
+            "target": "https://freeaicontentcreator.com/scripts?topic={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://freeaicontentcreation.com/#software",
-          "name": "Free AI Content Creation Suite",
+          "@id": "https://freeaicontentcreator.com/#software",
+          "name": "Free AI Content Creator Suite",
           "applicationCategory": "MultimediaApplication",
           "operatingSystem": "All (Web Browser)",
           "offers": {
@@ -114,12 +114,12 @@ try {
         },
         {
           "@type": "Organization",
-          "@id": "https://freeaicontentcreation.com/#organization",
-          "name": "Free AI Content Creation",
-          "url": "https://freeaicontentcreation.com",
-          "logo": "https://freeaicontentcreation.com/favicon.svg",
+          "@id": "https://freeaicontentcreator.com/#organization",
+          "name": "Free AI Content Creator",
+          "url": "https://freeaicontentcreator.com",
+          "logo": "https://freeaicontentcreator.com/favicon.svg",
           "sameAs": [
-            "https://twitter.com/freeaicontent"
+            "https://twitter.com/freeaicontentcreator"
           ]
         }
       ]

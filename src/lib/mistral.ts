@@ -74,7 +74,7 @@ export function generateMockResults(options: GenerationOptions): SuiteResult {
 
   const summary = `In this comprehensive guide on ${topic}, we dissect the proven strategies, real-world case studies, and practical workflows that top creators and professionals use. Whether you are just getting started or scaling to the next level, this video gives you an unfair advantage.`;
 
-  const cta = `🔔 Subscribe to Free AI Content Creation for weekly creator guides!\n👍 If this video helped you, smash the like button and share it with a friend.\n💬 Leave a comment below: What is your biggest challenge with ${topic}?`;
+  const cta = `🔔 Subscribe to Free AI Content Creator for weekly creator guides!\n👍 If this video helped you, smash the like button and share it with a friend.\n💬 Leave a comment below: What is your biggest challenge with ${topic}?`;
 
   const cleanTag = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
   const hashtags = [
@@ -101,8 +101,8 @@ ${summary}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES & COMMUNITY:
-• Free Creator Suite: https://freeaicontentcreation.com
-• Join the Community: https://freeaicontentcreation.com/community
+• Free Creator Suite: https://freeaicontentcreator.com
+• Join the Community: https://freeaicontentcreator.com/community
 
 ${cta}
 
@@ -176,7 +176,7 @@ export function generateMockScriptPackage(
         visualDirection:
           'Side-by-side screen capture showing the exact free tool interface. Clean highlighted yellow arrow pointing at the core toggle.',
         audioNarration:
-          `Step one: Go to Free AI Content Creation. Step two: Plug in your concept for ${topic}. In literally four seconds, it crafts your hook, ranking metadata, and clickable thumbnail framing.`,
+          `Step one: Go to Free AI Content Creator. Step two: Plug in your concept for ${topic}. In literally four seconds, it crafts your hook, ranking metadata, and clickable thumbnail framing.`,
         soundEffect: '✨ Subtle mouse click + high-tech chime',
       },
       {
@@ -215,11 +215,11 @@ export function generateMockScriptPackage(
       chapters: [],
       summary: `Quick actionable YouTube Short showing the exact blueprint for ${topic}.`,
       bulletPoints: ['Why 90% fail at this in 2026', 'The exact 4-second fix', 'Free tool walkthrough'],
-      cta: '👉 Subscribe @FreeAIContentCreation for daily viral creator secrets!',
+      cta: '👉 Subscribe @FreeAIContentCreator for daily viral creator secrets!',
       hashtags: ['#shorts', '#viral', '#youtubeautomation', '#contentcreator', '#2026'],
       rawText: `The #1 mistake with ${topic} and the secret framework to fix it in 60 seconds! ⚡
 
-👉 Full tools & guides: https://freeaicontentcreation.com
+👉 Full tools & guides: https://freeaicontentcreator.com
 
 Subscribe for daily creator secrets!
 #shorts #viral #contentcreator #aitools #youtube`,
@@ -297,7 +297,7 @@ Subscribe for daily creator secrets!
       visualDirection:
         'Host back on camera. End-screen template cards appear on top-right pointing to the next playlist. Animated subscribe button.',
       audioNarration:
-        'You now have the full playbook. To automate this whole process in under thirty seconds, head over to freeaicontentcreation.com. Don’t forget to check the next video on your screen right now to double your watch time!',
+        'You now have the full playbook. To automate this whole process in under thirty seconds, head over to freeaicontentcreator.com. Don’t forget to check the next video on your screen right now to double your watch time!',
       soundEffect: '🎵 Upbeat modern lo-fi outro music fade-in',
     },
   ];
@@ -352,9 +352,9 @@ In this video, we dissect the complete system, from foundational setup to advanc
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES & FREE SUITE:
-• Free Creator Suite: https://freeaicontentcreation.com
+• Free Creator Suite: https://freeaicontentcreator.com
 
-🔔 Subscribe to Free AI Content Creation for weekly creator guides!
+🔔 Subscribe to Free AI Content Creator for weekly creator guides!
 #YouTubeGrowth #ContentCreation #Algorithm2026 #VideoStrategy`,
   };
 
@@ -477,7 +477,7 @@ Do not include any text outside the JSON object.`;
 ${chaptersFormatted ? `━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ TIMESTAMPS:\n${chaptersFormatted}\n` : ''}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES:
-• Free Creator Suite: https://freeaicontentcreation.com
+• Free Creator Suite: https://freeaicontentcreator.com
 
 ${parsed.description.cta || ''}
 ${(parsed.description.hashtags || []).join(' ')}`;
@@ -605,7 +605,7 @@ ${parsed.description.summary || ''}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🔗 RESOURCES & COMMUNITY:
-• Free Creator Suite: https://freeaicontentcreation.com
+• Free Creator Suite: https://freeaicontentcreator.com
 
 ${parsed.description.cta || ''}
 

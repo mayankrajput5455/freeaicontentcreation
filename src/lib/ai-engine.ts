@@ -1,10 +1,10 @@
-import fs from 'node:fs';
 import type {
   GenerationOptions,
   FullScriptPackage,
   VideoFormat,
   SuiteResult,
 } from './types';
+import { getServerEnv } from './env';
 import {
   callGeminiScriptPackage,
   callGeminiMetadata,
@@ -14,27 +14,7 @@ import {
 import { callMistralAIScriptPackage, callMistralAI, generateMockScriptPackage, generateMockResults } from './mistral';
 
 function getEnvVar(key: string): string {
-  try {
-    if (typeof import.meta !== 'undefined' && (import.meta as any).env?.[key]) {
-      return (import.meta as any).env[key];
-    }
-  } catch {}
-
-  if (typeof process !== 'undefined' && process.env?.[key]) {
-    return process.env[key]!;
-  }
-
-  try {
-    if (fs.existsSync('.env')) {
-      const content = fs.readFileSync('.env', 'utf-8');
-      const match = content.match(new RegExp(`^${key}=(.*)$`, 'm'));
-      if (match && match[1]) {
-        return match[1].trim();
-      }
-    }
-  } catch {}
-
-  return '';
+  return getServerEnv(key);
 }
 
 export async function generateScriptWithAI(

@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./public/favicon.svg" alt="Free AI Content Creation Logo" width="64" height="64" />
-  <h1>Free AI Content Creation</h1>
+  <img src="./public/favicon.svg" alt="Free AI Content Creator Logo" width="64" height="64" />
+  <h1>Free AI Content Creator</h1>
   <p>
     <strong>A full-stack AI YouTube production &amp; optimization suite built with Astro, Tailwind CSS v4, Google Gemini, Mistral AI, and Neon PostgreSQL.</strong>
   </p>
   <p>
-    <a href="https://freeaicontentcreation.com">Live Site</a> •
+    <a href="https://freeaicontentcreator.com">Live Site</a> •
     <a href="https://github.com/mayankrajput5455/freeaicontentcreation">GitHub</a> •
     <a href="#features">Features</a> •
     <a href="#tech-stack">Tech Stack</a> •
@@ -19,7 +19,7 @@
 
 ## Overview
 
-**Free AI Content Creation** (`freeaicontentcreation.com`) helps YouTube creators turn a raw video idea into retention-engineered scripts, CTR-scored titles, SEO descriptions with `00:00` timestamp chapters, and 1280&times;720 thumbnails—complete with dark-first studio lighting, personal creator accounts, and per-user cloud history persisted in Neon PostgreSQL.
+**Free AI Content Creator** (`freeaicontentcreator.com`) helps YouTube creators turn a raw video idea into retention-engineered scripts, CTR-scored titles, SEO descriptions with `00:00` timestamp chapters, and 1280&times;720 thumbnails—complete with dark-first studio lighting, personal creator accounts, and per-user cloud history persisted in Neon PostgreSQL.
 
 ---
 
@@ -146,4 +146,4 @@ Configure `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DATABASE_URL`, and `AUTH_SECRET`
 
 ## License
 
-All rights reserved &copy; 2026 Free AI Content Creation (`freeaicontentcreation.com`).
+All rights reserved &copy; 2026 Free AI Content Creator (`freeaicontentcreator.com`).
