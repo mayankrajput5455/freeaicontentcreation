@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
+import { getAuthenticatedUsername } from '../../lib/auth';
 import { generateScriptWithAI } from '../../lib/ai-engine';
 import { saveGeneration } from '../../lib/db';
 import type { VideoFormat } from '../../lib/types';
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const body = await request.json();
-    const { format = 'long', topic = '', niche = '', tone = '', customApiKey } = body;
+    const { format = 'long', topic = '', niche = '', tone = '', language = 'English', customApiKey } = body;
 
     if (!topic || !topic.trim()) {
       return new Response(JSON.stringify({ error: 'Topic is required' }), {
@@ -19,6 +20,7 @@ export const POST: APIRoute = async ({ request }) => {
       topic: topic.trim(),
       niche,
       tone,
+      language,
       format: format as VideoFormat,
     };
 
@@ -28,8 +30,8 @@ export const POST: APIRoute = async ({ request }) => {
       customApiKey
     );
 
-    // Persist into Neon PostgreSQL
-    const savedId = await saveGeneration('script', format as VideoFormat, topic, result);
+    const username = getAuthenticatedUsername(cookies);
+    const savedId = await saveGeneration('script', format as VideoFormat, topic, result, username);
 
     return new Response(
       JSON.stringify({

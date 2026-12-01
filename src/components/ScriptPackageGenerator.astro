@@ -1,17 +1,14 @@
 ---
-// ScriptPackageGenerator: Dedicated AI Script, Title, Description & Thumbnail Generator for Long Video & Shorts
 ---
 
-<section id="script-generator" class="relative w-full py-16 md:py-24 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
-  
-  <!-- Subtle Background Ambient Graphic -->
+<section id="script-generator" class="relative w-full py-8 md:py-12 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
+
   <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
     <img src="/assets/bg-glow-mesh.svg" alt="" aria-hidden="true" class="w-full max-w-[1200px] object-cover select-none" />
   </div>
 
   <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 z-10 space-y-10">
-    
-    <!-- Header & Eyebrow -->
+
     <div class="text-center max-w-3xl mx-auto space-y-3">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
         <span class="w-2 h-2 rounded-full bg-[#7928ca] dark:bg-[#d8ccf1] animate-pulse"></span>
@@ -23,13 +20,12 @@
       <h2 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
         Generate Full Scripts, Titles & Thumbnails
       </h2>
-      
+
       <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
         Create complete scene-by-scene video scripts with camera directions, spoken narration, synchronized high-CTR titles, SEO descriptions, and thumbnail prompts for both <strong>Long-Form Videos</strong> and <strong>Viral Shorts</strong>.
       </p>
     </div>
 
-    <!-- Format Switcher: Long Video (16:9) vs Shorts (9:16) -->
     <div class="flex items-center justify-center">
       <div class="inline-flex p-1.5 bg-[#f2f2f2] dark:bg-[#141414] rounded-full border border-[#ebebeb] dark:border-[#262626] gap-1.5 shadow-inner">
         <button
@@ -56,7 +52,6 @@
       </div>
     </div>
 
-    <!-- Script Input Configuration Card -->
     <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors">
       <form id="scriptPackageForm" class="space-y-4">
         <div>
@@ -72,35 +67,46 @@
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <!-- Format indicator -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div>
             <label class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
               Active Format
             </label>
             <div id="activeFormatBadge" class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs font-mono text-[#0070f3] dark:text-[#50e3c2] border border-[#ebebeb] dark:border-[#262626] rounded-[6px] px-3 py-2 flex items-center gap-1.5">
               <span>🎬</span>
-              <span>16:9 Long-Form Masterclass</span>
+              <span>16:9 Long-Form</span>
             </div>
           </div>
 
-          <!-- Pacing & Tone -->
+          <div>
+            <label for="scriptLanguageSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
+              Script Language
+            </label>
+            <select
+              id="scriptLanguageSelect"
+              class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
+            >
+              <option value="English">English</option>
+              <option value="Hinglish">Hinglish (Hindi + English)</option>
+              <option value="Hindi">Hindi (हिंदी)</option>
+            </select>
+          </div>
+
           <div>
             <label for="scriptToneSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
-              Pacing & Script Style
+              Pacing &amp; Script Style
             </label>
             <select
               id="scriptToneSelect"
               class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
             >
-              <option value="Viral & High-CTR">High Retention & Cold Open Hook</option>
+              <option value="Viral & High-CTR">High Retention &amp; Cold Open Hook</option>
               <option value="Step-by-Step Tutorial">Step-by-Step Practical Blueprint</option>
               <option value="Controversial & Contrarian">Contrarian ("Stop Doing This")</option>
               <option value="Storytelling & Transformation">Storytelling (First-Person Journey)</option>
             </select>
           </div>
 
-          <!-- Niche -->
           <div>
             <label for="scriptNicheSelect" class="block text-xs font-mono font-medium uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1.5">
               Creator Niche
@@ -109,12 +115,12 @@
               id="scriptNicheSelect"
               class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-xs sm:text-sm border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3 py-2 outline-none transition-all cursor-pointer"
             >
-              <option value="Tech & Artificial Intelligence">Tech & AI</option>
-              <option value="Coding & Software Development">Coding & Software</option>
+              <option value="Tech & Artificial Intelligence">Tech &amp; AI</option>
+              <option value="Coding & Software Development">Coding &amp; Software</option>
               <option value="Creator Economy & YouTube">Creator Economy</option>
-              <option value="Finance & Passive Income">Finance & Business</option>
+              <option value="Finance & Passive Income">Finance &amp; Business</option>
               <option value="Gaming & Esports">Gaming</option>
-              <option value="Fitness & Productivity">Productivity & Self-Growth</option>
+              <option value="Fitness & Productivity">Productivity &amp; Self-Growth</option>
             </select>
           </div>
         </div>
@@ -137,7 +143,6 @@
       </form>
     </div>
 
-    <!-- Script Loading Spinner -->
     <div id="scriptLoadingState" class="hidden text-center py-10 space-y-2">
       <div class="inline-block w-7 h-7 border-2 border-[#7928ca] border-t-transparent rounded-full animate-spin"></div>
       <p class="text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1]">
@@ -145,26 +150,25 @@
       </p>
     </div>
 
-    <!-- Script Package Results Output -->
-    <div id="scriptPackageResults" class="space-y-8">
-      
-      <!-- Package Meta Stats Bar -->
+    <div id="scriptPackageResults" class="hidden space-y-8">
+
       <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-4 sm:p-5 shadow-whisper flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="scriptProviderBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              ✨ Gemini 2.5 Flash
+            </span>
             <span id="scriptBadgeFormat" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#7928ca]/10 text-[#7928ca] dark:text-[#d8ccf1]">
               🎬 16:9 Long-Form Video
             </span>
             <span id="scriptDurationBadge" class="text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
-              Est. Runtime: ~10:15 min
+              Est. Runtime: --
             </span>
             <span id="scriptWordCountBadge" class="text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
-              Words: 1,120
+              Words: --
             </span>
           </div>
-          <p id="scriptHookSummary" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1]">
-            Hook Strategy: Open Curiosity Gap + High Authority Stance + 5-Act Structural Retention Arc
-          </p>
+          <p id="scriptHookSummary" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1]"></p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -185,7 +189,6 @@
         </div>
       </div>
 
-      <!-- Main Script Scene-by-Scene Timeline -->
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2">
           <h3 class="text-lg font-semibold text-[#171717] dark:text-white flex items-center gap-2">
@@ -197,85 +200,111 @@
         </div>
 
         <div id="scriptScenesContainer" class="space-y-3">
-          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Matched Metadata Triad: Title, Description, and Thumbnail Concept -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
-        
-        <!-- Matched Title Card -->
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
-              01 • Matched Title
-            </span>
-            <button id="copyScriptTitleBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
-              Copy Title
-            </button>
-          </div>
 
-          <div class="space-y-1">
-            <h4 id="scriptMatchedTitle" class="text-sm font-semibold text-[#171717] dark:text-white leading-snug">
-              The AI Agent Masterclass (What They Don't Tell You)
-            </h4>
-            <div class="flex items-center gap-2 text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373]">
-              <span id="scriptTitleChars">51 chars ✓</span>
-              <span>•</span>
-              <span id="scriptTitleScore" class="text-emerald-600 dark:text-emerald-400 font-semibold">95/100 CTR</span>
-            </div>
-          </div>
-          <p id="scriptTitleReason" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
-            Positions the video as a definitive, high-value guide containing guarded insights.
-          </p>
-        </div>
-
-        <!-- Matched Description Card -->
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
-              02 • Matched Description
-            </span>
-            <button id="copyScriptDescBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
-              Copy Description
-            </button>
-          </div>
-
-          <div id="scriptMatchedDescPreview" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs text-[#171717] dark:text-[#ededed] font-mono max-h-32 overflow-y-auto leading-relaxed whitespace-pre-line">
-            <!-- Populated dynamically -->
-          </div>
-          <div id="scriptMatchedHashtags" class="flex flex-wrap gap-1 text-[10px] font-mono text-[#0070f3] dark:text-[#50e3c2]">
-            <!-- Hashtags -->
-          </div>
-        </div>
-
-        <!-- Matched Thumbnail Concept Card -->
-        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
-              03 • Thumbnail / Cover Prompt
-            </span>
-            <button id="copyScriptThumbPromptBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
-              Copy Prompt
-            </button>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span id="scriptThumbAspect" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#171717] dark:bg-white text-white dark:text-black">
-                16:9 Ratio
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
+                01 • Matched Title
               </span>
-              <span id="scriptThumbBoldText" class="text-xs font-bold text-[#171717] dark:text-white">
-                "THE MASTERCLASS"
-              </span>
+              <button id="copyScriptTitleBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
+                Copy Title
+              </button>
             </div>
-            <p id="scriptThumbPrompt" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed line-clamp-4 font-mono bg-[#fafafa] dark:bg-[#141414] p-2.5 rounded border border-[#ebebeb] dark:border-[#262626]">
-              Cinematic YouTube thumbnail visual prompt for Midjourney / FLUX...
+
+            <div class="space-y-1">
+              <h4 id="scriptMatchedTitle" class="text-sm font-semibold text-[#171717] dark:text-white leading-snug">
+                The AI Agent Masterclass (What They Don't Tell You)
+              </h4>
+              <div class="flex items-center gap-2 text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373]">
+                <span id="scriptTitleChars">51 chars ✓</span>
+                <span>•</span>
+                <span id="scriptTitleScore" class="text-emerald-600 dark:text-emerald-400 font-semibold">95/100 CTR</span>
+              </div>
+            </div>
+            <p id="scriptTitleReason" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Positions the video as a definitive, high-value guide containing guarded insights.
             </p>
           </div>
-          <p id="scriptThumbComposition" class="text-[11px] text-[#8f8f8f] dark:text-[#737373]">
-            Keep core text strictly inside the safe margin to prevent overlay clashes.
-          </p>
+
+          <button
+            id="openInTitlesBtn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#171717] hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-medium text-[#171717] dark:text-white transition-colors cursor-pointer"
+          >
+            <span>🏷️</span>
+            <span>Open in Titles Studio →</span>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
+                02 • Matched Description
+              </span>
+              <button id="copyScriptDescBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
+                Copy Description
+              </button>
+            </div>
+
+            <div id="scriptMatchedDescPreview" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs text-[#171717] dark:text-[#ededed] font-mono max-h-32 overflow-y-auto leading-relaxed whitespace-pre-line">
+            </div>
+            <div id="scriptMatchedHashtags" class="flex flex-wrap gap-1 text-[10px] font-mono text-[#0070f3] dark:text-[#50e3c2]">
+            </div>
+          </div>
+
+          <button
+            id="openInDescriptionsBtn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#171717] hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-medium text-[#171717] dark:text-white transition-colors cursor-pointer"
+          >
+            <span>📝</span>
+            <span>Open in Descriptions Studio →</span>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] p-5 shadow-whisper flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold">
+                03 • Thumbnail / Cover Prompt
+              </span>
+              <button id="copyScriptThumbPromptBtn" class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline cursor-pointer">
+                Copy Prompt
+              </button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span id="scriptThumbAspect" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#171717] dark:bg-white text-white dark:text-black">
+                  16:9 Ratio
+                </span>
+                <span id="scriptThumbBoldText" class="text-xs font-bold text-[#171717] dark:text-white">
+                  "THE MASTERCLASS"
+                </span>
+              </div>
+              <p id="scriptThumbPrompt" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed line-clamp-4 font-mono bg-[#fafafa] dark:bg-[#141414] p-2.5 rounded border border-[#ebebeb] dark:border-[#262626]">
+                Cinematic YouTube thumbnail visual prompt for Midjourney / FLUX...
+              </p>
+            </div>
+            <p id="scriptThumbComposition" class="text-[11px] text-[#8f8f8f] dark:text-[#737373]">
+              Keep core text strictly inside the safe margin to prevent overlay clashes.
+            </p>
+          </div>
+
+          <button
+            id="openInThumbnailsBtn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] hover:bg-[#171717] hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-medium text-[#171717] dark:text-white transition-colors cursor-pointer"
+          >
+            <span>🎨</span>
+            <span>Open in Thumbnail Studio →</span>
+          </button>
         </div>
 
       </div>
@@ -285,9 +314,8 @@
   </div>
 </section>
 
-<!-- Client script for Script Package Generator -->
 <script>
-  import { generateMockScriptPackage, callMistralAIScriptPackage } from '../lib/mistral';
+
   import type { FullScriptPackage, VideoFormat } from '../lib/types';
 
   let currentFormat: VideoFormat = 'long';
@@ -300,9 +328,12 @@
     const scriptBtnLabel = document.getElementById('scriptBtnLabel');
     const form = document.getElementById('scriptPackageForm') as HTMLFormElement;
     const topicInput = document.getElementById('scriptTopicInput') as HTMLInputElement;
+    const languageSelect = document.getElementById('scriptLanguageSelect') as HTMLSelectElement;
     const toneSelect = document.getElementById('scriptToneSelect') as HTMLSelectElement;
     const nicheSelect = document.getElementById('scriptNicheSelect') as HTMLSelectElement;
     const loadingState = document.getElementById('scriptLoadingState');
+    const resultsContainer = document.getElementById('scriptPackageResults');
+    const providerBadge = document.getElementById('scriptProviderBadge');
 
     function setFormat(fmt: VideoFormat) {
       currentFormat = fmt;
@@ -332,8 +363,7 @@
         }
       }
 
-      // Re-generate package for the active topic if already loaded
-      if (topicInput && topicInput.value.trim()) {
+      if (currentScriptPackage && topicInput && topicInput.value.trim()) {
         runGeneration();
       }
     }
@@ -347,13 +377,21 @@
     });
 
     async function runGeneration() {
-      const topic = topicInput?.value.trim() || 'How to Build an AI Agent in 2026';
+      const topic = topicInput?.value.trim();
+      if (!topic) {
+        topicInput?.focus();
+        showScriptToast('Please enter a video topic first.');
+        return;
+      }
+
       loadingState?.classList.remove('hidden');
+      resultsContainer?.classList.add('hidden');
 
       const options = {
         topic,
         niche: nicheSelect?.value,
         tone: toneSelect?.value,
+        language: languageSelect?.value || 'English',
         format: currentFormat,
       };
 
@@ -370,6 +408,7 @@
             topic,
             niche: options.niche,
             tone: options.tone,
+            language: options.language,
             customApiKey: userApiKey,
           }),
         });
@@ -382,21 +421,30 @@
         const pkg: FullScriptPackage = data.package;
 
         currentScriptPackage = pkg;
+        if (providerBadge) {
+          providerBadge.textContent =
+            data.provider === 'gemini'
+              ? '✨ Gemini 2.5 Flash'
+              : data.provider === 'mistral'
+                ? '✨ Mistral AI'
+                : '⚡ Creator Engine';
+        }
+
         renderScriptPackage(pkg);
-        showScriptToast(data.savedId ? '✨ Script saved to Neon Database!' : '✨ Script generated successfully!');
-        loadRecentScriptHistory();
+        resultsContainer?.classList.remove('hidden');
+        resultsContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showScriptToast(data.savedId ? '✨ AI Script generated & saved!' : '✨ AI Script generated!');
+        if (typeof (window as any).refreshRecentHistory === 'function') {
+          (window as any).refreshRecentHistory();
+        }
       } catch (err) {
-        console.error('Error in script generation, using fallback:', err);
-        const fallback = generateMockScriptPackage(currentFormat, options);
-        currentScriptPackage = fallback;
-        renderScriptPackage(fallback);
-        showScriptToast('Generated with fallback engine');
+        console.error('Error in script generation:', err);
+        showScriptToast('Generation failed. Please try again in a moment.');
       } finally {
         loadingState?.classList.add('hidden');
       }
     }
 
-    // Copy actions
     document.getElementById('copyTeleprompterBtn')?.addEventListener('click', () => {
       if (currentScriptPackage) {
         navigator.clipboard.writeText(currentScriptPackage.fullNarrationText);
@@ -438,17 +486,49 @@
       }
     });
 
-    // Initial render
-    const initial = generateMockScriptPackage('long', {
-      topic: 'How to Build an AI Agent in 2026',
-      niche: 'Tech & Artificial Intelligence',
+    document.getElementById('openInTitlesBtn')?.addEventListener('click', () => {
+      if (!currentScriptPackage) return;
+      sessionStorage.setItem(
+        'prefill_titles_studio',
+        JSON.stringify({
+          topic: currentScriptPackage.topic || topicInput?.value.trim() || '',
+          niche: nicheSelect?.value || '',
+          tone: toneSelect?.value || '',
+          title: currentScriptPackage.title,
+        })
+      );
+      window.location.href = '/titles?prefill=1';
     });
-    currentScriptPackage = initial;
-    renderScriptPackage(initial);
+
+    document.getElementById('openInDescriptionsBtn')?.addEventListener('click', () => {
+      if (!currentScriptPackage) return;
+      sessionStorage.setItem(
+        'prefill_descriptions_studio',
+        JSON.stringify({
+          topic: currentScriptPackage.topic || topicInput?.value.trim() || '',
+          niche: nicheSelect?.value || '',
+          tone: toneSelect?.value || '',
+          description: currentScriptPackage.description,
+        })
+      );
+      window.location.href = '/descriptions?prefill=1';
+    });
+
+    document.getElementById('openInThumbnailsBtn')?.addEventListener('click', () => {
+      if (!currentScriptPackage) return;
+      sessionStorage.setItem(
+        'prefill_thumbnails_studio',
+        JSON.stringify({
+          topic: currentScriptPackage.topic || topicInput?.value.trim() || '',
+          niche: nicheSelect?.value || '',
+          thumbnail: currentScriptPackage.thumbnail,
+        })
+      );
+      window.location.href = '/thumbnails?prefill=1';
+    });
   }
 
   function renderScriptPackage(pkg: FullScriptPackage) {
-    // 1. Meta Badges
     const badgeFormat = document.getElementById('scriptBadgeFormat');
     const durationBadge = document.getElementById('scriptDurationBadge');
     const wordCountBadge = document.getElementById('scriptWordCountBadge');
@@ -467,7 +547,6 @@
       hookSummary.textContent = `Hook Architecture: ${pkg.hookSummary}`;
     }
 
-    // 2. Scenes Container
     const scenesContainer = document.getElementById('scriptScenesContainer');
     if (scenesContainer) {
       scenesContainer.innerHTML = '';
@@ -493,7 +572,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <!-- Visual Directions -->
             <div class="bg-[#fafafa] dark:bg-[#141414] rounded-lg p-3 border border-[#ebebeb] dark:border-[#262626] space-y-1.5">
               <span class="font-mono text-[11px] uppercase text-[#0070f3] dark:text-[#50e3c2] font-semibold block flex items-center gap-1.5">
                 <span>🎥</span>
@@ -511,7 +589,6 @@
               }
             </div>
 
-            <!-- Spoken Narration -->
             <div class="bg-[#fafafa] dark:bg-[#141414] rounded-lg p-3 border border-[#ebebeb] dark:border-[#262626] space-y-1.5">
               <span class="font-mono text-[11px] uppercase text-[#171717] dark:text-white font-semibold block flex items-center gap-1.5">
                 <span>🎙️</span>
@@ -528,7 +605,6 @@
       });
     }
 
-    // 3. Matched Title
     const matchedTitle = document.getElementById('scriptMatchedTitle');
     const titleChars = document.getElementById('scriptTitleChars');
     const titleScore = document.getElementById('scriptTitleScore');
@@ -539,7 +615,6 @@
     if (titleScore) titleScore.textContent = `${pkg.title.ctrScore}/100 CTR`;
     if (titleReason) titleReason.textContent = pkg.title.reason;
 
-    // 4. Matched Description
     const descPreview = document.getElementById('scriptMatchedDescPreview');
     const descHashtags = document.getElementById('scriptMatchedHashtags');
 
@@ -550,7 +625,6 @@
         .join('');
     }
 
-    // 5. Matched Thumbnail
     const thumbAspect = document.getElementById('scriptThumbAspect');
     const thumbBoldText = document.getElementById('scriptThumbBoldText');
     const thumbPrompt = document.getElementById('scriptThumbPrompt');

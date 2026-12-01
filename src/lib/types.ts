@@ -4,6 +4,7 @@ export interface GenerationOptions {
   topic: string;
   niche?: string;
   tone?: string;
+  language?: string;
   keywords?: string;
   targetAudience?: string;
   format?: VideoFormat;
@@ -12,8 +13,8 @@ export interface GenerationOptions {
 export interface TitleResult {
   title: string;
   charCount: number;
-  ctrScore: number; // 0-100
-  hookType: string; // e.g. "Curiosity Gap", "Urgency", "Direct Value", "Contrarian"
+  ctrScore: number;
+  hookType: string;
   reason: string;
 }
 

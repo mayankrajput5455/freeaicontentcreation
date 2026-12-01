@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.14",
+    "@imgly/background-removal": "^1.7.0",
     "@neondatabase/serverless": "^1.2.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",

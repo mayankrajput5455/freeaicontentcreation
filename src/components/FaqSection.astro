@@ -1,5 +1,4 @@
 ---
-// FaqSection: SEO-optimized FAQ section with Schema.org JSON-LD structured data
 interface FaqItem {
   question: string;
   answer: string;
@@ -59,13 +58,11 @@ const faqJsonLd = {
 ---
 
 <section id="faq" class="relative w-full py-16 md:py-24 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200">
-  
-  <!-- JSON-LD Structured Data for FAQ Rich Snippets -->
+
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqJsonLd)} />
 
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-    
-    <!-- Section Header -->
+
     <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
         <span class="w-2 h-2 rounded-full bg-[#0070f3] dark:bg-[#50e3c2]"></span>
@@ -81,7 +78,6 @@ const faqJsonLd = {
       </p>
     </div>
 
-    <!-- FAQ Accordion List -->
     <div class="max-w-3xl mx-auto space-y-3.5">
       {faqList.map((item, index) => (
         <details class="group bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 transition-all">

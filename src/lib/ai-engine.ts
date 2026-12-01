@@ -1,15 +1,42 @@
+import fs from 'node:fs';
 import type {
   GenerationOptions,
   FullScriptPackage,
   VideoFormat,
   SuiteResult,
 } from './types';
-import { callGeminiScriptPackage, callGeminiMetadata, callGeminiThumbnail } from './gemini';
+import {
+  callGeminiScriptPackage,
+  callGeminiMetadata,
+  callGeminiThumbnail,
+  type ThumbnailPromptInput,
+} from './gemini';
 import { callMistralAIScriptPackage, callMistralAI, generateMockScriptPackage, generateMockResults } from './mistral';
 
-/**
- * Universal AI Script Generator: Prefers Gemini -> Falls back to Mistral -> Falls back to dynamic creator engine
- */
+function getEnvVar(key: string): string {
+  try {
+    if (typeof import.meta !== 'undefined' && (import.meta as any).env?.[key]) {
+      return (import.meta as any).env[key];
+    }
+  } catch {}
+
+  if (typeof process !== 'undefined' && process.env?.[key]) {
+    return process.env[key]!;
+  }
+
+  try {
+    if (fs.existsSync('.env')) {
+      const content = fs.readFileSync('.env', 'utf-8');
+      const match = content.match(new RegExp(`^${key}=(.*)$`, 'm'));
+      if (match && match[1]) {
+        return match[1].trim();
+      }
+    }
+  } catch {}
+
+  return '';
+}
+
 export async function generateScriptWithAI(
   format: VideoFormat,
   options: GenerationOptions,
@@ -19,17 +46,14 @@ export async function generateScriptWithAI(
     (customApiKey && (customApiKey.startsWith('AIza') || customApiKey.startsWith('AQ.') || customApiKey.length > 35)
       ? customApiKey
       : '') ||
-    process.env.GEMINI_API_KEY ||
-    '';
+    getEnvVar('GEMINI_API_KEY');
 
   const mistralKey =
     (customApiKey && !customApiKey.startsWith('AIza') && !customApiKey.startsWith('AQ.') && customApiKey.length <= 35
       ? customApiKey
       : '') ||
-    process.env.MISTRAL_API_KEY ||
-    '';
+    getEnvVar('MISTRAL_API_KEY');
 
-  // 1. Try Gemini API first (delivers deepest, highest-quality creator scripts)
   if (geminiKey) {
     try {
       const pkg = await callGeminiScriptPackage(geminiKey, format, options);
@@ -39,7 +63,6 @@ export async function generateScriptWithAI(
     }
   }
 
-  // 2. Try Mistral API
   if (mistralKey) {
     try {
       const pkg = await callMistralAIScriptPackage(mistralKey, format, options);
@@ -49,14 +72,10 @@ export async function generateScriptWithAI(
     }
   }
 
-  // 3. Dynamic Creator Engine fallback
   const pkg = generateMockScriptPackage(format, options);
   return { package: pkg, provider: 'fallback' };
 }
 
-/**
- * Universal AI Metadata Generator: Titles, SEO Description & Thumbnails
- */
 export async function generateMetadataWithAI(
   options: GenerationOptions,
   customApiKey?: string
@@ -65,17 +84,14 @@ export async function generateMetadataWithAI(
     (customApiKey && (customApiKey.startsWith('AIza') || customApiKey.startsWith('AQ.') || customApiKey.length > 35)
       ? customApiKey
       : '') ||
-    process.env.GEMINI_API_KEY ||
-    '';
+    getEnvVar('GEMINI_API_KEY');
 
   const mistralKey =
     (customApiKey && !customApiKey.startsWith('AIza') && !customApiKey.startsWith('AQ.') && customApiKey.length <= 35
       ? customApiKey
       : '') ||
-    process.env.MISTRAL_API_KEY ||
-    '';
+    getEnvVar('MISTRAL_API_KEY');
 
-  // 1. Try Gemini
   if (geminiKey) {
     try {
       const data = await callGeminiMetadata(geminiKey, options);
@@ -85,7 +101,6 @@ export async function generateMetadataWithAI(
     }
   }
 
-  // 2. Try Mistral
   if (mistralKey) {
     try {
       const data = await callMistralAI(mistralKey, options);
@@ -95,32 +110,23 @@ export async function generateMetadataWithAI(
     }
   }
 
-  // 3. Fallback
   const data = generateMockResults(options);
   return { data, provider: 'fallback' };
 }
 
-/**
- * Universal AI Thumbnail Concept Generator
- */
 export async function generateThumbnailWithAI(
-  topic: string,
-  niche: string,
-  style: string,
-  hasSubject: boolean,
+  input: ThumbnailPromptInput,
   customApiKey?: string
 ): Promise<{ data: any; provider: 'gemini' | 'mistral' | 'fallback' }> {
   const geminiKey =
     (customApiKey && (customApiKey.startsWith('AIza') || customApiKey.startsWith('AQ.') || customApiKey.length > 35)
       ? customApiKey
       : '') ||
-    process.env.GEMINI_API_KEY ||
-    '';
+    getEnvVar('GEMINI_API_KEY');
 
-  // 1. Try Gemini
   if (geminiKey) {
     try {
-      const res = await callGeminiThumbnail(geminiKey, topic, niche, style, hasSubject);
+      const res = await callGeminiThumbnail(geminiKey, input);
       const seed = Math.floor(Math.random() * 900000) + 100000;
       const cleanPrompt = encodeURIComponent(res.visualPrompt.trim());
       const aiImageUrl = `https://image.pollinations.ai/prompt/${cleanPrompt}?width=1280&height=720&model=flux&nologo=true&seed=${seed}`;
@@ -133,19 +139,21 @@ export async function generateThumbnailWithAI(
     }
   }
 
-  // Fallback to high-retention procedural output
   const seed = Math.floor(Math.random() * 900000) + 100000;
-  const visualPrompt = `Cinematic 16:9 YouTube thumbnail background for "${topic}". Dramatic atmospheric lighting, volumetric neon highlights, octane render, clear negative space on left side for text, 8k resolution.`;
+  const visualPrompt = `Cinematic 16:9 YouTube thumbnail background for "${input.topic}". ${input.sceneSubject || ''} Dramatic atmospheric lighting, volumetric neon highlights, octane render, clear negative space on left side for text, 8k resolution, no text.`;
   const cleanPrompt = encodeURIComponent(visualPrompt);
   const aiImageUrl = `https://image.pollinations.ai/prompt/${cleanPrompt}?width=1280&height=720&model=flux&nologo=true&seed=${seed}`;
 
   return {
     data: {
       headline: "DON'T DO THIS!",
+      highlightWord: "THIS!",
       sublabel: 'The 2026 Blueprint',
       badgeText: 'MUST WATCH',
+      statPill: '+312% CTR',
       visualPrompt,
       themePreset: 'dark-yellow',
+      archetype: input.archetype || 'mrbeast',
       compositionTip: 'Place subject on the right; keep bold yellow text inside left safe boundary.',
       aiImageUrl,
       seed,

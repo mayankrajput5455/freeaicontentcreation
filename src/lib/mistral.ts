@@ -11,9 +11,6 @@ import type {
 
 export const MISTRAL_DEFAULT_MODEL = 'mistral-small-latest';
 
-/**
- * Deterministic mock generator for instant offline demo or before user provides API key.
- */
 export function generateMockResults(options: GenerationOptions): SuiteResult {
   const topic = options.topic.trim() || 'How to Grow on YouTube in 2026';
   const niche = options.niche || 'Technology & Creator Economy';
@@ -146,10 +143,6 @@ ${hashtags.join(' ')}`;
   };
 }
 
-/**
- * Generate full production script with synchronized title, description and thumbnail
- * for both Long-form Video and YouTube Shorts.
- */
 export function generateMockScriptPackage(
   format: VideoFormat,
   options: GenerationOptions
@@ -158,7 +151,6 @@ export function generateMockScriptPackage(
   const niche = options.niche || 'Tech & AI';
 
   if (format === 'shorts') {
-    // 60-Second High-Retention YouTube Short
     const scriptScenes: ScriptScene[] = [
       {
         timecode: '0:00 - 0:03',
@@ -262,7 +254,6 @@ Subscribe for daily creator secrets!
     };
   }
 
-  // Long-Form 16:9 Video Script
   const scriptScenes: ScriptScene[] = [
     {
       timecode: '0:00 - 0:45',
@@ -396,9 +387,6 @@ In this video, we dissect the complete system, from foundational setup to advanc
   };
 }
 
-/**
- * Call Mistral AI API for full script generation package.
- */
 export async function callMistralAIScriptPackage(
   apiKey: string,
   format: VideoFormat,
@@ -521,9 +509,6 @@ ${(parsed.description.hashtags || []).join(' ')}`;
   }
 }
 
-/**
- * Call Mistral AI API for standard suite.
- */
 export async function callMistralAI(
   apiKey: string,
   options: GenerationOptions

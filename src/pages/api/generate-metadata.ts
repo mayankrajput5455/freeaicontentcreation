@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
+import { getAuthenticatedUsername } from '../../lib/auth';
 import { generateMetadataWithAI } from '../../lib/ai-engine';
 import { saveGeneration } from '../../lib/db';
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const body = await request.json();
     const { topic = '', niche = '', tone = '', keywords = '', type = 'all-in-one', customApiKey } = body;
@@ -23,12 +24,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     const { data: result, provider } = await generateMetadataWithAI(options, customApiKey);
 
-    // Persist to Neon PostgreSQL
+    const username = getAuthenticatedUsername(cookies);
     const savedId = await saveGeneration(
       type as 'script' | 'title' | 'description' | 'thumbnail' | 'all-in-one',
       'long',
       topic,
-      result
+      result,
+      username
     );
 
     return new Response(

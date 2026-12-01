@@ -1,0 +1,693 @@
+---
+---
+
+<div
+  id="creatorAccountModal"
+  class="fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="creatorAccountModalTitle"
+>
+  <div
+    id="creatorAccountModalDialog"
+    class="bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] rounded-2xl max-w-[420px] w-full p-5 sm:p-6 space-y-4 shadow-floating relative max-h-[90vh] flex flex-col transition-all duration-200"
+  >
+    <div class="flex items-start justify-between gap-3 shrink-0">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#7928ca]/15 text-[#7928ca] dark:text-[#d8ccf1] text-xs font-mono">
+            👤
+          </span>
+          <h3 id="creatorAccountModalTitle" class="text-base font-semibold text-[#171717] dark:text-white">
+            Creator Account
+          </h3>
+        </div>
+        <p id="creatorAccountModalSubtitle" class="text-xs text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
+          Sign in or sign up to access studios and save your personal history.
+        </p>
+      </div>
+      <button
+        id="closeCreatorAccountModal"
+        type="button"
+        class="text-[#8f8f8f] hover:text-[#171717] dark:hover:text-white p-1.5 rounded-lg hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] transition-colors cursor-pointer"
+        aria-label="Close account modal"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="accountAuthView" class="space-y-4">
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-[#f4f4f5] dark:bg-[#1a1a1a] border border-[#ebebeb] dark:border-[#262626]">
+        <button
+          id="authTabLogin"
+          type="button"
+          class="py-2 text-xs font-medium rounded-lg bg-white dark:bg-[#262626] text-[#171717] dark:text-white shadow-sm transition-all cursor-pointer"
+        >
+          Sign In
+        </button>
+        <button
+          id="authTabRegister"
+          type="button"
+          class="py-2 text-xs font-medium rounded-lg text-[#666666] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white transition-all cursor-pointer"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <form id="creatorAuthForm" class="space-y-3.5">
+        <div>
+          <label for="accountUsernameInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Username
+          </label>
+          <input
+            id="accountUsernameInput"
+            name="username"
+            type="text"
+            required
+            minlength="3"
+            maxlength="32"
+            autocomplete="username"
+            placeholder="e.g. mayank_creator"
+            class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
+          />
+          <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373]">
+            3-32 characters: letters, numbers, underscores, dots, or hyphens.
+          </p>
+        </div>
+
+        <div>
+          <label for="accountPasswordInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              id="accountPasswordInput"
+              name="password"
+              type="password"
+              required
+              minlength="4"
+              maxlength="128"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg pl-3.5 pr-16 py-2.5 outline-none transition-colors"
+            />
+            <button
+              id="toggleAccountPasswordBtn"
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#666666] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="accountAuthError"
+          class="hidden p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-600 dark:text-red-400 font-medium"
+        ></div>
+
+        <button
+          id="accountAuthSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs sm:text-sm font-semibold shadow-whisper transition-all cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span id="accountAuthSubmitLabel">Sign In to Personal History</span>
+        </button>
+      </form>
+
+      <div class="p-3 rounded-lg border border-[#ebebeb] dark:border-[#222222] bg-[#fafafa] dark:bg-[#171717] text-[11px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
+        Every script, title set, SEO description, and thumbnail concept you generate while signed in is automatically saved under your username in Neon PostgreSQL.
+      </div>
+    </div>
+
+    <div id="accountHistoryView" class="hidden flex-1 min-h-0 flex-col space-y-3">
+      <div class="p-3 rounded-xl border border-[#ebebeb] dark:border-[#242424] bg-[#fafafa] dark:bg-[#171717] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="accountSignedInUsername" class="text-xs sm:text-sm font-mono font-semibold text-[#171717] dark:text-white">
+            @creator
+          </span>
+          <span id="accountHistoryCountBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#ebebeb] dark:bg-[#242424] text-[#4d4d4d] dark:text-[#a1a1a1]">
+            0 saved
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="accountHistoryRefreshBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-mono text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white hover:bg-[#ebebeb] dark:hover:bg-[#222222] transition-colors cursor-pointer"
+          >
+            ↻ Refresh
+          </button>
+          <button
+            id="accountSignOutBtn"
+            type="button"
+            class="px-3 py-1 rounded-md text-xs font-medium text-red-600 dark:text-red-400 border border-red-500/25 hover:bg-red-500/10 transition-colors cursor-pointer"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div id="accountHistoryFilters" class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button type="button" data-filter="" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#171717] dark:bg-white text-white dark:text-black cursor-pointer">
+          All
+        </button>
+        <button type="button" data-filter="script" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white cursor-pointer">
+          Scripts
+        </button>
+        <button type="button" data-filter="title" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white cursor-pointer">
+          Titles
+        </button>
+        <button type="button" data-filter="description" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white cursor-pointer">
+          Descriptions
+        </button>
+        <button type="button" data-filter="thumbnail" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white cursor-pointer">
+          Thumbnails
+        </button>
+      </div>
+
+      <div id="accountHistoryList" class="flex-1 min-h-[200px] max-h-[50vh] overflow-y-auto space-y-2.5 pr-1">
+        <div class="text-center py-8 text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">
+          Loading your personal history...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+
+  (function () {
+    const modal = document.getElementById('creatorAccountModal');
+    const modalDialog = document.getElementById('creatorAccountModalDialog');
+    const modalTitle = document.getElementById('creatorAccountModalTitle');
+    const closeBtn = document.getElementById('closeCreatorAccountModal');
+    const authView = document.getElementById('accountAuthView');
+    const historyView = document.getElementById('accountHistoryView');
+    const subtitle = document.getElementById('creatorAccountModalSubtitle');
+
+    const tabLogin = document.getElementById('authTabLogin');
+    const tabRegister = document.getElementById('authTabRegister');
+    const authForm = document.getElementById('creatorAuthForm');
+    const usernameInput = document.getElementById('accountUsernameInput');
+    const passwordInput = document.getElementById('accountPasswordInput');
+    const togglePwdBtn = document.getElementById('toggleAccountPasswordBtn');
+    const authError = document.getElementById('accountAuthError');
+    const submitBtn = document.getElementById('accountAuthSubmitBtn');
+    const submitLabel = document.getElementById('accountAuthSubmitLabel');
+
+    const signedInLabel = document.getElementById('accountSignedInUsername');
+    const countBadge = document.getElementById('accountHistoryCountBadge');
+    const refreshBtn = document.getElementById('accountHistoryRefreshBtn');
+    const signOutBtn = document.getElementById('accountSignOutBtn');
+    const historyList = document.getElementById('accountHistoryList');
+    const filterButtons = document.querySelectorAll('.acct-filter-btn');
+
+    let authMode = 'login';
+    let currentFilter = '';
+    let pendingRedirect = null;
+    let currentUser =
+      typeof window.__INITIAL_AUTH_USER__ === 'string' && window.__INITIAL_AUTH_USER__
+        ? window.__INITIAL_AUTH_USER__
+        : null;
+
+    window.creatorAuthState = {
+      authenticated: Boolean(currentUser),
+      username: currentUser,
+    };
+
+    function sanitizeNextPath(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      if (raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/login')) {
+        return raw;
+      }
+      return null;
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatPayloadPreview(item) {
+      const p = item.payload || {};
+      if (item.type === 'script') {
+        const scenes = Array.isArray(p.scenes) ? p.scenes : [];
+        const lines = [];
+        if (p.hook) lines.push(`HOOK: ${p.hook}`);
+        scenes.slice(0, 4).forEach((s, idx) => {
+          lines.push(`[${s.timestamp || `Scene ${idx + 1}`}] ${s.title || ''}\n${s.spokenText || ''}`);
+        });
+        if (scenes.length > 4) lines.push(`... +${scenes.length - 4} more scenes`);
+        return lines.join('\n\n') || JSON.stringify(p, null, 2);
+      }
+      if (item.type === 'title') {
+        const titles = Array.isArray(p.titles) ? p.titles : [];
+        if (titles.length) {
+          return titles
+            .map((t, i) => `${i + 1}. ${t.title} (${t.ctrScore || 0}/100 CTR)`)
+            .join('\n');
+        }
+      }
+      if (item.type === 'description' && p.description) {
+        return p.description;
+      }
+      if (item.type === 'thumbnail') {
+        const parts = [];
+        if (p.boldText) parts.push(`Headline: ${p.boldText}`);
+        if (p.subText) parts.push(`Sub-label: ${p.subText}`);
+        if (p.badgeText) parts.push(`Badge: ${p.badgeText}`);
+        if (p.visualPrompt) parts.push(`AI Prompt: ${p.visualPrompt}`);
+        if (parts.length) return parts.join('\n');
+      }
+      return JSON.stringify(p, null, 2);
+    }
+
+    function broadcastAuthChange(username) {
+      currentUser = username || null;
+      window.creatorAuthState = {
+        authenticated: Boolean(currentUser),
+        username: currentUser,
+      };
+      window.dispatchEvent(
+        new CustomEvent('auth-change', {
+          detail: { authenticated: Boolean(currentUser), username: currentUser },
+        })
+      );
+      if (typeof window.refreshRecentHistory === 'function') {
+        window.refreshRecentHistory();
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode === 'register' ? 'register' : 'login';
+      authError?.classList.add('hidden');
+
+      const activeCls =
+        'py-2 text-xs font-medium rounded-lg bg-white dark:bg-[#262626] text-[#171717] dark:text-white shadow-sm transition-all cursor-pointer';
+      const inactiveCls =
+        'py-2 text-xs font-medium rounded-lg text-[#666666] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white transition-all cursor-pointer';
+
+      if (authMode === 'login') {
+        if (tabLogin) tabLogin.className = activeCls;
+        if (tabRegister) tabRegister.className = inactiveCls;
+        if (submitLabel) submitLabel.textContent = 'Sign In to Personal History';
+        if (passwordInput) passwordInput.setAttribute('autocomplete', 'current-password');
+      } else {
+        if (tabLogin) tabLogin.className = inactiveCls;
+        if (tabRegister) tabRegister.className = activeCls;
+        if (submitLabel) submitLabel.textContent = 'Sign Up & Start Creating';
+        if (passwordInput) passwordInput.setAttribute('autocomplete', 'new-password');
+      }
+    }
+
+    function updateModalView(username) {
+      if (username) {
+        modalDialog?.classList.remove('max-w-[420px]');
+        modalDialog?.classList.add('max-w-2xl');
+        authView?.classList.add('hidden');
+        historyView?.classList.remove('hidden');
+        historyView?.classList.add('flex');
+        if (modalTitle) modalTitle.textContent = 'Personal History';
+        if (signedInLabel) signedInLabel.textContent = `@${username}`;
+        if (subtitle) {
+          subtitle.textContent = `Viewing content generated and stored under @${username}.`;
+        }
+      } else {
+        modalDialog?.classList.remove('max-w-2xl');
+        modalDialog?.classList.add('max-w-[420px]');
+        historyView?.classList.add('hidden');
+        historyView?.classList.remove('flex');
+        authView?.classList.remove('hidden');
+        if (modalTitle) modalTitle.textContent = 'Creator Account';
+        if (subtitle) {
+          subtitle.textContent =
+            'Sign in or sign up to access studios and save your personal history.';
+        }
+      }
+    }
+
+    async function loadPersonalHistory() {
+      if (!historyList || !currentUser) return;
+      historyList.innerHTML =
+        '<div class="text-center py-8 text-xs font-mono text-[#8f8f8f] dark:text-[#737373]">Loading personal history...</div>';
+
+      try {
+        const query = currentFilter
+          ? `/api/history?type=${encodeURIComponent(currentFilter)}&limit=30`
+          : '/api/history?limit=30';
+        const res = await fetch(query, { credentials: 'same-origin' });
+        const data = await res.json();
+
+        if (!data.authenticated) {
+          broadcastAuthChange(null);
+          updateModalView(null);
+          return;
+        }
+
+        const items = data.history || [];
+        if (countBadge) {
+          countBadge.textContent = `${items.length} saved`;
+        }
+
+        if (items.length === 0) {
+          historyList.innerHTML = `
+            <div class="text-center py-10 px-4 rounded-xl border border-dashed border-[#ebebeb] dark:border-[#262626] text-xs text-[#8f8f8f] dark:text-[#737373] font-mono">
+              No saved ${currentFilter ? currentFilter + ' ' : ''}generations under @${esc(currentUser)} yet. Generate something on any studio page and it will appear here automatically.
+            </div>
+          `;
+          return;
+        }
+
+        historyList.innerHTML = '';
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className =
+            'p-3.5 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#171717] space-y-2.5 transition-colors';
+
+          const createdDate = new Date(item.created_at).toLocaleString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          const previewText = formatPayloadPreview(item);
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                  <span class="px-1.5 py-0.5 rounded bg-[#ebebeb] dark:bg-[#252525] text-[#171717] dark:text-white font-semibold">
+                    ${esc(String(item.type || '').toUpperCase())}
+                  </span>
+                  <span class="text-[#7928ca] dark:text-[#d8ccf1]">
+                    ${item.format === 'shorts' ? '📱 9:16 Shorts' : '🎬 16:9 Long Video'}
+                  </span>
+                  <span class="text-[#8f8f8f] dark:text-[#737373]">${esc(createdDate)}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-[#171717] dark:text-white truncate">
+                  ${esc(item.topic)}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  class="acct-view-btn px-2.5 py-1 rounded-md text-[11px] font-mono border border-[#ebebeb] dark:border-[#2c2c2c] bg-white dark:bg-[#111111] hover:bg-[#f2f2f2] dark:hover:bg-[#222222] text-[#171717] dark:text-[#ededed] cursor-pointer"
+                >
+                  View
+                </button>
+                <button
+                  type="button"
+                  class="acct-copy-btn px-2.5 py-1 rounded-md text-[11px] font-mono border border-[#ebebeb] dark:border-[#2c2c2c] bg-white dark:bg-[#111111] hover:bg-[#f2f2f2] dark:hover:bg-[#222222] text-[#171717] dark:text-[#ededed] cursor-pointer"
+                >
+                  Copy
+                </button>
+                <button
+                  type="button"
+                  class="acct-delete-btn px-2 py-1 rounded-md text-[11px] font-mono text-red-600 dark:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                  data-id="${item.id}"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+            <pre class="acct-preview hidden text-[11px] font-mono whitespace-pre-wrap break-words p-3 rounded-lg bg-white dark:bg-[#0d0d0d] border border-[#ebebeb] dark:border-[#242424] text-[#333333] dark:text-[#d4d4d4] max-h-56 overflow-y-auto">${esc(previewText)}</pre>
+          `;
+
+          const viewBtn = card.querySelector('.acct-view-btn');
+          const copyBtn = card.querySelector('.acct-copy-btn');
+          const deleteBtn = card.querySelector('.acct-delete-btn');
+          const previewEl = card.querySelector('.acct-preview');
+
+          viewBtn?.addEventListener('click', () => {
+            const isHidden = previewEl?.classList.contains('hidden');
+            previewEl?.classList.toggle('hidden');
+            if (viewBtn) viewBtn.textContent = isHidden ? 'Hide' : 'View';
+          });
+
+          copyBtn?.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(`${item.topic}\n\n${previewText}`);
+              if (copyBtn) {
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
+              }
+            } catch {}
+          });
+
+          deleteBtn?.addEventListener('click', async () => {
+            try {
+              deleteBtn.textContent = '...';
+              const delRes = await fetch(`/api/history?id=${item.id}`, {
+                method: 'DELETE',
+                credentials: 'same-origin',
+              });
+              if (delRes.ok) {
+                await loadPersonalHistory();
+                if (typeof window.refreshRecentHistory === 'function') {
+                  window.refreshRecentHistory();
+                }
+              }
+            } catch (err) {
+              console.error('Delete history item failed:', err);
+            }
+          });
+
+          historyList.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Personal history fetch error:', err);
+        historyList.innerHTML =
+          '<div class="text-center py-6 text-xs font-mono text-amber-600 dark:text-amber-400">Failed to load personal history.</div>';
+      }
+    }
+
+    async function syncSession() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        const data = await res.json();
+        const username = data.authenticated ? data.username : null;
+        broadcastAuthChange(username);
+        updateModalView(username);
+        return username;
+      } catch {
+        return null;
+      }
+    }
+
+    window.openAccountModal = async function (preferredMode, nextUrl) {
+      if (!modal) return;
+      if (nextUrl !== undefined) {
+        pendingRedirect = sanitizeNextPath(nextUrl);
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (preferredMode === 'register' || preferredMode === 'signup') {
+        setAuthMode('register');
+      } else if (preferredMode === 'login' || preferredMode === 'signin') {
+        setAuthMode('login');
+      }
+
+      if (currentUser) {
+        if (pendingRedirect) {
+          const target = pendingRedirect;
+          pendingRedirect = null;
+          window.location.href = target;
+          return;
+        }
+        updateModalView(currentUser);
+        await loadPersonalHistory();
+      } else {
+        updateModalView(null);
+        setTimeout(() => usernameInput?.focus(), 40);
+      }
+    };
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    tabLogin?.addEventListener('click', () => setAuthMode('login'));
+    tabRegister?.addEventListener('click', () => setAuthMode('register'));
+
+    togglePwdBtn?.addEventListener('click', () => {
+      if (!passwordInput || !togglePwdBtn) return;
+      const isPwd = passwordInput.type === 'password';
+      passwordInput.type = isPwd ? 'text' : 'password';
+      togglePwdBtn.textContent = isPwd ? 'Hide' : 'Show';
+    });
+
+    authForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!usernameInput || !passwordInput) return;
+
+      authError?.classList.add('hidden');
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) {
+        submitLabel.textContent = authMode === 'register' ? 'Creating Account...' : 'Signing In...';
+      }
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ username, password, mode: authMode }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          if (authError) {
+            authError.textContent = data.error || 'Authentication failed.';
+            authError.classList.remove('hidden');
+          }
+          return;
+        }
+
+        passwordInput.value = '';
+        broadcastAuthChange(data.username);
+
+        if (pendingRedirect) {
+          const dest = pendingRedirect;
+          pendingRedirect = null;
+          window.location.href = dest;
+          return;
+        }
+
+        updateModalView(data.username);
+        await loadPersonalHistory();
+      } catch (err) {
+        if (authError) {
+          authError.textContent = 'Network error while signing in. Please try again.';
+          authError.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        setAuthMode(authMode);
+      }
+    });
+
+    signOutBtn?.addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+      } finally {
+        broadcastAuthChange(null);
+        updateModalView(null);
+        setAuthMode('login');
+        const p = window.location.pathname;
+        if (['/scripts', '/titles', '/descriptions', '/thumbnails'].some((prefix) => p === prefix || p.startsWith(prefix + '/'))) {
+          window.location.href = `/?auth=login&next=${encodeURIComponent(p + window.location.search)}`;
+        }
+      }
+    });
+
+    refreshBtn?.addEventListener('click', () => loadPersonalHistory());
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter || '';
+        filterButtons.forEach((b) => {
+          const active = (b.dataset.filter || '') === currentFilter;
+          b.className = active
+            ? 'acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#171717] dark:bg-white text-white dark:text-black cursor-pointer'
+            : 'acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white cursor-pointer';
+        });
+        loadPersonalHistory();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (currentUser) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http')) return;
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawHref, window.location.origin);
+      } catch {
+        return;
+      }
+
+      const p = parsedUrl.pathname;
+      const isTool = ['/scripts', '/titles', '/descriptions', '/thumbnails'].some(
+        (prefix) => p === prefix || p.startsWith(prefix + '/')
+      );
+      if (!isTool) return;
+
+      e.preventDefault();
+      const drawer = document.getElementById('mobileNavDrawer');
+      drawer?.classList.add('hidden');
+
+      const wantsSignup =
+        link.id === 'navStartCreatingBtn' ||
+        link.getAttribute('data-auth-mode') === 'signup' ||
+        parsedUrl.searchParams.get('signup') === '1';
+
+      const cleanParams = new URLSearchParams(parsedUrl.searchParams);
+      cleanParams.delete('signup');
+      const cleanQuery = cleanParams.toString() ? `?${cleanParams.toString()}` : '';
+      const nextTarget = `${p}${cleanQuery}${parsedUrl.hash || ''}`;
+
+      window.openAccountModal(wantsSignup ? 'register' : 'login', nextTarget);
+    });
+
+    function handleQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const authParam = params.get('auth');
+      const nextParam = sanitizeNextPath(params.get('next'));
+
+      if (!currentUser && (authParam === 'login' || authParam === 'signup')) {
+        const cleanedUrl = `${window.location.pathname}${window.location.hash || ''}`;
+        window.history.replaceState({}, '', cleanedUrl);
+        window.openAccountModal(authParam === 'signup' ? 'register' : 'login', nextParam || '/scripts');
+      }
+    }
+
+    async function initAccountModal() {
+      handleQueryParams();
+      await syncSession();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAccountModal);
+    } else {
+      initAccountModal();
+    }
+  })();
+</script>

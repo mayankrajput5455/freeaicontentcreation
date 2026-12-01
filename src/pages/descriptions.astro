@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
+import RecentHistory from '../components/RecentHistory.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -10,32 +11,15 @@ import Footer from '../components/Footer.astro';
   keywords="free ai description generator for youtube, ai description generator for youtube, free ai content creation tools, best free ai content creation tools 2026, Free Ai Content Creation"
 >
   <Navbar />
-  <main class="flex-1">
-    <!-- Breadcrumb Header -->
-    <div class="border-b border-[#ebebeb] dark:border-[#222222] bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md py-4 transition-colors">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between text-xs">
-        <div class="flex items-center gap-2 text-[#4d4d4d] dark:text-[#a1a1a1]">
-          <a href="/" class="hover:text-[#171717] dark:hover:text-white transition-colors">Home</a>
-          <span>/</span>
-          <span class="text-[#171717] dark:text-white font-medium">Descriptions & Chapters</span>
-        </div>
-        <div class="flex items-center gap-2 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>SEO Schema 00:00 Chapters Active</span>
-        </div>
-      </div>
-    </div>
+  <main class="flex-1 pt-28 sm:pt-40 md:pt-48">
+    <section class="relative w-full py-8 md:py-12 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
 
-    <!-- Description Studio Section -->
-    <section class="relative w-full py-12 md:py-20 border-b border-[#ebebeb] dark:border-[#222222] bg-transparent transition-colors duration-200 overflow-hidden">
-      
       <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20 flex items-center justify-center">
         <img src="/assets/bg-glow-mesh.svg" alt="" aria-hidden="true" class="w-full max-w-[1200px] object-cover select-none" />
       </div>
 
       <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 z-10 space-y-10">
-        
-        <!-- Header -->
+
         <div class="text-center max-w-3xl mx-auto space-y-3">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] shadow-whisper">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -47,13 +31,12 @@ import Footer from '../components/Footer.astro';
           <h1 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
             High-Converting Description Generator
           </h1>
-          
+
           <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
             YouTube algorithms index your first 200 characters and use timestamps to create Google Search video chapters. Generate high-retention descriptions in one click.
           </p>
         </div>
 
-        <!-- Input Form -->
         <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 sm:p-7 max-w-4xl mx-auto transition-colors">
           <form id="descStudioForm" class="space-y-4">
             <div>
@@ -64,7 +47,6 @@ import Footer from '../components/Footer.astro';
                 id="descTopicInput"
                 type="text"
                 required
-                value="How to Build an AI Agent in 2026"
                 placeholder="e.g. Complete Guide to AI Content Automation"
                 class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-sm sm:text-base border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3.5 py-2.5 transition-all outline-none"
               />
@@ -119,9 +101,14 @@ import Footer from '../components/Footer.astro';
           </form>
         </div>
 
-        <!-- Description Output Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
-          <!-- Main Output (2 Cols) -->
+        <div id="descLoadingState" class="hidden text-center py-10 space-y-2">
+          <div class="inline-block w-7 h-7 border-2 border-[#0070f3] border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-xs font-mono uppercase tracking-wider text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Writing SEO Description &amp; Timestamps with Gemini AI...
+          </p>
+        </div>
+
+        <div id="descResultsWrapper" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
           <div class="lg:col-span-2 bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#222222] pb-2.5">
               <span class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold">
@@ -130,7 +117,6 @@ import Footer from '../components/Footer.astro';
               <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Above 'Show More'</span>
             </div>
             <div id="hookDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs sm:text-sm text-[#171717] dark:text-[#ededed] font-sans leading-relaxed whitespace-pre-line">
-              <!-- Populated dynamically -->
             </div>
 
             <div class="flex items-center justify-between pt-1">
@@ -142,7 +128,6 @@ import Footer from '../components/Footer.astro';
               </button>
             </div>
             <div id="chaptersDisplayBox" class="bg-[#fafafa] dark:bg-[#141414] border border-[#ebebeb] dark:border-[#262626] rounded-md p-3 text-xs font-mono text-[#171717] dark:text-[#ededed] space-y-1">
-              <!-- Chapters -->
             </div>
 
             <div class="space-y-1.5 pt-1">
@@ -162,14 +147,12 @@ import Footer from '../components/Footer.astro';
             </div>
           </div>
 
-          <!-- Sidebar: Highlights & Hashtags -->
           <div class="space-y-4">
             <div class="bg-white dark:bg-[#0d0d0d] rounded-xl border border-[#ebebeb] dark:border-[#222222] shadow-whisper p-4 space-y-2">
               <span class="text-xs font-mono uppercase text-[#171717] dark:text-white font-semibold block">
                 Trending Hashtags
               </span>
               <div id="pageHashtagsList" class="flex flex-wrap gap-1.5">
-                <!-- Hashtags -->
               </div>
             </div>
 
@@ -178,7 +161,6 @@ import Footer from '../components/Footer.astro';
                 Video Takeaways
               </span>
               <div id="pageBulletsList" class="text-xs text-[#4d4d4d] dark:text-[#a1a1a1] space-y-1.5">
-                <!-- Bullets -->
               </div>
             </div>
           </div>
@@ -186,12 +168,15 @@ import Footer from '../components/Footer.astro';
 
       </div>
     </section>
+
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6">
+      <RecentHistory type="description" title="Recently Generated Descriptions in Database" />
+    </div>
   </main>
   <Footer />
 </Layout>
 
 <script>
-  import { generateMockResults, callMistralAI } from '../lib/mistral';
 
   function initDescPage() {
     const form = document.getElementById('descStudioForm');
@@ -203,8 +188,12 @@ import Footer from '../components/Footer.astro';
     const rawArea = document.getElementById('rawFullDescArea') as HTMLTextAreaElement;
     const hashtagsList = document.getElementById('pageHashtagsList');
     const bulletsList = document.getElementById('pageBulletsList');
+    const loadingState = document.getElementById('descLoadingState');
+    const resultsWrapper = document.getElementById('descResultsWrapper');
+    let currentChapters: { time: string; title: string }[] = [];
 
     function renderDesc(desc: any) {
+      currentChapters = desc.chapters || [];
       if (hookBox) hookBox.textContent = desc.hookLines;
       if (chaptersBox) {
         chaptersBox.innerHTML = desc.chapters
@@ -226,7 +215,9 @@ import Footer from '../components/Footer.astro';
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const topic = topicInput?.value.trim() || 'How to Build an AI Agent in 2026';
+      const topic = topicInput?.value.trim();
+      if (!topic) return;
+
       const geminiKey = localStorage.getItem('gemini_api_key') || '';
       const mistralKey = localStorage.getItem('mistral_api_key') || '';
       const userApiKey = geminiKey || mistralKey || '';
@@ -235,6 +226,9 @@ import Footer from '../components/Footer.astro';
         niche: nicheSelect?.value,
         tone: toneSelect?.value,
       };
+
+      loadingState?.classList.remove('hidden');
+      resultsWrapper?.classList.add('hidden');
 
       try {
         const response = await fetch('/api/generate-metadata', {
@@ -255,10 +249,16 @@ import Footer from '../components/Footer.astro';
 
         const data = await response.json();
         renderDesc(data.data.description);
+        resultsWrapper?.classList.remove('hidden');
+        resultsWrapper?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof (window as any).refreshRecentHistory === 'function') {
+          (window as any).refreshRecentHistory();
+        }
       } catch (err) {
-        console.error('API description error, using fallback:', err);
-        const fallback = generateMockResults(options);
-        renderDesc(fallback.description);
+        console.error('API description error:', err);
+        alert('Failed to generate description. Please try again.');
+      } finally {
+        loadingState?.classList.add('hidden');
       }
     });
 
@@ -270,16 +270,28 @@ import Footer from '../components/Footer.astro';
     });
 
     document.getElementById('copyTimestampsOnlyBtn')?.addEventListener('click', () => {
-      const topic = topicInput?.value.trim() || 'Video';
-      const mock = generateMockResults({ topic });
-      const text = mock.description.chapters.map((c) => `${c.time} - ${c.title}`).join('\n');
+      if (!currentChapters.length) return;
+      const text = currentChapters.map((c) => `${c.time} - ${c.title}`).join('\n');
       navigator.clipboard.writeText(text);
       alert('Chapters copied!');
     });
 
-    // Initial render
-    const initial = generateMockResults({ topic: 'How to Build an AI Agent in 2026' });
-    renderDesc(initial.description);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('prefill') === '1') {
+      try {
+        const raw = sessionStorage.getItem('prefill_descriptions_studio');
+        if (raw) {
+          const prefill = JSON.parse(raw);
+          if (topicInput && prefill.topic) topicInput.value = prefill.topic;
+          if (prefill.description) {
+            renderDesc(prefill.description);
+            resultsWrapper?.classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        console.warn('Failed to load prefill description:', e);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -1,15 +1,20 @@
 import type { APIRoute } from 'astro';
+import { getAuthenticatedUsername } from '../../lib/auth';
 import { generateThumbnailWithAI } from '../../lib/ai-engine';
 import { saveGeneration } from '../../lib/db';
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const body = await request.json();
     const {
       topic = '',
       niche = 'Tech & AI',
+      archetype = 'mrbeast',
+      sceneSubject = '',
+      emotion = 'shocked',
       style = 'Cinematic Neon 3D',
       hasSubject = false,
+      hookElements = ['arrow', 'rim-glow'],
       customApiKey,
     } = body;
 
@@ -21,15 +26,21 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const { data: completeResult, provider } = await generateThumbnailWithAI(
-      topic.trim(),
-      niche,
-      style,
-      hasSubject,
+      {
+        topic: topic.trim(),
+        niche,
+        archetype,
+        sceneSubject,
+        emotion,
+        style,
+        hasSubject,
+        hookElements,
+      },
       customApiKey
     );
 
-    // Save to Neon PostgreSQL
-    const savedId = await saveGeneration('thumbnail', 'long', topic, completeResult);
+    const username = getAuthenticatedUsername(cookies);
+    const savedId = await saveGeneration('thumbnail', 'long', topic, completeResult, username);
 
     return new Response(
       JSON.stringify({
