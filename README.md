@@ -143,14 +143,20 @@ The development server starts on `http://localhost:4321` by default.
 
 ## Deployment
 
-This project builds as a standalone Node.js SSR server via `@astrojs/node`:
+This project uses Astro's Cloudflare adapter and deploys as a Cloudflare Worker. A local build does not publish changes:
 
 ```bash
 npm run build
-node ./dist/server/entry.mjs
 ```
 
-Configure `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DATABASE_URL`, `AUTH_SECRET`, and `RESEND_API_KEY` in your hosting provider's environment settings (e.g. Railway, Render, Fly.io, DigitalOcean, or a Node VPS), and ensure `HOST=0.0.0.0` and `PORT` are set as required by your platform.
+To build and publish the Worker, authenticate Wrangler with the Cloudflare account that manages the site, then run:
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+Configure the required application secrets and variables (`GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DATABASE_URL`, `AUTH_SECRET`, `RESEND_API_KEY`, and `PUBLIC_SITE_URL`) in the Cloudflare Worker settings or with Wrangler before deploying. Confirm the Worker is connected to the `freeaicontentcreator.com` custom domain in Cloudflare.
 
 ---
 

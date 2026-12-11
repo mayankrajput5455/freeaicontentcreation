@@ -15,44 +15,53 @@ export function generateMockResults(options: GenerationOptions): SuiteResult {
   const topic = options.topic.trim() || 'How to Grow on YouTube in 2026';
   const niche = options.niche || 'Technology & Creator Economy';
   const tone = options.tone || 'Viral & High-CTR';
+  const language = options.language || 'English';
 
-  const titles: TitleResult[] = [
-    {
-      title: `I Tried ${topic} For 30 Days (Here's What Happened)`,
-      charCount: `I Tried ${topic} For 30 Days (Here's What Happened)`.length,
-      ctrScore: 96,
-      hookType: 'Curiosity Gap & Proof',
-      reason: 'First-person case studies create an immediate open loop that viewers feel compelled to click.',
-    },
-    {
-      title: `The ${topic} Mistake 99% Of Creators Are Making`,
-      charCount: `The ${topic} Mistake 99% Of Creators Are Making`.length,
-      ctrScore: 93,
-      hookType: 'Loss Aversion & FOMO',
-      reason: 'Triggers psychological fear of missing out or doing things the wrong way.',
-    },
-    {
-      title: `How To Master ${topic} in 15 Minutes (Step-by-Step)`,
-      charCount: `How To Master ${topic} in 15 Minutes (Step-by-Step)`.length,
-      ctrScore: 89,
-      hookType: 'High Utility & Time Value',
-      reason: 'Low time commitment paired with clear practical takeaway drives high intent search clicks.',
-    },
-    {
-      title: `Why ${topic} Will Change Everything in 2026`,
-      charCount: `Why ${topic} Will Change Everything in 2026`.length,
-      ctrScore: 91,
-      hookType: 'Urgency & Future Trend',
-      reason: 'Forward-looking perspective positions you as an authoritative thought leader.',
-    },
-    {
-      title: `Stop Doing ${topic} Like This (Do This Instead)`,
-      charCount: `Stop Doing ${topic} Like This (Do This Instead)`.length,
-      ctrScore: 94,
-      hookType: 'Pattern Interrupt',
-      reason: 'Direct command disrupts scroll inertia and triggers curiosity about alternative methods.',
-    },
-  ];
+  // Language-specific description content - set conditionally below
+  let hookLines, summary, bulletPoints, cta, hashtags;
+
+  if (language === 'Hindi') {
+    const cleanTag = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const nicheClean = (niche || 'Technology').toLowerCase().replace(/[^a-z0-9]/g, '');
+    hashtagHindi = [`#${cleanTag}`, `#${nicheClean}`, '#ContentCreation', '#YouTubeGrowth', '#AIContent'];
+    hookLines = `Looking to master ${topic}? In this video, we break down the exact blueprint, real data, and actionable steps to get ahead without the fluff.\n\nMake sure to watch until the end for the key framework that changes everything!`;
+    summary = `In this comprehensive guide on ${topic}, we dissect the proven strategies, real-world case studies, and practical workflows that top creators and professionals use। चाहे आप just getting started या scaling to the next level, this video gives you an unfair advantage।`;
+    bulletPoints = [
+      `${topic} के लिए #1 breakthrough strategy बिना trial and error के weeks बर्बाद किए।`,
+      `Exact setup, tools, and best practices ka walkthrough।`,
+      `Common pitfalls jo creators time and views cost karte hain, plus kaise unhe avoid karein।`,
+      `Apni own workflow par immediately apply karne योग्य actionable checklist।`,
+    ];
+    cta = `🔔 Free AI Content Creator ke liye weekly creator guides ke liye subscribe करें।\n👍 Agar ye video aapne madad ki, to like button dabayen aur doston saath share karein!\n💬 niche ki aapki samasya par comments karein: aapca ${topic} sabse badhkar challenge kya hai?`;
+    hashtags = hashtagHindi.join(' ');
+  } else if (language === 'Hinglish') {
+    const cleanTag = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const nicheClean = (niche || 'Technology').toLowerCase().replace(/[^a-z0-9]/g, '');
+    hashtags = [`#${cleanTag}`, `#${nicheClean}`, '#ContentCreation', '#YouTubeGrowth', '#AIContent'];
+    hookLines = `Looking to master ${topic}? In this video, we break down the exact blueprint, real data, and actionable steps to get ahead without the fluff.\n\nDosto, dekhiye taki aap sanskarsheelta se aage badh sakte bin fluff ke!`;
+    summary = `In this comprehensive guide on ${topic}, we dissect the proven strategies, real-world case studies, and practical workflows that top creators and professionals use। Chahe aap shuru kar rahe hain ya scaling kar rahe hain, ye video aapko unfair advantage dega।`;
+    bulletPoints = [
+      `${topic} ke liye #1 breakthrough strategy bina trial and error ke weeks barbaad nahi karenge।`,
+      `Exact setup, tools, aur best practices ka walkthrough।`,
+      `Common pitfalls jo creators time aur views barbaad karte hain, unhe kaise avoid karein।`,
+      `Apni workflow par immediately apply karne wale actionable checklist।`,
+    ];
+    cta = `🔔 Free AI Content Creator ke liye weekly creator guides ke liye subscribe karein!\n👍 Agar ye video aapne madad ki, to like karein aur doston saath share karein!\n💬 niche ki aapki samasya par comments karein: aapca ${topic} sabse bada challenge kya hai?`;
+  } else {
+    // English (default)
+    const cleanTag = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const nicheClean = (niche || 'Technology').toLowerCase().replace(/[^a-z0-9]/g, '');
+    hashtags = [`#${cleanTag}`, `#${nicheClean}`, '#ContentCreation', '#YouTubeGrowth', '#AIContent'];
+    hookLines = `Looking to master ${topic}? In this video, we break down the exact blueprint, real data, and actionable steps to get ahead without the fluff.\n\nMake sure to watch until the end for the key framework that changes everything!`;
+    summary = `In this comprehensive guide on ${topic}, we dissect the proven strategies, real-world case studies, and practical workflows that top creators and professionals use. Whether you are just getting started or scaling to the next level, this video gives you an unfair advantage.`;
+    bulletPoints = [
+      `The #1 breakthrough strategy for ${topic} without wasting weeks of trial and error.`,
+      `A walkthrough of the exact setup, tools, and best practices.`,
+      `Common pitfalls that cost creators time and views, plus how to avoid them.`,
+      `Actionable checklist you can apply immediately to your own workflow.`,
+    ];
+    cta = `🔔 Subscribe to Free AI Content Creator for weekly creator guides!\n👍 If this video helped you, smash the like button and share it with a friend.\n💬 Leave a comment below: What is your biggest challenge with ${topic}?`;
+  }
 
   const chapters = [
     { time: '00:00', title: `The Truth About ${topic}` },
@@ -61,28 +70,6 @@ export function generateMockResults(options: GenerationOptions): SuiteResult {
     { time: '08:30', title: 'Real Examples & Case Study' },
     { time: '11:15', title: 'Pro Tips & Future Roadmap' },
     { time: '13:40', title: 'Actionable Checklist & Next Steps' },
-  ];
-
-  const bulletPoints = [
-    `The #1 breakthrough strategy for ${topic} without wasting weeks of trial and error.`,
-    `A walkthrough of the exact setup, tools, and best practices.`,
-    `Common pitfalls that cost creators time and views, plus how to avoid them.`,
-    `Actionable checklist you can apply immediately to your own workflow.`,
-  ];
-
-  const hookLines = `Looking to master ${topic}? In this video, we break down the exact blueprint, real data, and actionable steps to get ahead without the fluff.\n\nMake sure to watch until the end for the key framework that changes everything!`;
-
-  const summary = `In this comprehensive guide on ${topic}, we dissect the proven strategies, real-world case studies, and practical workflows that top creators and professionals use. Whether you are just getting started or scaling to the next level, this video gives you an unfair advantage.`;
-
-  const cta = `🔔 Subscribe to Free AI Content Creator for weekly creator guides!\n👍 If this video helped you, smash the like button and share it with a friend.\n💬 Leave a comment below: What is your biggest challenge with ${topic}?`;
-
-  const cleanTag = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const hashtags = [
-    `#${cleanTag}`,
-    `#${niche.toLowerCase().replace(/[^a-z0-9]/g, '')}`,
-    '#ContentCreation',
-    '#YouTubeGrowth',
-    '#AIContent',
   ];
 
   const rawDescription = `${hookLines}
