@@ -1,11 +1,11 @@
 import { neon } from '@neondatabase/serverless';
 import { getServerEnv } from './env';
 
-const FALLBACK_DATABASE_URL =
-  'postgresql://neondb_owner:npg_igYOFcuh4l7x@ep-sparkling-pine-ay4nt8sr.c-5.us-east-2.aws.neon.tech/neondb?sslmode=require';
-
 function getSql() {
-  const databaseUrl = getServerEnv('DATABASE_URL') || FALLBACK_DATABASE_URL;
+  const databaseUrl = getServerEnv('DATABASE_URL');
+  if (!databaseUrl) {
+    throw new Error('DATABASE_URL is not configured');
+  }
   return neon(databaseUrl);
 }
 
@@ -22,6 +22,8 @@ interface SavedGeneration {
 interface CreatorAccount {
   id: number;
   username: string;
+  email: string | null;
+  email_verified: boolean;
   password_hash: string;
   created_at: string;
 }
@@ -39,6 +41,67 @@ async function ensureDatabaseSchema(): Promise<void> {
           password_hash TEXT NOT NULL,
           created_at TIMESTAMPTZ DEFAULT NOW()
         );
+      `;
+      await sql`
+        ALTER TABLE creator_accounts
+        ADD COLUMN IF NOT EXISTS email VARCHAR(254);
+      `;
+      await sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_creator_accounts_email_lower
+        ON creator_accounts (LOWER(email))
+        WHERE email IS NOT NULL;
+      `;
+      // Grandfather accounts that existed before email verification was
+      // introduced: adding the column with DEFAULT TRUE marks them verified.
+      // The default is then switched to FALSE so new rows start unverified.
+      await sql`
+        ALTER TABLE creator_accounts
+        ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT TRUE;
+      `;
+      await sql`
+        ALTER TABLE creator_accounts
+        ALTER COLUMN email_verified SET DEFAULT FALSE;
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS email_verification_tokens (
+          id SERIAL PRIMARY KEY,
+          username VARCHAR(64) NOT NULL,
+          email VARCHAR(254),
+          token_hash VARCHAR(128) UNIQUE NOT NULL,
+          expires_at TIMESTAMPTZ NOT NULL,
+          used_at TIMESTAMPTZ,
+          created_at TIMESTAMPTZ DEFAULT NOW()
+        );
+      `;
+      await sql`
+        ALTER TABLE email_verification_tokens
+        ADD COLUMN IF NOT EXISTS email VARCHAR(254);
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_email_verification_tokens_username
+        ON email_verification_tokens (username, created_at DESC);
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_email_verification_tokens_token_hash
+        ON email_verification_tokens (token_hash);
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS password_reset_tokens (
+          id SERIAL PRIMARY KEY,
+          username VARCHAR(64) NOT NULL,
+          token_hash VARCHAR(128) UNIQUE NOT NULL,
+          expires_at TIMESTAMPTZ NOT NULL,
+          used_at TIMESTAMPTZ,
+          created_at TIMESTAMPTZ DEFAULT NOW()
+        );
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_username
+        ON password_reset_tokens (username, created_at DESC);
+      `;
+      await sql`
+        CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_token_hash
+        ON password_reset_tokens (token_hash);
       `;
       await sql`
         CREATE TABLE IF NOT EXISTS generations (
@@ -71,7 +134,7 @@ export async function getCreatorAccount(username: string): Promise<CreatorAccoun
   await ensureDatabaseSchema();
   const sql = getSql();
   const rows = await sql`
-    SELECT id, username, password_hash, created_at
+    SELECT id, username, email, email_verified, password_hash, created_at
     FROM creator_accounts
     WHERE username = ${username}
     LIMIT 1;
@@ -79,18 +142,220 @@ export async function getCreatorAccount(username: string): Promise<CreatorAccoun
   return (rows[0] as CreatorAccount) || null;
 }
 
+export async function getCreatorAccountByEmail(email: string): Promise<CreatorAccount | null> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id, username, email, email_verified, password_hash, created_at
+    FROM creator_accounts
+    WHERE LOWER(email) = LOWER(${email})
+    LIMIT 1;
+  `;
+  return (rows[0] as CreatorAccount) || null;
+}
+
 export async function createCreatorAccount(
   username: string,
-  passwordHash: string
+  passwordHash: string,
+  email: string
 ): Promise<{ id: number; username: string }> {
   await ensureDatabaseSchema();
   const sql = getSql();
   const rows = await sql`
-    INSERT INTO creator_accounts (username, password_hash)
-    VALUES (${username}, ${passwordHash})
+    INSERT INTO creator_accounts (username, password_hash, email, email_verified)
+    VALUES (${username}, ${passwordHash}, ${email}, FALSE)
     RETURNING id, username;
   `;
   return rows[0] as { id: number; username: string };
+}
+
+export async function updateCreatorPassword(
+  username: string,
+  passwordHash: string
+): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE creator_accounts
+    SET password_hash = ${passwordHash}
+    WHERE username = ${username}
+    RETURNING id;
+  `;
+  return rows.length > 0;
+}
+
+export async function updateCreatorEmail(username: string, email: string): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE creator_accounts
+    SET email = ${email}, email_verified = FALSE
+    WHERE username = ${username}
+    RETURNING id;
+  `;
+  return rows.length > 0;
+}
+
+export async function setCreatorEmailVerified(username: string): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE creator_accounts
+    SET email_verified = TRUE
+    WHERE username = ${username}
+    RETURNING id;
+  `;
+  return rows.length > 0;
+}
+
+export async function createEmailVerificationToken(
+  username: string,
+  email: string,
+  tokenHash: string,
+  expiresAt: Date
+): Promise<void> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  await sql`
+    DELETE FROM email_verification_tokens
+    WHERE username = ${username}
+      AND (used_at IS NOT NULL OR expires_at < NOW());
+  `;
+  await sql`
+    UPDATE email_verification_tokens
+    SET used_at = NOW()
+    WHERE username = ${username}
+      AND used_at IS NULL;
+  `;
+  await sql`
+    INSERT INTO email_verification_tokens (username, email, token_hash, expires_at)
+    VALUES (${username}, ${email}, ${tokenHash}, ${expiresAt.toISOString()});
+  `;
+}
+
+export async function hasRecentEmailVerificationToken(
+  username: string,
+  withinSeconds = 60
+): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id
+    FROM email_verification_tokens
+    WHERE username = ${username}
+      AND used_at IS NULL
+      AND expires_at > NOW()
+      AND created_at > NOW() - make_interval(secs => ${withinSeconds})
+    LIMIT 1;
+  `;
+  return rows.length > 0;
+}
+
+export async function consumeEmailVerificationToken(
+  tokenHash: string
+): Promise<{ username: string; email: string | null } | null> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE email_verification_tokens
+    SET used_at = NOW()
+    WHERE token_hash = ${tokenHash}
+      AND used_at IS NULL
+      AND expires_at > NOW()
+    RETURNING username, email;
+  `;
+  const row = rows[0] as { username: string; email: string | null } | undefined;
+  return row || null;
+}
+
+export async function invalidateEmailVerificationTokens(username: string): Promise<void> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  await sql`
+    UPDATE email_verification_tokens
+    SET used_at = NOW()
+    WHERE username = ${username}
+      AND used_at IS NULL;
+  `;
+}
+
+export async function createPasswordResetToken(
+  username: string,
+  tokenHash: string,
+  expiresAt: Date
+): Promise<void> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  await sql`
+    DELETE FROM password_reset_tokens
+    WHERE username = ${username}
+      AND (used_at IS NOT NULL OR expires_at < NOW());
+  `;
+  await sql`
+    UPDATE password_reset_tokens
+    SET used_at = NOW()
+    WHERE username = ${username}
+      AND used_at IS NULL;
+  `;
+  await sql`
+    INSERT INTO password_reset_tokens (username, token_hash, expires_at)
+    VALUES (${username}, ${tokenHash}, ${expiresAt.toISOString()});
+  `;
+}
+
+export async function hasRecentPasswordResetToken(
+  username: string,
+  withinSeconds = 60
+): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id
+    FROM password_reset_tokens
+    WHERE username = ${username}
+      AND created_at > NOW() - make_interval(secs => ${withinSeconds})
+    LIMIT 1;
+  `;
+  return rows.length > 0;
+}
+
+export async function isPasswordResetTokenValid(tokenHash: string): Promise<boolean> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id
+    FROM password_reset_tokens
+    WHERE token_hash = ${tokenHash}
+      AND used_at IS NULL
+      AND expires_at > NOW()
+    LIMIT 1;
+  `;
+  return rows.length > 0;
+}
+
+export async function consumePasswordResetToken(tokenHash: string): Promise<string | null> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE password_reset_tokens
+    SET used_at = NOW()
+    WHERE token_hash = ${tokenHash}
+      AND used_at IS NULL
+      AND expires_at > NOW()
+    RETURNING username;
+  `;
+  return (rows[0] as { username: string } | undefined)?.username || null;
+}
+
+export async function invalidatePasswordResetTokens(username: string): Promise<void> {
+  await ensureDatabaseSchema();
+  const sql = getSql();
+  await sql`
+    UPDATE password_reset_tokens
+    SET used_at = NOW()
+    WHERE username = ${username}
+      AND used_at IS NULL;
+  `;
 }
 
 export async function saveGeneration(

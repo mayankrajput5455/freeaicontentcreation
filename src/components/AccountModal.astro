@@ -75,6 +75,30 @@
           <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373]">
             3-32 characters: letters, numbers, underscores, dots, or hyphens.
           </p>
+          <p
+            id="accountUsernameStatus"
+            class="mt-1 text-[11px] font-medium hidden"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <div id="accountEmailWrap" class="hidden">
+          <label for="accountEmailInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Email
+          </label>
+          <input
+            id="accountEmailInput"
+            name="email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
+          />
+          <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373]">
+            We'll send a verification link. Verify your email, then sign in.
+          </p>
         </div>
 
         <div>
@@ -101,7 +125,59 @@
               Show
             </button>
           </div>
+          <div id="accountPasswordStrength" class="mt-2 space-y-1.5 hidden">
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="account-pwd-segment h-1 flex-1 rounded-full bg-[#ebebeb] dark:bg-[#2a2a2a] transition-colors"></span>
+              <span class="account-pwd-segment h-1 flex-1 rounded-full bg-[#ebebeb] dark:bg-[#2a2a2a] transition-colors"></span>
+              <span class="account-pwd-segment h-1 flex-1 rounded-full bg-[#ebebeb] dark:bg-[#2a2a2a] transition-colors"></span>
+              <span class="account-pwd-segment h-1 flex-1 rounded-full bg-[#ebebeb] dark:bg-[#2a2a2a] transition-colors"></span>
+            </div>
+            <p
+              id="accountPasswordStrengthLabel"
+              class="text-[11px] font-mono text-[#8f8f8f] dark:text-[#737373]"
+            >
+              Use 8+ characters with uppercase, lowercase, a number &amp; a symbol.
+            </p>
+          </div>
         </div>
+
+        <div id="accountConfirmPasswordWrap" class="hidden">
+          <label for="accountConfirmPasswordInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Confirm password
+          </label>
+          <input
+            id="accountConfirmPasswordInput"
+            name="confirmPassword"
+            type="password"
+            maxlength="128"
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+            class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
+          />
+          <p
+            id="accountPasswordMatch"
+            class="mt-1 text-[11px] font-medium hidden"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <div id="accountForgotPasswordWrap" class="text-right">
+          <button
+            id="accountForgotPasswordBtn"
+            type="button"
+            class="text-[11px] font-mono text-[#0070f3] dark:text-[#50e3c2] hover:underline transition-colors cursor-pointer"
+          >
+            Forgot password?
+          </button>
+        </div>
+
+        <div
+          id="accountAuthNotice"
+          class="hidden p-2.5 rounded-lg border text-xs font-medium leading-relaxed"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <div
           id="accountAuthError"
@@ -109,17 +185,72 @@
         ></div>
 
         <button
+          id="accountResendVerificationBtn"
+          type="button"
+          class="hidden w-full py-2 px-3 rounded-full border border-[#0070f3]/30 bg-[#0070f3]/5 text-[11px] font-mono font-medium text-[#0070f3] dark:text-[#50e3c2] hover:bg-[#0070f3]/10 transition-colors cursor-pointer"
+        >
+          Resend verification email
+        </button>
+
+        <button
           id="accountAuthSubmitBtn"
           type="submit"
           class="w-full py-2.5 px-4 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs sm:text-sm font-semibold shadow-whisper transition-all cursor-pointer flex items-center justify-center gap-2"
         >
-          <span id="accountAuthSubmitLabel">Sign In to Personal History</span>
+          <span id="accountAuthSubmitLabel">Sign In &amp; Unlock All Studios</span>
         </button>
       </form>
 
       <div class="p-3 rounded-lg border border-[#ebebeb] dark:border-[#222222] bg-[#fafafa] dark:bg-[#171717] text-[11px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
         Every script, title set, SEO description, and thumbnail concept you generate while signed in is automatically saved under your username in Neon PostgreSQL.
       </div>
+    </div>
+
+    <div id="accountForgotView" class="hidden space-y-4">
+      <form id="accountForgotForm" class="space-y-3.5">
+        <div>
+          <label for="accountForgotEmailInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Account email
+          </label>
+          <input
+            id="accountForgotEmailInput"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
+          />
+          <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373] leading-relaxed">
+            Enter the email linked to your account. We'll send a one-time reset link from
+            support@freeaicontentcreator.com. The link is valid for 30 minutes.
+          </p>
+        </div>
+
+        <div
+          id="accountForgotMessage"
+          class="hidden p-2.5 rounded-lg border text-xs font-medium leading-relaxed"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <button
+          id="accountForgotSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs sm:text-sm font-semibold shadow-whisper transition-all cursor-pointer"
+        >
+          Send reset link
+        </button>
+      </form>
+
+      <button
+        id="accountForgotBackBtn"
+        type="button"
+        class="w-full text-center text-[11px] font-mono text-[#666666] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
+      >
+        ← Back to Sign In
+      </button>
     </div>
 
     <div id="accountHistoryView" class="hidden flex-1 min-h-0 flex-col space-y-3">
@@ -134,7 +265,14 @@
           </span>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="accountChangePasswordBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-mono text-[#0070f3] dark:text-[#50e3c2] hover:bg-[#0070f3]/10 dark:hover:bg-[#50e3c2]/10 transition-colors cursor-pointer"
+          >
+            🔒 Change Password
+          </button>
           <button
             id="accountHistoryRefreshBtn"
             type="button"
@@ -151,6 +289,114 @@
           </button>
         </div>
       </div>
+
+      <form
+        id="accountChangePasswordForm"
+        class="hidden p-3.5 rounded-xl border border-[#ebebeb] dark:border-[#242424] bg-[#fafafa] dark:bg-[#171717] space-y-3 shrink-0"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-semibold text-[#171717] dark:text-white uppercase tracking-wider font-mono">
+            Change password
+          </h4>
+          <span id="accountChangePasswordUser" class="text-[10px] font-mono text-[#8f8f8f] dark:text-[#737373]">@creator</span>
+        </div>
+
+        <div>
+          <label for="accountEmailUpdateInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+            Account email (for password resets)
+          </label>
+          <input
+            id="accountEmailUpdateInput"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full bg-white dark:bg-[#111111] text-xs text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3 py-2 outline-none transition-colors"
+          />
+          <p class="mt-1 text-[10px] text-[#8f8f8f] dark:text-[#737373]">
+            Leave blank to keep your current email. Changing it sends a verification link — verify
+            before signing in with the new address.
+          </p>
+        </div>
+
+        <div>
+          <label for="accountCurrentPasswordInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+            Current password
+          </label>
+          <input
+            id="accountCurrentPasswordInput"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            placeholder="Enter your current password"
+            class="w-full bg-white dark:bg-[#111111] text-xs text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3 py-2 outline-none transition-colors"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accountNewPasswordInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+              New password (optional)
+            </label>
+            <input
+              id="accountNewPasswordInput"
+              type="password"
+              autocomplete="new-password"
+              maxlength="128"
+              placeholder="Enter a new password"
+              class="w-full bg-white dark:bg-[#111111] text-xs text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3 py-2 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label for="accountConfirmNewPasswordInput" class="block text-[10px] font-mono uppercase text-[#4d4d4d] dark:text-[#a1a1a1] mb-1">
+              Confirm new password
+            </label>
+            <input
+              id="accountConfirmNewPasswordInput"
+              type="password"
+              autocomplete="new-password"
+              maxlength="128"
+              placeholder="Re-enter the new password"
+              class="w-full bg-white dark:bg-[#111111] text-xs text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3 py-2 outline-none transition-colors"
+            />
+          </div>
+        </div>
+
+        <p
+          id="accountChangePasswordMatch"
+          class="text-[11px] font-medium hidden"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <p class="text-[10px] text-[#8f8f8f] dark:text-[#737373] leading-relaxed">
+          Use 8+ characters with uppercase, lowercase, a number, and a symbol.
+        </p>
+
+        <div
+          id="accountChangePasswordMessage"
+          class="hidden p-2 rounded-lg border text-[11px] font-medium leading-relaxed"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="accountChangePasswordSubmitBtn"
+            type="submit"
+            class="px-4 py-1.5 rounded-full bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 text-white dark:text-black text-xs font-semibold shadow-whisper transition-all cursor-pointer"
+          >
+            Update security settings
+          </button>
+          <button
+            id="accountChangePasswordCancelBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-mono text-[#666666] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white border border-[#ebebeb] dark:border-[#262626] transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
 
       <div id="accountHistoryFilters" class="flex flex-wrap items-center gap-1.5 shrink-0">
         <button type="button" data-filter="" class="acct-filter-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#171717] dark:bg-white text-white dark:text-black cursor-pointer">
@@ -197,6 +443,8 @@
     const passwordInput = document.getElementById('accountPasswordInput');
     const togglePwdBtn = document.getElementById('toggleAccountPasswordBtn');
     const authError = document.getElementById('accountAuthError');
+    const authNotice = document.getElementById('accountAuthNotice');
+    const resendVerificationBtn = document.getElementById('accountResendVerificationBtn');
     const submitBtn = document.getElementById('accountAuthSubmitBtn');
     const submitLabel = document.getElementById('accountAuthSubmitLabel');
 
@@ -206,10 +454,49 @@
     const signOutBtn = document.getElementById('accountSignOutBtn');
     const historyList = document.getElementById('accountHistoryList');
     const filterButtons = document.querySelectorAll('.acct-filter-btn');
+    const usernameStatus = document.getElementById('accountUsernameStatus');
+    const passwordStrength = document.getElementById('accountPasswordStrength');
+    const passwordStrengthLabel = document.getElementById('accountPasswordStrengthLabel');
+    const passwordSegments = document.querySelectorAll('.account-pwd-segment');
+
+    const emailWrap = document.getElementById('accountEmailWrap');
+    const emailInput = document.getElementById('accountEmailInput');
+    const confirmPasswordWrap = document.getElementById('accountConfirmPasswordWrap');
+    const confirmPasswordInput = document.getElementById('accountConfirmPasswordInput');
+    const passwordMatchStatus = document.getElementById('accountPasswordMatch');
+    const forgotPasswordWrap = document.getElementById('accountForgotPasswordWrap');
+    const forgotPasswordBtn = document.getElementById('accountForgotPasswordBtn');
+    const forgotView = document.getElementById('accountForgotView');
+    const forgotForm = document.getElementById('accountForgotForm');
+    const forgotEmailInput = document.getElementById('accountForgotEmailInput');
+    const forgotMessage = document.getElementById('accountForgotMessage');
+    const forgotSubmitBtn = document.getElementById('accountForgotSubmitBtn');
+    const forgotBackBtn = document.getElementById('accountForgotBackBtn');
+
+    const changePasswordBtn = document.getElementById('accountChangePasswordBtn');
+    const changePasswordForm = document.getElementById('accountChangePasswordForm');
+    const changePasswordUser = document.getElementById('accountChangePasswordUser');
+    const changeEmailInput = document.getElementById('accountEmailUpdateInput');
+    const currentPasswordInput = document.getElementById('accountCurrentPasswordInput');
+    const newPasswordInput = document.getElementById('accountNewPasswordInput');
+    const confirmNewPasswordInput = document.getElementById('accountConfirmNewPasswordInput');
+    const changePasswordMatch = document.getElementById('accountChangePasswordMatch');
+    const changePasswordMessage = document.getElementById('accountChangePasswordMessage');
+    const changePasswordSubmitBtn = document.getElementById('accountChangePasswordSubmitBtn');
+    const changePasswordCancelBtn = document.getElementById('accountChangePasswordCancelBtn');
+
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const USERNAME_PATTERN = /^[a-z0-9_.-]{3,32}$/;
+    const PASSWORD_MIN_LENGTH = 8;
+    let usernameCheckTimer = null;
+    let usernameCheckSeq = 0;
+    let usernameTaken = false;
 
     let authMode = 'login';
     let currentFilter = '';
     let pendingRedirect = null;
+    let currentEmail = null;
     let currentUser =
       typeof window.__INITIAL_AUTH_USER__ === 'string' && window.__INITIAL_AUTH_USER__
         ? window.__INITIAL_AUTH_USER__
@@ -236,6 +523,224 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    function setUsernameStatus(kind, message) {
+      if (!usernameStatus) return;
+      const base = 'mt-1 text-[11px] font-medium';
+      if (!kind || !message) {
+        usernameStatus.className = `${base} hidden`;
+        usernameStatus.textContent = '';
+        return;
+      }
+      const colors = {
+        checking: 'text-[#8f8f8f] dark:text-[#737373]',
+        available: 'text-emerald-600 dark:text-emerald-400',
+        taken: 'text-red-600 dark:text-red-400',
+        invalid: 'text-amber-600 dark:text-amber-400',
+      };
+      usernameStatus.className = `${base} ${colors[kind] || colors.checking}`;
+      usernameStatus.textContent = message;
+    }
+
+    function getClientPasswordError(password) {
+      if (!password) return 'Password is required.';
+      if (password.length < PASSWORD_MIN_LENGTH) {
+        return `Password must be at least ${PASSWORD_MIN_LENGTH} characters long.`;
+      }
+      if (!/[a-z]/.test(password)) return 'Password must include at least one lowercase letter.';
+      if (!/[A-Z]/.test(password)) return 'Password must include at least one uppercase letter.';
+      if (!/[0-9]/.test(password)) return 'Password must include at least one number.';
+      if (!/[^A-Za-z0-9]/.test(password)) {
+        return 'Password must include at least one special character (e.g. ! @ # $ %).';
+      }
+      return null;
+    }
+
+    function updatePasswordStrength() {
+      const isRegister = authMode === 'register';
+      passwordStrength?.classList.toggle('hidden', !isRegister);
+      if (!isRegister || !passwordInput || !passwordStrengthLabel) return;
+
+      const password = passwordInput.value;
+      const met = [
+        password.length >= PASSWORD_MIN_LENGTH,
+        /[a-z]/.test(password),
+        /[A-Z]/.test(password),
+        /[0-9]/.test(password),
+        /[^A-Za-z0-9]/.test(password),
+      ].filter(Boolean).length;
+
+      let level = 0;
+      if (password.length > 0) level = 1;
+      if (met >= 3) level = 2;
+      if (met >= 4) level = 3;
+      if (met === 5) level = 4;
+
+      const filledColors = ['', 'bg-red-500', 'bg-amber-500', 'bg-sky-500', 'bg-emerald-500'];
+      passwordSegments.forEach((segment, index) => {
+        segment.className =
+          'account-pwd-segment h-1 flex-1 rounded-full transition-colors ' +
+          (index < level ? filledColors[level] : 'bg-[#ebebeb] dark:bg-[#2a2a2a]');
+      });
+
+      const labels = [
+        'Use 8+ characters with uppercase, lowercase, a number & a symbol.',
+        'Weak password — add at least 8 characters.',
+        'Fair password — keep adding variety.',
+        'Good password — almost strong enough.',
+        'Strong password ✓',
+      ];
+      passwordStrengthLabel.textContent = labels[level];
+      passwordStrengthLabel.className =
+        'text-[11px] font-mono ' +
+        (level === 4
+          ? 'text-emerald-600 dark:text-emerald-400'
+          : level === 3
+            ? 'text-sky-600 dark:text-sky-400'
+            : level === 2
+              ? 'text-amber-600 dark:text-amber-400'
+              : level === 1
+                ? 'text-red-600 dark:text-red-400'
+                : 'text-[#8f8f8f] dark:text-[#737373]');
+    }
+
+    function scheduleUsernameCheck() {
+      clearTimeout(usernameCheckTimer);
+      const seq = ++usernameCheckSeq;
+      usernameTaken = false;
+
+      if (authMode !== 'register' || !usernameInput) {
+        setUsernameStatus(null, null);
+        return;
+      }
+
+      const username = usernameInput.value.trim().toLowerCase();
+      if (!username) {
+        setUsernameStatus(null, null);
+        return;
+      }
+
+      if (!USERNAME_PATTERN.test(username)) {
+        setUsernameStatus('invalid', 'Use 3-32 characters: letters, numbers, _, . or -.');
+        return;
+      }
+
+      setUsernameStatus('checking', 'Checking username availability...');
+      usernameCheckTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(
+            `/api/auth/check-username?username=${encodeURIComponent(username)}`,
+            { credentials: 'same-origin', headers: { Accept: 'application/json' } }
+          );
+          const data = await res.json().catch(() => ({}));
+          if (seq !== usernameCheckSeq) return;
+
+          if (!res.ok || data.valid === false) {
+            setUsernameStatus(null, null);
+            return;
+          }
+
+          if (data.available) {
+            usernameTaken = false;
+            setUsernameStatus('available', '✓ Username is available');
+          } else {
+            usernameTaken = true;
+            setUsernameStatus('taken', '✗ That username is already taken. Try another.');
+          }
+        } catch {
+          if (seq === usernameCheckSeq) setUsernameStatus(null, null);
+        }
+      }, 350);
+    }
+
+    function showInlineMessage(element, kind, text) {
+      if (!element) return;
+      const base = 'p-2.5 rounded-lg border text-xs font-medium leading-relaxed';
+      if (!kind || !text) {
+        element.className = `${base} hidden`;
+        element.textContent = '';
+        return;
+      }
+      const styles = {
+        success:
+          'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+        error: 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400',
+        info: 'border-[#0070f3]/30 bg-[#0070f3]/10 text-[#0070f3] dark:text-[#50e3c2]',
+      };
+      element.className = `${base} ${styles[kind] || styles.info}`;
+      element.textContent = text;
+    }
+
+    function updatePasswordMatchStatus() {
+      if (!passwordMatchStatus || !confirmPasswordInput || !passwordInput) return;
+      if (authMode !== 'register') {
+        passwordMatchStatus.className = 'mt-1 text-[11px] font-medium hidden';
+        passwordMatchStatus.textContent = '';
+        return;
+      }
+      const confirm = confirmPasswordInput.value;
+      if (!confirm) {
+        passwordMatchStatus.className = 'mt-1 text-[11px] font-medium hidden';
+        passwordMatchStatus.textContent = '';
+        return;
+      }
+      const matches = passwordInput.value === confirm;
+      passwordMatchStatus.className = `mt-1 text-[11px] font-medium ${
+        matches ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+      }`;
+      passwordMatchStatus.textContent = matches ? '✓ Passwords match' : '✗ Passwords do not match';
+    }
+
+    function updateChangePasswordMatch() {
+      if (!changePasswordMatch || !newPasswordInput || !confirmNewPasswordInput) return;
+      const confirm = confirmNewPasswordInput.value;
+      if (!confirm) {
+        changePasswordMatch.className = 'text-[11px] font-medium hidden';
+        changePasswordMatch.textContent = '';
+        return;
+      }
+      const matches = newPasswordInput.value === confirm;
+      changePasswordMatch.className = `text-[11px] font-medium ${
+        matches ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+      }`;
+      changePasswordMatch.textContent = matches
+        ? '✓ Passwords match'
+        : '✗ Passwords do not match';
+    }
+
+    function resetChangePasswordForm(hide = false) {
+      if (hide) changePasswordForm?.classList.add('hidden');
+      if (changeEmailInput) changeEmailInput.value = currentEmail || '';
+      if (currentPasswordInput) currentPasswordInput.value = '';
+      if (newPasswordInput) newPasswordInput.value = '';
+      if (confirmNewPasswordInput) confirmNewPasswordInput.value = '';
+      updateChangePasswordMatch();
+      showInlineMessage(changePasswordMessage, null, null);
+      if (changePasswordSubmitBtn) {
+        changePasswordSubmitBtn.disabled = false;
+        changePasswordSubmitBtn.textContent = 'Update security settings';
+      }
+    }
+
+    function showForgotView(visible) {
+      if (!forgotView || !authView) return;
+      if (visible) {
+        authView.classList.add('hidden');
+        forgotView.classList.remove('hidden');
+        if (modalTitle) modalTitle.textContent = 'Reset Password';
+        if (subtitle) {
+          subtitle.textContent =
+            'Enter your account email and we will send a secure password reset link.';
+        }
+        showInlineMessage(forgotMessage, null, null);
+        setTimeout(() => forgotEmailInput?.focus(), 40);
+      } else {
+        forgotView.classList.add('hidden');
+        authView.classList.remove('hidden');
+        updateModalView(currentUser);
+        setAuthMode('login');
+      }
     }
 
     function formatPayloadPreview(item) {
@@ -274,6 +779,7 @@
 
     function broadcastAuthChange(username) {
       currentUser = username || null;
+      if (!currentUser) currentEmail = null;
       window.creatorAuthState = {
         authenticated: Boolean(currentUser),
         username: currentUser,
@@ -288,9 +794,24 @@
       }
     }
 
+    function setRegisterFieldsVisible(visible) {
+      emailWrap?.classList.toggle('hidden', !visible);
+      confirmPasswordWrap?.classList.toggle('hidden', !visible);
+      forgotPasswordWrap?.classList.toggle('hidden', visible);
+      if (emailInput) emailInput.required = visible;
+      if (confirmPasswordInput) {
+        confirmPasswordInput.required = visible;
+        confirmPasswordInput.setAttribute('minlength', visible ? '8' : '4');
+        if (!visible) confirmPasswordInput.value = '';
+      }
+      updatePasswordMatchStatus();
+    }
+
     function setAuthMode(mode) {
       authMode = mode === 'register' ? 'register' : 'login';
       authError?.classList.add('hidden');
+      showInlineMessage(authNotice, null, null);
+      resendVerificationBtn?.classList.add('hidden');
 
       const activeCls =
         'py-2 text-xs font-medium rounded-lg bg-white dark:bg-[#262626] text-[#171717] dark:text-white shadow-sm transition-all cursor-pointer';
@@ -300,14 +821,31 @@
       if (authMode === 'login') {
         if (tabLogin) tabLogin.className = activeCls;
         if (tabRegister) tabRegister.className = inactiveCls;
-        if (submitLabel) submitLabel.textContent = 'Sign In to Personal History';
-        if (passwordInput) passwordInput.setAttribute('autocomplete', 'current-password');
+        if (submitLabel) submitLabel.textContent = 'Sign In & Unlock All Studios';
+        if (passwordInput) {
+          passwordInput.setAttribute('autocomplete', 'current-password');
+          passwordInput.setAttribute('minlength', '4');
+        }
+        if (usernameInput) usernameInput.setAttribute('minlength', '3');
+        setRegisterFieldsVisible(false);
+        clearTimeout(usernameCheckTimer);
+        usernameCheckSeq += 1;
+        usernameTaken = false;
+        setUsernameStatus(null, null);
       } else {
         if (tabLogin) tabLogin.className = inactiveCls;
         if (tabRegister) tabRegister.className = activeCls;
         if (submitLabel) submitLabel.textContent = 'Sign Up & Start Creating';
-        if (passwordInput) passwordInput.setAttribute('autocomplete', 'new-password');
+        if (passwordInput) {
+          passwordInput.setAttribute('autocomplete', 'new-password');
+          passwordInput.setAttribute('minlength', String(PASSWORD_MIN_LENGTH));
+        }
+        if (usernameInput) usernameInput.setAttribute('minlength', '3');
+        setRegisterFieldsVisible(true);
+        scheduleUsernameCheck();
       }
+
+      updatePasswordStrength();
     }
 
     function updateModalView(username) {
@@ -315,24 +853,29 @@
         modalDialog?.classList.remove('max-w-[420px]');
         modalDialog?.classList.add('max-w-2xl');
         authView?.classList.add('hidden');
+        forgotView?.classList.add('hidden');
         historyView?.classList.remove('hidden');
         historyView?.classList.add('flex');
         if (modalTitle) modalTitle.textContent = 'Personal History';
         if (signedInLabel) signedInLabel.textContent = `@${username}`;
+        if (changePasswordUser) changePasswordUser.textContent = `@${username}`;
         if (subtitle) {
           subtitle.textContent = `Viewing content generated and stored under @${username}.`;
         }
+        resetChangePasswordForm(true);
       } else {
         modalDialog?.classList.remove('max-w-2xl');
         modalDialog?.classList.add('max-w-[420px]');
         historyView?.classList.add('hidden');
         historyView?.classList.remove('flex');
+        forgotView?.classList.add('hidden');
         authView?.classList.remove('hidden');
         if (modalTitle) modalTitle.textContent = 'Creator Account';
         if (subtitle) {
           subtitle.textContent =
             'Sign in or sign up to access studios and save your personal history.';
         }
+        resetChangePasswordForm(true);
       }
     }
 
@@ -476,6 +1019,7 @@
         const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
         const data = await res.json();
         const username = data.authenticated ? data.username : null;
+        currentEmail = username ? data.email || null : null;
         broadcastAuthChange(username);
         updateModalView(username);
         return username;
@@ -535,6 +1079,11 @@
     tabLogin?.addEventListener('click', () => setAuthMode('login'));
     tabRegister?.addEventListener('click', () => setAuthMode('register'));
 
+    usernameInput?.addEventListener('input', scheduleUsernameCheck);
+    passwordInput?.addEventListener('input', updatePasswordStrength);
+    passwordInput?.addEventListener('input', updatePasswordMatchStatus);
+    confirmPasswordInput?.addEventListener('input', updatePasswordMatchStatus);
+
     togglePwdBtn?.addEventListener('click', () => {
       if (!passwordInput || !togglePwdBtn) return;
       const isPwd = passwordInput.type === 'password';
@@ -542,13 +1091,258 @@
       togglePwdBtn.textContent = isPwd ? 'Hide' : 'Show';
     });
 
+    forgotPasswordBtn?.addEventListener('click', () => showForgotView(true));
+
+    forgotBackBtn?.addEventListener('click', () => {
+      forgotForm?.reset();
+      showForgotView(false);
+    });
+
+    forgotForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!forgotEmailInput) return;
+
+      const email = forgotEmailInput.value.trim();
+      showInlineMessage(forgotMessage, null, null);
+
+      if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+        showInlineMessage(forgotMessage, 'error', 'Enter a valid email address.');
+        forgotEmailInput.focus();
+        return;
+      }
+
+      if (forgotSubmitBtn) {
+        forgotSubmitBtn.disabled = true;
+        forgotSubmitBtn.textContent = 'Sending reset link...';
+      }
+
+      try {
+        const response = await fetch('/api/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ email }),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          showInlineMessage(
+            forgotMessage,
+            'error',
+            data.error || 'Unable to send the reset link. Please try again.'
+          );
+          return;
+        }
+
+        showInlineMessage(
+          forgotMessage,
+          'success',
+          data.message ||
+            'If an account exists for that email, we have sent a password reset link.'
+        );
+        forgotForm.reset();
+      } catch {
+        showInlineMessage(
+          forgotMessage,
+          'error',
+          'Network error while sending the reset link. Please try again.'
+        );
+      } finally {
+        if (forgotSubmitBtn) {
+          forgotSubmitBtn.disabled = false;
+          forgotSubmitBtn.textContent = 'Send reset link';
+        }
+      }
+    });
+
+    changePasswordBtn?.addEventListener('click', () => {
+      changePasswordForm?.classList.remove('hidden');
+      showInlineMessage(changePasswordMessage, null, null);
+      setTimeout(() => currentPasswordInput?.focus(), 40);
+    });
+
+    changePasswordCancelBtn?.addEventListener('click', () => resetChangePasswordForm(true));
+    newPasswordInput?.addEventListener('input', updateChangePasswordMatch);
+    confirmNewPasswordInput?.addEventListener('input', updateChangePasswordMatch);
+
+    changePasswordForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const currentPassword = currentPasswordInput?.value || '';
+      const newPassword = newPasswordInput?.value || '';
+      const confirmPassword = confirmNewPasswordInput?.value || '';
+      const email = changeEmailInput?.value.trim().toLowerCase() || '';
+      const wantsPasswordChange = newPassword.length > 0 || confirmPassword.length > 0;
+      const emailChanged = email.length > 0 && email !== (currentEmail || '');
+
+      showInlineMessage(changePasswordMessage, null, null);
+
+      if (!currentPassword) {
+        showInlineMessage(changePasswordMessage, 'error', 'Enter your current password.');
+        currentPasswordInput?.focus();
+        return;
+      }
+
+      if (!wantsPasswordChange && !emailChanged) {
+        showInlineMessage(
+          changePasswordMessage,
+          'error',
+          'Enter a new password or a new email address to update.'
+        );
+        return;
+      }
+
+      if (wantsPasswordChange) {
+        if (!newPassword || !confirmPassword || newPassword !== confirmPassword) {
+          updateChangePasswordMatch();
+          showInlineMessage(
+            changePasswordMessage,
+            'error',
+            'New passwords do not match. Enter and confirm your new password.'
+          );
+          confirmNewPasswordInput?.focus();
+          return;
+        }
+
+        const passwordError = getClientPasswordError(newPassword);
+        if (passwordError) {
+          showInlineMessage(changePasswordMessage, 'error', passwordError);
+          newPasswordInput?.focus();
+          return;
+        }
+
+        if (newPassword === currentPassword) {
+          showInlineMessage(
+            changePasswordMessage,
+            'error',
+            'Your new password must be different from your current password.'
+          );
+          newPasswordInput?.focus();
+          return;
+        }
+      }
+
+      if (email.length > 0 && (!EMAIL_PATTERN.test(email) || email.length > 254)) {
+        showInlineMessage(changePasswordMessage, 'error', 'Enter a valid email address.');
+        changeEmailInput?.focus();
+        return;
+      }
+
+      if (changePasswordSubmitBtn) {
+        changePasswordSubmitBtn.disabled = true;
+        changePasswordSubmitBtn.textContent = 'Updating...';
+      }
+
+      try {
+        const response = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ currentPassword, newPassword, confirmPassword, email }),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          showInlineMessage(
+            changePasswordMessage,
+            'error',
+            data.error || 'Unable to update your security settings. Please try again.'
+          );
+          return;
+        }
+
+        currentEmail = typeof data.email === 'string' ? data.email : currentEmail;
+        const updates = [];
+        if (data.passwordUpdated) updates.push('Password updated');
+        if (data.emailUpdated) updates.push('Email updated');
+        let successText = `${updates.join(' and ') || 'Security settings updated'} successfully.`;
+        if (data.emailUpdated) {
+          successText += data.emailVerificationSent
+            ? ' Check your inbox for a verification link before signing in with the new email.'
+            : ' We could not send a verification email; use "Resend verification email" on the Sign In screen.';
+        }
+        showInlineMessage(changePasswordMessage, 'success', successText);
+
+        if (changeEmailInput) changeEmailInput.value = currentEmail || '';
+        if (currentPasswordInput) currentPasswordInput.value = '';
+        if (newPasswordInput) newPasswordInput.value = '';
+        if (confirmNewPasswordInput) confirmNewPasswordInput.value = '';
+        updateChangePasswordMatch();
+      } catch {
+        showInlineMessage(
+          changePasswordMessage,
+          'error',
+          'Network error while updating your security settings. Please try again.'
+        );
+      } finally {
+        if (changePasswordSubmitBtn) {
+          changePasswordSubmitBtn.disabled = false;
+          changePasswordSubmitBtn.textContent = 'Update security settings';
+        }
+      }
+    });
+
     authForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!usernameInput || !passwordInput) return;
 
       authError?.classList.add('hidden');
+      showInlineMessage(authNotice, null, null);
+      resendVerificationBtn?.classList.add('hidden');
       const username = usernameInput.value.trim();
       const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : password;
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+
+      if (authMode === 'register') {
+        if (!USERNAME_PATTERN.test(username.toLowerCase())) {
+          if (authError) {
+            authError.textContent =
+              'Username must be 3-32 characters (letters, numbers, _, ., -).';
+            authError.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (usernameTaken) {
+          if (authError) {
+            authError.textContent =
+              'That username is already taken. Please choose a different one.';
+            authError.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+          if (authError) {
+            authError.textContent = 'Enter a valid email address.';
+            authError.classList.remove('hidden');
+          }
+          emailInput?.focus();
+          return;
+        }
+
+        const passwordError = getClientPasswordError(password);
+        if (passwordError) {
+          if (authError) {
+            authError.textContent = passwordError;
+            authError.classList.remove('hidden');
+          }
+          updatePasswordStrength();
+          passwordInput.focus();
+          return;
+        }
+
+        if (!confirmPassword || password !== confirmPassword) {
+          if (authError) {
+            authError.textContent = 'Passwords do not match.';
+            authError.classList.remove('hidden');
+          }
+          updatePasswordMatchStatus();
+          confirmPasswordInput?.focus();
+          return;
+        }
+      }
 
       if (submitBtn) submitBtn.disabled = true;
       if (submitLabel) {
@@ -560,15 +1354,49 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
-          body: JSON.stringify({ username, password, mode: authMode }),
+          body: JSON.stringify({
+            username,
+            password,
+            confirmPassword,
+            email,
+            mode: authMode,
+          }),
         });
         const data = await res.json();
 
         if (!res.ok) {
+          const message = data.error || 'Authentication failed.';
           if (authError) {
-            authError.textContent = data.error || 'Authentication failed.';
+            authError.textContent = message;
             authError.classList.remove('hidden');
           }
+          if (data.needsVerification) {
+            resendVerificationBtn?.classList.remove('hidden');
+          }
+          if (authMode === 'register' && /already (registered|taken)/i.test(message)) {
+            usernameTaken = true;
+            setUsernameStatus('taken', '✗ That username is already taken. Try another.');
+          }
+          return;
+        }
+
+        if (data.requiresVerification) {
+          passwordInput.value = '';
+          if (confirmPasswordInput) confirmPasswordInput.value = '';
+          if (emailInput) emailInput.value = '';
+          if (authError) {
+            authError.textContent = '';
+            authError.classList.add('hidden');
+          }
+          resendVerificationBtn?.classList.add('hidden');
+          setAuthMode('login');
+          showInlineMessage(
+            authNotice,
+            data.emailSent === false ? 'info' : 'success',
+            data.message ||
+              'Account created! Check your email for the verification link, then sign in.'
+          );
+          passwordInput?.focus();
           return;
         }
 
@@ -582,8 +1410,14 @@
           return;
         }
 
-        updateModalView(data.username);
-        await loadPersonalHistory();
+        // After signing in, land on the Home page with every studio unlocked
+        // instead of opening the Personal History view.
+        if (window.location.pathname !== '/') {
+          window.location.href = '/';
+          return;
+        }
+
+        closeModal();
       } catch (err) {
         if (authError) {
           authError.textContent = 'Network error while signing in. Please try again.';
@@ -591,7 +1425,71 @@
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
-        setAuthMode(authMode);
+        if (submitLabel) {
+          submitLabel.textContent =
+            authMode === 'register'
+              ? 'Sign Up & Start Creating'
+              : 'Sign In & Unlock All Studios';
+        }
+      }
+    });
+
+    resendVerificationBtn?.addEventListener('click', async () => {
+      if (!usernameInput || !passwordInput || !resendVerificationBtn) return;
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showInlineMessage(
+          authNotice,
+          'error',
+          'Enter your username and password, then choose Resend verification email.'
+        );
+        (!username ? usernameInput : passwordInput)?.focus();
+        return;
+      }
+
+      resendVerificationBtn.disabled = true;
+      resendVerificationBtn.textContent = 'Sending verification email...';
+
+      try {
+        const response = await fetch('/api/auth/resend-verification', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          if (data.needsVerification === false) {
+            resendVerificationBtn.classList.add('hidden');
+          }
+          showInlineMessage(
+            authNotice,
+            'error',
+            data.error || 'Unable to resend the verification email. Please try again.'
+          );
+          return;
+        }
+
+        authError?.classList.add('hidden');
+        resendVerificationBtn.classList.add('hidden');
+        showInlineMessage(
+          authNotice,
+          'success',
+          data.message || 'Verification email sent. Check your inbox and spam folder.'
+        );
+      } catch {
+        showInlineMessage(
+          authNotice,
+          'error',
+          'Network error while resending the verification email. Please try again.'
+        );
+      } finally {
+        resendVerificationBtn.disabled = false;
+        resendVerificationBtn.textContent = 'Resend verification email';
       }
     });
 
@@ -670,12 +1568,30 @@
     function handleQueryParams() {
       const params = new URLSearchParams(window.location.search);
       const authParam = params.get('auth');
+      const verified = params.get('verified') === '1';
       const nextParam = sanitizeNextPath(params.get('next'));
 
-      if (!currentUser && (authParam === 'login' || authParam === 'signup')) {
+      if (
+        !currentUser &&
+        (authParam === 'login' || authParam === 'signup' || verified)
+      ) {
         const cleanedUrl = `${window.location.pathname}${window.location.hash || ''}`;
         window.history.replaceState({}, '', cleanedUrl);
-        window.openAccountModal(authParam === 'signup' ? 'register' : 'login', nextParam || '/scripts');
+        window.openAccountModal(
+          authParam === 'signup' ? 'register' : 'login',
+          nextParam || '/'
+        );
+        if (verified) {
+          showInlineMessage(
+            authNotice,
+            'success',
+            '✓ Email verified! Sign in with your username and password to continue.'
+          );
+          passwordInput?.focus();
+        }
+      } else if (currentUser && (authParam || verified)) {
+        const cleanedUrl = `${window.location.pathname}${window.location.hash || ''}`;
+        window.history.replaceState({}, '', cleanedUrl);
       }
     }
 

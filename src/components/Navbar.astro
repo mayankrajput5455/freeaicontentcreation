@@ -122,7 +122,7 @@ try {
         id="openAccountModalNavBtn"
         type="button"
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#171717] dark:text-[#ededed] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] hover:border-[#171717]/30 dark:hover:border-white/30 hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] rounded-[6px] shadow-whisper transition-all cursor-pointer"
-        title="Sign in to view your personal generation history"
+        title="Sign in to unlock all studios and save your history"
         aria-label="Creator account and personal history"
       >
         <span
@@ -138,7 +138,7 @@ try {
         id="navStartCreatingBtn"
         href={initialUsername ? '/scripts#script-generator' : '/scripts?signup=1#script-generator'}
         data-auth-mode="signup"
-        class="hidden sm:inline-flex items-center justify-center text-xs font-medium text-white dark:text-black bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 rounded-full px-3.5 py-1.5 transition-all shadow-sm hover:shadow cursor-pointer whitespace-nowrap"
+        class={`${initialUsername ? 'hidden' : 'hidden sm:inline-flex'} items-center justify-center text-xs font-medium text-white dark:text-black bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 rounded-full px-3.5 py-1.5 transition-all shadow-sm hover:shadow cursor-pointer whitespace-nowrap`}
       >
         Start Creating
       </a>
@@ -200,7 +200,7 @@ try {
       <a
         id="mobileStartCreatingBtn"
         href={initialUsername ? '/scripts#script-generator' : '/scripts?signup=1#script-generator'}
-        class="flex-1 inline-flex items-center justify-center text-xs font-medium text-white dark:text-black bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 rounded-full px-3.5 py-2 transition-all shadow-sm"
+        class={`${initialUsername ? 'hidden' : 'flex-1 inline-flex'} items-center justify-center text-xs font-medium text-white dark:text-black bg-[#171717] dark:bg-white hover:bg-black dark:hover:bg-neutral-200 rounded-full px-3.5 py-2 transition-all shadow-sm`}
       >
         Start Creating
       </a>
@@ -337,12 +337,16 @@ try {
     }
 
     if (navStartCreatingBtn) {
+      navStartCreatingBtn.classList.toggle('hidden', isAuth);
+      navStartCreatingBtn.classList.toggle('sm:inline-flex', !isAuth);
       navStartCreatingBtn.setAttribute(
         'href',
         isAuth ? '/scripts#script-generator' : '/scripts?signup=1#script-generator'
       );
     }
     if (mobileStartCreatingBtn) {
+      mobileStartCreatingBtn.classList.toggle('hidden', isAuth);
+      mobileStartCreatingBtn.classList.toggle('flex-1', !isAuth);
       mobileStartCreatingBtn.setAttribute(
         'href',
         isAuth ? '/scripts#script-generator' : '/scripts?signup=1#script-generator'

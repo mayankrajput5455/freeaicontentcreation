@@ -1,18 +1,22 @@
 ---
 import { getAuthenticatedUsername } from '../lib/auth';
 
-const rawNext = Astro.url.searchParams.get('next') || '/scripts';
+const rawNext = Astro.url.searchParams.get('next') || '/';
 const safeNext =
   rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.startsWith('/login')
     ? rawNext
-    : '/scripts';
+    : '/';
 
 const authMode = Astro.url.searchParams.get('auth') === 'signup' ? 'signup' : 'login';
+const verified = Astro.url.searchParams.get('verified') === '1';
 const existingUser = getAuthenticatedUsername(Astro.cookies);
 
 if (existingUser) {
   return Astro.redirect(safeNext, 302);
 }
 
-return Astro.redirect(`/?auth=${authMode}&next=${encodeURIComponent(safeNext)}`, 302);
+return Astro.redirect(
+  `/?auth=${authMode}&next=${encodeURIComponent(safeNext)}${verified ? '&verified=1' : ''}`,
+  302
+);
 ---

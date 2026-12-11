@@ -16,17 +16,62 @@ function getSessionSecret(): string {
   return createHash('sha256').update(seed).digest('hex');
 }
 
-function normalizeUsername(raw: string): string {
+export function normalizeUsername(raw: string): string {
   return String(raw || '').trim().toLowerCase();
 }
 
-export function validateCredentials(
-  rawUsername: string,
-  password: string
-): { valid: boolean; username: string; error?: string } {
+const USERNAME_PATTERN = /^[a-z0-9_.-]{3,32}$/;
+export const PASSWORD_MIN_LENGTH = 8;
+const PASSWORD_MAX_LENGTH = 128;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const RESET_TOKEN_TTL_MINUTES = 30;
+export const EMAIL_VERIFICATION_TTL_MINUTES = 60 * 24;
+
+export interface CredentialValidation {
+  valid: boolean;
+  username: string;
+  error?: string;
+}
+
+export interface EmailValidation {
+  valid: boolean;
+  email: string;
+  error?: string;
+}
+
+export function normalizeEmail(raw: string): string {
+  return String(raw || '').trim().toLowerCase();
+}
+
+export function validateEmail(rawEmail: string): EmailValidation {
+  const email = normalizeEmail(rawEmail);
+  if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    return { valid: false, email, error: 'Enter a valid email address.' };
+  }
+  return { valid: true, email };
+}
+
+export function generatePasswordResetToken(): string {
+  return randomBytes(32).toString('base64url');
+}
+
+export function hashPasswordResetToken(token: string): string {
+  return createHash('sha256').update(String(token || '')).digest('hex');
+}
+
+export function generateEmailVerificationToken(): string {
+  return randomBytes(32).toString('base64url');
+}
+
+export function hashEmailVerificationToken(token: string): string {
+  return createHash('sha256').update(String(token || '')).digest('hex');
+}
+
+export function validateUsername(rawUsername: string): CredentialValidation {
   const username = normalizeUsername(rawUsername);
 
-  if (!/^[a-z0-9_.-]{3,32}$/.test(username)) {
+  if (!USERNAME_PATTERN.test(username)) {
     return {
       valid: false,
       username,
@@ -34,15 +79,85 @@ export function validateCredentials(
     };
   }
 
-  if (typeof password !== 'string' || password.length < 4 || password.length > 128) {
+  return { valid: true, username };
+}
+
+/**
+ * Returns an error message when the password does not meet the strong
+ * password policy used for new accounts, or null when it is strong enough.
+ */
+export function getPasswordStrengthError(password: string): string | null {
+  if (typeof password !== 'string' || password.length === 0) {
+    return 'Password is required.';
+  }
+  if (password.length < PASSWORD_MIN_LENGTH) {
+    return `Password must be at least ${PASSWORD_MIN_LENGTH} characters long.`;
+  }
+  if (password.length > PASSWORD_MAX_LENGTH) {
+    return `Password must be ${PASSWORD_MAX_LENGTH} characters or fewer.`;
+  }
+  if (!/[a-z]/.test(password)) {
+    return 'Password must include at least one lowercase letter.';
+  }
+  if (!/[A-Z]/.test(password)) {
+    return 'Password must include at least one uppercase letter.';
+  }
+  if (!/[0-9]/.test(password)) {
+    return 'Password must include at least one number.';
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    return 'Password must include at least one special character (e.g. ! @ # $ %).';
+  }
+  return null;
+}
+
+/**
+ * Validation for sign-in. Existing accounts created before the stronger
+ * password policy must still be able to sign in, so only the basic length
+ * bounds are enforced here.
+ */
+export function validateCredentials(
+  rawUsername: string,
+  password: string
+): CredentialValidation {
+  const usernameValidation = validateUsername(rawUsername);
+  if (!usernameValidation.valid) {
+    return usernameValidation;
+  }
+
+  if (
+    typeof password !== 'string' ||
+    password.length < 4 ||
+    password.length > PASSWORD_MAX_LENGTH
+  ) {
     return {
       valid: false,
-      username,
+      username: usernameValidation.username,
       error: 'Password must be at least 4 characters long.',
     };
   }
 
-  return { valid: true, username };
+  return { valid: true, username: usernameValidation.username };
+}
+
+/**
+ * Validation for sign-up, which additionally requires a strong password.
+ */
+export function validateRegistration(
+  rawUsername: string,
+  password: string
+): CredentialValidation {
+  const usernameValidation = validateUsername(rawUsername);
+  if (!usernameValidation.valid) {
+    return usernameValidation;
+  }
+
+  const passwordError = getPasswordStrengthError(password);
+  if (passwordError) {
+    return { valid: false, username: usernameValidation.username, error: passwordError };
+  }
+
+  return { valid: true, username: usernameValidation.username };
 }
 
 export function hashPassword(password: string): string {
