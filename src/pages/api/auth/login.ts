@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import {
   hashPassword,
+  normalizeEmail,
   setSessionCookie,
-  validateCredentials,
   validateEmail,
   validateRegistration,
+  validateUsername,
   verifyPassword,
 } from '../../../lib/auth';
 import {
@@ -36,14 +37,77 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
     } = body;
 
     if (mode !== 'register') {
-      const validation = validateCredentials(rawUsername, password);
-      if (!validation.valid) {
-        return jsonResponse({ error: validation.error }, 400);
+      const identifier = String(rawUsername || '').trim();
+      const looksLikeEmail = identifier.includes('@');
+
+      if (!identifier) {
+        return jsonResponse(
+          { error: 'Enter your name or email, then try again.' },
+          400
+        );
       }
 
-      const account = await getCreatorAccount(validation.username);
-      if (!account || !verifyPassword(password, account.password_hash)) {
-        return jsonResponse({ error: 'Invalid username or password.' }, 401);
+      if (typeof password !== 'string' || password.length === 0) {
+        return jsonResponse({ error: 'Enter your password, then try again.' }, 400);
+      }
+
+      if (password.length > 128) {
+        return jsonResponse(
+          { error: 'Incorrect password. Please try again.', field: 'password' },
+          401
+        );
+      }
+
+      let lookupValue = identifier;
+      if (looksLikeEmail) {
+        const emailValidation = validateEmail(identifier);
+        if (!emailValidation.valid) {
+          return jsonResponse(
+            {
+              error:
+                'That does not look like a valid email address. Check it and try again.',
+              field: 'username',
+            },
+            400
+          );
+        }
+        lookupValue = normalizeEmail(identifier);
+      } else {
+        const usernameValidation = validateUsername(identifier);
+        if (!usernameValidation.valid) {
+          return jsonResponse(
+            {
+              error:
+                'Names can use 3-32 letters, numbers, underscores, dots, or hyphens.',
+              field: 'username',
+            },
+            400
+          );
+        }
+        lookupValue = usernameValidation.username;
+      }
+
+      const account = looksLikeEmail
+        ? await getCreatorAccountByEmail(lookupValue)
+        : await getCreatorAccount(lookupValue);
+
+      if (!account) {
+        return jsonResponse(
+          {
+            error: looksLikeEmail
+              ? 'No account found with that email. Check the address or sign up.'
+              : 'No account found with that name. Check the spelling or sign up.',
+            field: 'username',
+          },
+          404
+        );
+      }
+
+      if (!verifyPassword(password, account.password_hash)) {
+        return jsonResponse(
+          { error: 'Incorrect password. Please try again.', field: 'password' },
+          401
+        );
       }
 
       if (account.email && !account.email_verified) {

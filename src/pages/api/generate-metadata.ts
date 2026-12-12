@@ -20,9 +20,14 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       niche,
       tone,
       keywords,
+      language: typeof body.language === 'string' && body.language.trim() ? body.language.trim() : 'English',
     };
 
-    const { data: result, provider } = await generateMetadataWithAI(options, customApiKey);
+    const { data: result, provider } = await generateMetadataWithAI(
+      options,
+      typeof customApiKey === 'string' ? customApiKey : undefined,
+      request.signal
+    );
 
     const username = getAuthenticatedUsername(cookies);
     const savedId = await saveGeneration(

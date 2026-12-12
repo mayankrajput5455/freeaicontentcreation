@@ -2,59 +2,63 @@ import type { APIRoute } from 'astro';
 import { getAuthenticatedUsername } from '../../lib/auth';
 import { generateScriptWithAI } from '../../lib/ai-engine';
 import { saveGeneration } from '../../lib/db';
-import type { VideoFormat } from '../../lib/types';
+import type { GenerationOptions, VideoFormat } from '../../lib/types';
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
-    const body = await request.json();
-    const { format = 'long', topic = '', niche = '', tone = '', language = 'English', customApiKey } = body;
-
-    if (!topic || !topic.trim()) {
-      return new Response(JSON.stringify({ error: 'Topic is required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: 'Invalid JSON body' }, 400);
     }
 
-    const options = {
-      topic: topic.trim(),
-      niche,
-      tone,
+    const topic = typeof body?.topic === 'string' ? body.topic.trim().slice(0, 300) : '';
+    if (!topic) {
+      return json({ error: 'Topic is required' }, 400);
+    }
+
+    const format: VideoFormat = body?.format === 'shorts' ? 'shorts' : 'long';
+    const language =
+      typeof body?.language === 'string' && body.language.trim()
+        ? body.language.trim().slice(0, 40)
+        : 'English';
+
+    const options: GenerationOptions = {
+      topic,
+      niche: typeof body?.niche === 'string' ? body.niche.slice(0, 80) : '',
+      tone: typeof body?.tone === 'string' ? body.tone.slice(0, 80) : '',
       language,
-      format: format as VideoFormat,
+      format,
     };
 
     const { package: result, provider } = await generateScriptWithAI(
-      format as VideoFormat,
+      format,
       options,
-      customApiKey
+      typeof body?.customApiKey === 'string' ? body.customApiKey : undefined,
+      request.signal
     );
 
     const username = getAuthenticatedUsername(cookies);
-    const savedId = await saveGeneration('script', format as VideoFormat, topic, result, username);
+    const savedId = await saveGeneration('script', format, topic, result, username);
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        savedId,
-        provider,
-        package: result,
-      }),
-      {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      }
-    );
+    return json({
+      success: true,
+      savedId,
+      provider,
+      package: result,
+    });
   } catch (err: any) {
+    if (request.signal?.aborted) {
+      return json({ error: 'Request cancelled' }, 499);
+    }
     console.error('API generate-script error:', err);
-    return new Response(
-      JSON.stringify({
-        error: err.message || 'Internal Server Error',
-      }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      }
-    );
+    return json({ error: err?.message || 'Internal Server Error' }, 500);
   }
 };

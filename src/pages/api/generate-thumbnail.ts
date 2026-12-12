@@ -36,7 +36,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         hasSubject,
         hookElements,
       },
-      customApiKey
+      typeof customApiKey === 'string' ? customApiKey : undefined,
+      request.signal
     );
 
     const username = getAuthenticatedUsername(cookies);

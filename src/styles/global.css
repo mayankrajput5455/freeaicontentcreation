@@ -61,6 +61,34 @@ body {
   overflow-x: clip;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
+/* A soft fade prevents the harsh white flash between full page loads. */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-fade-in {
+  animation: pageFadeIn 0.32s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade-in {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--canvas-bg);
   color: var(--text-primary);
@@ -148,4 +176,136 @@ html.dark .hero-mesh {
 .bg-dots-tech {
   background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   Glass theme
+   --------------------------------------------------------------------------
+   Opt-in via <html data-glass="on">. Because the overrides are unlayered they
+   win over Tailwind's solid surface utilities, while hover utilities that set
+   unrelated properties (borders, text colours) keep working.
+   ========================================================================== */
+
+:root {
+  --glass-blur: 18px;
+  --glass-nav-blur: 22px;
+  --glass-card-bg: rgba(255, 255, 255, 0.6);
+  --glass-card-bg-hover: rgba(255, 255, 255, 0.74);
+  --glass-card-shadow: 0 18px 44px -30px rgba(15, 23, 42, 0.55), 0 4px 14px -10px rgba(15, 23, 42, 0.2);
+  --glass-card-shadow-hover: 0 26px 60px -32px rgba(15, 23, 42, 0.6), 0 8px 22px -12px rgba(15, 23, 42, 0.24);
+  --glass-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glass-inset-bg: rgba(255, 255, 255, 0.42);
+  --glass-field-bg: rgba(255, 255, 255, 0.74);
+  --glass-nav-bg: rgba(244, 246, 249, 0.58);
+  --glass-nav-shadow: 0 8px 30px -24px rgba(15, 23, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 42%);
+  --glass-inset-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%);
+}
+
+html.dark {
+  --glass-card-bg: rgba(19, 21, 28, 0.56);
+  --glass-card-bg-hover: rgba(28, 31, 40, 0.68);
+  --glass-card-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.015);
+  --glass-card-shadow-hover: 0 30px 74px -36px rgba(0, 0, 0, 1), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --glass-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-inset-bg: rgba(7, 9, 14, 0.5);
+  --glass-field-bg: rgba(14, 16, 22, 0.7);
+  --glass-nav-bg: rgba(5, 6, 11, 0.64);
+  --glass-nav-shadow: 0 10px 34px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%);
+  --glass-inset-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+}
+
+/* Frosted surfaces — every card that was solid white. */
+html[data-glass='on'] [class~='bg-white'],
+html[data-glass='on'] [class~='bg-white/90'] {
+  background-color: var(--glass-card-bg);
+  background-image: var(--glass-sheen);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-glass='on'] [class~='bg-white']:hover,
+html[data-glass='on'] [class~='bg-white/90']:hover {
+  background-color: var(--glass-card-bg-hover);
+}
+
+/* Only the larger surfaces get a shadow; a real backdrop blur here would
+   repaint every card during scroll, so glass depth comes from translucency,
+   the sheen and the border instead. */
+html[data-glass='on'] [class~='bg-white'][class*='rounded-xl'],
+html[data-glass='on'] [class~='bg-white'][class*='rounded-2xl'],
+html[data-glass='on'] [class~='bg-white/90'] {
+  box-shadow: var(--glass-card-shadow), var(--glass-card-highlight);
+}
+
+html[data-glass='on'] [class~='bg-white'][class*='rounded-xl']:hover,
+html[data-glass='on'] [class~='bg-white'][class*='rounded-2xl']:hover,
+html[data-glass='on'] [class~='bg-white/90']:hover {
+  box-shadow: var(--glass-card-shadow-hover), var(--glass-card-highlight);
+}
+
+/* Recessed panels, previews and secondary pills. */
+html[data-glass='on'] [class~='bg-[#fafafa]'],
+html[data-glass='on'] [class~='bg-[#f9f9f9]'],
+html[data-glass='on'] [class~='bg-[#f2f2f2]'] {
+  background-color: var(--glass-inset-bg);
+  background-image: var(--glass-inset-sheen);
+}
+
+/* Text inputs / selects / textareas. */
+html[data-glass='on'] [class~='bg-[#ffffff]'] {
+  background-color: var(--glass-field-bg);
+}
+
+/* Small translucent badge used inside the hero mock-up. */
+html[data-glass='on'] [class~='bg-white/80'] {
+  background-color: var(--glass-card-bg);
+}
+
+/* Sticky navigation and footer get the strongest frost. */
+html[data-glass='on'] [class~='bg-[#f2f3f5]/85'],
+html[data-glass='on'] [class~='bg-[#f2f3f5]/95'] {
+  background-color: var(--glass-nav-bg);
+  -webkit-backdrop-filter: blur(var(--glass-nav-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-nav-blur)) saturate(170%);
+  box-shadow: var(--glass-nav-shadow);
+}
+
+html[data-glass='on'] [class~='bg-[#fafafa]/80'] {
+  background-color: var(--glass-nav-bg);
+  -webkit-backdrop-filter: blur(var(--glass-nav-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-nav-blur)) saturate(170%);
+  box-shadow: var(--glass-nav-shadow);
+}
+
+/* Glass toggle button state. */
+#glassToggleBtn {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-glass='on'] #glassToggleBtn {
+  color: #0070f3;
+  border-color: rgba(0, 112, 243, 0.45);
+  background-color: rgba(0, 112, 243, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 112, 243, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html.dark[data-glass='on'] #glassToggleBtn {
+  color: #50e3c2;
+  border-color: rgba(80, 227, 194, 0.4);
+  background-color: rgba(80, 227, 194, 0.1);
+  box-shadow: 0 0 0 1px rgba(80, 227, 194, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Graceful fallback where backdrop-filter is unsupported: raise the opacity. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-card-bg: rgba(255, 255, 255, 0.88);
+    --glass-nav-bg: rgba(244, 246, 249, 0.95);
+  }
+
+  html.dark {
+    --glass-card-bg: rgba(19, 21, 28, 0.92);
+    --glass-nav-bg: rgba(5, 6, 11, 0.95);
+  }
 }

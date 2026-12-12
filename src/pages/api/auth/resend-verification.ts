@@ -1,6 +1,15 @@
 import type { APIRoute } from 'astro';
-import { validateCredentials, verifyPassword } from '../../../lib/auth';
-import { getCreatorAccount, hasRecentEmailVerificationToken } from '../../../lib/db';
+import {
+  normalizeEmail,
+  validateEmail,
+  validateUsername,
+  verifyPassword,
+} from '../../../lib/auth';
+import {
+  getCreatorAccount,
+  getCreatorAccountByEmail,
+  hasRecentEmailVerificationToken,
+} from '../../../lib/db';
 import { issueEmailVerification } from '../../../lib/verify-email';
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
@@ -16,18 +25,46 @@ function jsonResponse(body: Record<string, unknown>, status = 200): Response {
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const validation = validateCredentials(
-      String(body.username || ''),
-      String(body.password || '')
-    );
+    const identifier = String(body.username || '').trim();
+    const password = String(body.password || '');
 
-    if (!validation.valid) {
-      return jsonResponse({ error: 'Invalid username or password.' }, 401);
+    if (!identifier || !password) {
+      return jsonResponse(
+        { error: 'Enter your name or email and your password, then try again.' },
+        400
+      );
     }
 
-    const account = await getCreatorAccount(validation.username);
-    if (!account || !verifyPassword(String(body.password || ''), account.password_hash)) {
-      return jsonResponse({ error: 'Invalid username or password.' }, 401);
+    const looksLikeEmail = identifier.includes('@');
+    let lookupValue = identifier;
+
+    if (looksLikeEmail) {
+      const emailValidation = validateEmail(identifier);
+      if (!emailValidation.valid) {
+        return jsonResponse({ error: emailValidation.error }, 400);
+      }
+      lookupValue = normalizeEmail(identifier);
+    } else {
+      const usernameValidation = validateUsername(identifier);
+      if (!usernameValidation.valid) {
+        return jsonResponse({ error: usernameValidation.error }, 400);
+      }
+      lookupValue = usernameValidation.username;
+    }
+
+    const account = looksLikeEmail
+      ? await getCreatorAccountByEmail(lookupValue)
+      : await getCreatorAccount(lookupValue);
+
+    if (!account) {
+      return jsonResponse(
+        { error: 'No account found with that name or email. Check it and try again.' },
+        404
+      );
+    }
+
+    if (!verifyPassword(password, account.password_hash)) {
+      return jsonResponse({ error: 'Incorrect password. Please try again.' }, 401);
     }
 
     if (!account.email) {

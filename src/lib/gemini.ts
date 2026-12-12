@@ -1,12 +1,24 @@
-import type {
-  GenerationOptions,
-  FullScriptPackage,
-  VideoFormat,
-  ScriptScene,
-  SuiteResult,
-} from './types';
+import type { GenerationOptions, FullScriptPackage, VideoFormat, SuiteResult } from './types';
+import { asText, parseLooseJson } from './llm-json';
+import { buildLanguageDirective, normalizeLanguage } from './language';
+import {
+  isLowQualityScript,
+  normalizeScriptPackage,
+  normalizeScriptThumbnail,
+  normalizeSuiteResult,
+} from './normalize';
 
-export const GEMINI_CANDIDATE_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-pro'];
+/**
+ * Ordered from fastest to most capable. Two of these are stable aliases, so the
+ * site keeps working when Google retires a dated model (which is exactly what
+ * happened to gemini-2.5-flash / gemini-2.5-pro).
+ */
+export const GEMINI_CANDIDATE_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.8-flash',
+  'gemini-flash-latest',
+];
 
 export interface ThumbnailPromptInput {
   topic: string;
@@ -31,86 +43,416 @@ export interface ThumbnailConceptResult {
   compositionTip: string;
 }
 
-async function fetchGeminiJSON(apiKey: string, promptText: string): Promise<any> {
+export interface GeminiCallOptions {
+  /** Stop starting new attempts after this epoch-ms timestamp. */
+  deadline?: number;
+  /** Aborted when the browser request is cancelled. */
+  signal?: AbortSignal;
+  /** Override the model order (used for provider failover). */
+  models?: string[];
+}
+
+class ModelUnavailableError extends Error {}
+class AuthError extends Error {}
+class InvalidRequestError extends Error {}
+class AbortedError extends Error {}
+
+interface Schema {
+  type: 'object' | 'array' | 'string' | 'integer' | 'number' | 'boolean';
+  properties?: Record<string, Schema>;
+  items?: Schema;
+  required?: string[];
+  description?: string;
+  enum?: string[];
+}
+
+const SCENE_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    timecode: { type: 'string', description: 'e.g. 0:00 - 0:45' },
+    sceneName: { type: 'string', description: 'e.g. Scene 1: The Cold-Open Hook' },
+    visualDirection: { type: 'string', description: 'Specific camera framing, B-roll and graphics' },
+    audioNarration: { type: 'string', description: 'Full verbatim spoken words for the teleprompter' },
+    soundEffect: { type: 'string' },
+  },
+  required: ['timecode', 'sceneName', 'visualDirection', 'audioNarration', 'soundEffect'],
+};
+
+const TITLE_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' },
+    charCount: { type: 'integer' },
+    ctrScore: { type: 'integer' },
+    hookType: { type: 'string' },
+    reason: { type: 'string' },
+  },
+  required: ['title', 'charCount', 'ctrScore', 'hookType', 'reason'],
+};
+
+const DESCRIPTION_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    hookLines: { type: 'string' },
+    chapters: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { time: { type: 'string' }, title: { type: 'string' } },
+        required: ['time', 'title'],
+      },
+    },
+    summary: { type: 'string' },
+    bulletPoints: { type: 'array', items: { type: 'string' } },
+    cta: { type: 'string' },
+    hashtags: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['hookLines', 'chapters', 'summary', 'bulletPoints', 'cta', 'hashtags'],
+};
+
+const COLOR_SCHEMA: Schema = {
+  type: 'object',
+  properties: { background: { type: 'string' }, text: { type: 'string' }, accent: { type: 'string' } },
+  required: ['background', 'text', 'accent'],
+};
+
+const THUMBNAIL_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    boldText: { type: 'string' },
+    subText: { type: 'string' },
+    badgeText: { type: 'string' },
+    visualPrompt: { type: 'string' },
+    colorScheme: COLOR_SCHEMA,
+    compositionTip: { type: 'string' },
+  },
+  required: ['boldText', 'subText', 'badgeText', 'visualPrompt', 'colorScheme', 'compositionTip'],
+};
+
+const SCRIPT_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    estimatedDuration: { type: 'string' },
+    hookSummary: { type: 'string' },
+    scriptScenes: { type: 'array', items: SCENE_SCHEMA },
+    title: TITLE_SCHEMA,
+    description: DESCRIPTION_SCHEMA,
+    thumbnail: THUMBNAIL_SCHEMA,
+  },
+  required: ['estimatedDuration', 'hookSummary', 'scriptScenes', 'title', 'description', 'thumbnail'],
+};
+
+const SUITE_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    titles: { type: 'array', items: TITLE_SCHEMA },
+    description: DESCRIPTION_SCHEMA,
+    thumbnail: THUMBNAIL_SCHEMA,
+  },
+  required: ['titles', 'description', 'thumbnail'],
+};
+
+const THUMBNAIL_CONCEPT_SCHEMA: Schema = {
+  type: 'object',
+  properties: {
+    headline: { type: 'string' },
+    highlightWord: { type: 'string' },
+    sublabel: { type: 'string' },
+    badgeText: { type: 'string' },
+    statPill: { type: 'string' },
+    visualPrompt: { type: 'string' },
+    themePreset: { type: 'string' },
+    archetype: { type: 'string' },
+    compositionTip: { type: 'string' },
+  },
+  required: [
+    'headline',
+    'highlightWord',
+    'sublabel',
+    'badgeText',
+    'statPill',
+    'visualPrompt',
+    'themePreset',
+    'archetype',
+    'compositionTip',
+  ],
+};
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+  external?: AbortSignal
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(new Error('Gemini request timed out'));
+  }, Math.max(1000, timeoutMs));
+
+  const onAbort = () => controller.abort(external?.reason);
+  external?.addEventListener('abort', onAbort, { once: true });
+
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (external?.aborted) throw new AbortedError('The request was cancelled');
+    if (controller.signal.aborted) throw new Error('Gemini request timed out');
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    external?.removeEventListener('abort', onAbort);
+  }
+}
+
+let discoveryCache: { apiKey: string; models: string[]; at: number } | null = null;
+
+function modelScore(name: string): number {
+  let score = 0;
+  if (/flash/.test(name)) score -= 5;
+  if (/lite/.test(name)) score -= 10;
+  if (/preview/.test(name)) score += 3;
+  if (/\bpro\b/.test(name)) score += 6;
+  return score;
+}
+
+/**
+ * Last-resort safety net: if every hard-coded model has been retired, ask the
+ * API which models this key can actually use.
+ */
+async function discoverGeminiModels(apiKey: string, signal?: AbortSignal): Promise<string[]> {
+  if (discoveryCache && discoveryCache.apiKey === apiKey && Date.now() - discoveryCache.at < 60 * 60 * 1000) {
+    return discoveryCache.models;
+  }
+
+  try {
+    const response = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=200`,
+      { method: 'GET' },
+      10_000,
+      signal
+    );
+    if (!response.ok) return [];
+
+    const data: any = await response.json();
+    const names: string[] = (data?.models || [])
+      .map((model: any) => String(model?.name || '').replace(/^models\//, ''))
+      .filter((name: string) => name && /gemini/i.test(name))
+      .filter((name: string) => !/image|tts|embedding|live|audio|omni|robotics|learnlm|thinking/i.test(name))
+      .filter((name: string) => /flash|pro/i.test(name));
+
+    const models = [...new Set<string>(names)].sort((a, b) => modelScore(a) - modelScore(b)).slice(0, 4);
+    discoveryCache = { apiKey, models, at: Date.now() };
+    return models;
+  } catch {
+    return [];
+  }
+}
+
+async function invokeGemini(
+  apiKey: string,
+  model: string,
+  prompt: string,
+  opts: { schema?: Schema; useSchema: boolean; temperature: number; maxOutputTokens: number },
+  timeoutMs: number,
+  signal?: AbortSignal
+): Promise<any> {
+  const generationConfig: Record<string, unknown> = {
+    responseMimeType: 'application/json',
+    temperature: opts.temperature,
+    maxOutputTokens: opts.maxOutputTokens,
+  };
+
+  if (opts.useSchema && opts.schema) generationConfig.responseSchema = opts.schema;
+
+  const response = await fetchWithTimeout(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig,
+      }),
+    },
+    timeoutMs,
+    signal
+  );
+
+  if (response.status === 404) {
+    await response.body?.cancel().catch(() => {});
+    throw new ModelUnavailableError(`Model ${model} is not available`);
+  }
+
+  if (response.status === 401) {
+    const detail = await response.text().catch(() => '');
+    throw new AuthError(`Gemini API key rejected (401) ${detail.slice(0, 200)}`);
+  }
+
+  if (response.status === 403) {
+    const detail = await response.text().catch(() => '');
+    if (/API key not valid|API_KEY_INVALID|API key expired/i.test(detail)) {
+      throw new AuthError(`Gemini API key rejected (403)`);
+    }
+    // Usually "model not available for this key/region" — skip this model.
+    throw new ModelUnavailableError(`Model ${model} is not available (${detail.slice(0, 120)})`);
+  }
+
+  if (response.status === 429 || response.status >= 500) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`Gemini API is temporarily unavailable (${response.status}) ${detail.slice(0, 120)}`);
+  }
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(detail)) {
+      throw new AuthError(`Gemini API key rejected (${response.status})`);
+    }
+    throw new InvalidRequestError(`Gemini API error ${response.status}: ${detail.slice(0, 300)}`);
+  }
+
+  const data: any = await response.json();
+  const candidate = data?.candidates?.[0];
+  const finishReason = candidate?.finishReason;
+  const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+  const text = parts
+    .filter((part: any) => part && typeof part.text === 'string')
+    .map((part: any) => part.text)
+    .join('');
+
+  if (!text.trim()) {
+    const block = data?.promptFeedback?.blockReason;
+    if (block) throw new InvalidRequestError(`Gemini blocked the request (${block})`);
+    throw new Error(`Gemini returned an empty response (finishReason: ${finishReason || 'unknown'})`);
+  }
+
+  if (finishReason === 'MAX_TOKENS' && !/[}\]]\s*$/.test(text.trim())) {
+    throw new Error('Gemini response was truncated before the JSON closed');
+  }
+
+  try {
+    return parseLooseJson(text);
+  } catch (err) {
+    throw new Error(`Gemini returned malformed JSON: ${(err as Error).message}`);
+  }
+}
+
+async function generateGeminiJson(
+  apiKey: string,
+  prompt: string,
+  opts: {
+    schema?: Schema;
+    temperature?: number;
+    maxOutputTokens?: number;
+    deadline?: number;
+    signal?: AbortSignal;
+    models?: string[];
+  } = {}
+): Promise<any> {
   const cleanKey = apiKey.trim();
-  let lastError: any = null;
+  if (!cleanKey) throw new Error('No Gemini API key available');
 
-  for (const model of GEMINI_CANDIDATE_MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${cleanKey}`;
-        const generationConfig: Record<string, any> = {
-          responseMimeType: 'application/json',
-          temperature: 0.78,
-        };
-        if (model.includes('flash')) {
-          generationConfig.thinkingConfig = { thinkingBudget: 0 };
-        }
+  const candidates = opts.models?.length ? opts.models : GEMINI_CANDIDATE_MODELS;
+  const deadline = opts.deadline ?? Date.now() + 60_000;
+  const temperature = opts.temperature ?? 0.8;
+  const maxOutputTokens = opts.maxOutputTokens ?? 8192;
 
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: promptText }] }],
-            generationConfig,
-          }),
-        });
+  let useSchema = Boolean(opts.schema);
+  let sawUnavailable = false;
+  let lastError: unknown = null;
 
-        if (response.status === 503 || response.status === 429) {
-          console.warn(`Gemini [${model}] returned ${response.status}, retrying...`);
-          await new Promise((resolve) => setTimeout(resolve, 1000));
-          continue;
-        }
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-        if (!response.ok) {
-          const errText = await response.text();
-          throw new Error(`Gemini API Error [${model}] (${response.status}): ${errText}`);
-        }
+  const runModels = async (models: string[]): Promise<any> => {
+    for (const model of models) {
+      if (Date.now() > deadline - 3000) break;
 
-        const data = await response.json();
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error(`Empty response from Gemini API [${model}]`);
+      let attempts = 0;
+      while (attempts < 2) {
+        if (Date.now() > deadline - 3000) break;
 
-        const cleanJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-        return JSON.parse(cleanJson);
-      } catch (err: any) {
-        lastError = err;
-        if (attempt === 0) {
-          await new Promise((resolve) => setTimeout(resolve, 800));
+        const remaining = deadline - Date.now();
+        const budget = /lite/.test(model) ? 25_000 : 45_000;
+        const timeoutMs = Math.min(budget, Math.max(5000, remaining - 1000));
+
+        try {
+          return await invokeGemini(
+            cleanKey,
+            model,
+            prompt,
+            { schema: opts.schema, useSchema, temperature, maxOutputTokens },
+            timeoutMs,
+            opts.signal
+          );
+        } catch (err) {
+          lastError = err;
+
+          if (err instanceof AbortedError) throw err;
+          if (err instanceof AuthError) throw err;
+
+          if (err instanceof ModelUnavailableError) {
+            sawUnavailable = true;
+            break;
+          }
+
+          if (err instanceof InvalidRequestError) {
+            if (useSchema) {
+              // Some models reject structured output. Retry the same model
+              // without the schema instead of burning the whole fallback chain.
+              useSchema = false;
+              continue;
+            }
+            break;
+          }
+
+          attempts += 1;
+          if (attempts < 2 && Date.now() < deadline - 2000) {
+            await sleep(700 * attempts);
+          }
         }
       }
     }
-  }
 
-  throw lastError || new Error('All Gemini candidate models failed');
+    throw lastError || new Error('All Gemini models failed');
+  };
+
+  try {
+    return await runModels(candidates);
+  } catch (err) {
+    if (err instanceof AuthError || err instanceof AbortedError) throw err;
+
+    if (sawUnavailable) {
+      const discovered = (await discoverGeminiModels(cleanKey, opts.signal)).filter(
+        (model) => !candidates.includes(model)
+      );
+      if (discovered.length) return runModels(discovered);
+    }
+
+    throw err;
+  }
 }
 
 export async function callGeminiScriptPackage(
   apiKey: string,
   format: VideoFormat,
-  options: GenerationOptions
+  options: GenerationOptions,
+  callOptions: GeminiCallOptions = {}
 ): Promise<FullScriptPackage> {
   const isShorts = format === 'shorts';
-  const language = options.language || 'English';
-
-  const languageDirective =
-    language === 'Hinglish'
-      ? `LANGUAGE REQUIREMENT (HINGLISH): Write ALL spoken "audioNarration", "hookSummary", "title.title", "description" (hookLines, chapters, summary, bulletPoints, cta), and "thumbnail" text in natural, conversational Indian YouTuber HINGLISH (everyday spoken Hindi + English mixed smoothly using ONLY Roman/Latin letters, e.g., "Dosto aaj ke video mein hum dekhenge kaise aap free mein..."). Do NOT use Devanagari script. Keep "visualDirection" and "soundEffect" in clear English for the video editor.`
-      : language === 'Hindi'
-        ? `LANGUAGE REQUIREMENT (HINDI): Write ALL spoken "audioNarration", "hookSummary", "title.title", "description" (hookLines, chapters, summary, bulletPoints, cta), and "thumbnail" text in natural, engaging spoken HINDI written in Devanagari script (हिंदी — e.g., "दोस्तों आज के इस वीडियो में हम जानेंगे..."). Keep "visualDirection" and "soundEffect" in clear English for the video editor.`
-        : `LANGUAGE REQUIREMENT (ENGLISH): Write everything in natural, conversational, high-retention English.`;
+  const language = normalizeLanguage(options.language);
 
   const systemInstruction = `You are a versatile, top-tier YouTube Scriptwriter & Creative Producer.
-Adapt your writing style, pacing, and scene structure naturally to fit the exact Video Topic, Creator Niche, Language, and Script Style requested—do NOT use cookie-cutter templates or generic filler phrases.
-${languageDirective}
+Adapt your writing style, pacing, and scene structure naturally to fit the exact Video Topic, Creator Niche, Language, and Script Style requested — do NOT use cookie-cutter templates or generic filler phrases.
+${buildLanguageDirective(language)}
 - Write FULL, natural, teleprompter-ready spoken dialogue tailored to the real subject matter (include specific facts, steps, code/tools, ingredients, or stories relevant to the topic).
 - Open with an authentic, topic-specific hook that fits the requested tone (no generic "Hey guys welcome back to my channel").
+- Every scene must move the video forward; never repeat the same point in two scenes.
 - Provide practical, varied visual/B-roll directions and sound design cues that match the scene's mood.
-- Write a high-CTR YouTube title strictly under 60 characters, a natural SEO description with timestamps, and a matching thumbnail concept.`;
+- Write a high-CTR YouTube title strictly under 60 characters, a natural SEO description with timestamps, and a matching thumbnail concept.
+- Every field must be filled with real content. Never return empty strings, placeholders or "N/A".`;
 
   const sceneGuidance = isShorts
-    ? 'Create 4-5 fast-paced scenes totaling 45-58 seconds, tightly focused on the core payoff.'
-    : 'Create 5-7 well-paced scenes totaling 8-12 minutes. Give each scene rich, natural spoken dialogue (70-120 words per scene) tailored specifically to the topic.';
+    ? 'Create 4-6 fast-paced scenes totaling 45-58 seconds, tightly focused on one core payoff. 20-40 spoken words per scene.'
+    : 'Create 6-8 well-paced scenes totaling 8-12 minutes. Give each scene 110-170 words of rich, natural spoken dialogue tailored specifically to the topic.';
 
   const prompt = `Generate a full, production-ready, scene-by-scene YouTube Script Package for:
 - Video Topic: "${options.topic}"
@@ -120,114 +462,60 @@ ${languageDirective}
 - Pacing & Hook Style: "${options.tone || 'Viral & High-CTR'}"
 - Scene Depth Requirement: ${sceneGuidance}
 
-Respond STRICTLY with a valid JSON object matching this schema:
+Fill this structure with real, specific content (not descriptions of what to write):
 {
-  "estimatedDuration": "string (e.g. 0:54 or 10:20 min)",
-  "hookSummary": "string (Brief analysis of the psychological hook mechanism)",
+  "estimatedDuration": "runtime such as 0:54 or 9:20 min",
+  "hookSummary": "the psychological hook mechanism you used",
   "scriptScenes": [
     {
-      "timecode": "string (e.g. 0:00 - 0:15)",
-      "sceneName": "string (e.g. Scene 1: The Pattern Interrupt Hook)",
-      "visualDirection": "string (Specific camera motion, framing, graphic pop-ups, lighting cues)",
-      "audioNarration": "string (Full verbatim spoken words ready for a teleprompter. High retention, engaging, concrete, zero filler)",
-      "soundEffect": "string (e.g. Sub-bass boom + crisp UI whoosh)"
+      "timecode": "0:00 - 0:15",
+      "sceneName": "Scene 1: The Pattern Interrupt Hook",
+      "visualDirection": "specific camera motion, framing, graphic pop-ups and lighting cues",
+      "audioNarration": "full verbatim spoken words ready for a teleprompter",
+      "soundEffect": "specific SFX cue"
     }
   ],
-  "title": {
-    "title": "string (MUST BE UNDER 60 CHARACTERS for mobile screens)",
-    "charCount": number,
-    "ctrScore": number (88-99),
-    "hookType": "string (e.g. Curiosity Gap, Pattern Interrupt)",
-    "reason": "string (Why this title triggers clicks)"
-  },
+  "title": { "title": "...", "charCount": 0, "ctrScore": 0, "hookType": "...", "reason": "..." },
   "description": {
-    "hookLines": "string (First 2 lines above 'Show More', packed with primary keyword)",
-    "chapters": [{ "time": "00:00", "title": "string" }],
-    "summary": "string (Detailed SEO summary)",
-    "bulletPoints": ["string", "string", "string", "string"],
-    "cta": "string (Call to action)",
-    "hashtags": ["#tag1", "#tag2", "#tag3", "#tag4", "#tag5"]
+    "hookLines": "...",
+    "chapters": [{ "time": "00:00", "title": "..." }],
+    "summary": "...",
+    "bulletPoints": ["...", "...", "..."],
+    "cta": "...",
+    "hashtags": ["#tag1", "#tag2", "#tag3"]
   },
   "thumbnail": {
-    "boldText": "string (2-4 punchy, high-contrast all-caps words, e.g. DON'T DO THIS!)",
-    "subText": "string (Supporting line)",
-    "badgeText": "string (Sticker badge, e.g. MUST WATCH)",
-    "visualPrompt": "string (Ultra-detailed 16:9 FLUX prompt with dramatic studio lighting and negative space on left)",
+    "boldText": "2-4 punchy uppercase words",
+    "subText": "supporting line",
+    "badgeText": "sticker badge",
+    "visualPrompt": "ultra-detailed 16:9 FLUX prompt with dramatic studio lighting and clean negative space on the left",
     "colorScheme": { "background": "#121212", "text": "#FFDF00", "accent": "#0070F3" },
-    "compositionTip": "string"
+    "compositionTip": "..."
   }
-}
-Do NOT include markdown backticks like \`\`\`json. Return only the raw JSON object.`;
+}`;
 
-  const parsed = await fetchGeminiJSON(apiKey, `${systemInstruction}\n\n${prompt}`);
+  const parsed = await generateGeminiJson(apiKey, `${systemInstruction}\n\n${prompt}`, {
+    schema: SCRIPT_SCHEMA,
+    deadline: callOptions.deadline,
+    signal: callOptions.signal,
+    models: callOptions.models,
+  });
 
-  const fullNarration = (parsed.scriptScenes || [])
-    .map((s: ScriptScene) => s.audioNarration)
-    .join('\n\n');
-  const wordCount = fullNarration.split(/\s+/).filter(Boolean).length;
+  const pkg = normalizeScriptPackage(parsed, format, options);
 
-  const chaptersFormatted = (parsed.description?.chapters || [])
-    .map((c: { time: string; title: string }) => `${c.time} - ${c.title}`)
-    .join('\n');
+  if (!isShorts && isLowQualityScript(pkg, 150)) {
+    throw new Error(
+      `Gemini returned a script that was too short for long-form video (${pkg.wordCount} words)`
+    );
+  }
 
-  const rawDescription = `${parsed.description?.hookLines || ''}
-
-${chaptersFormatted ? `━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ TIMESTAMPS:\n${chaptersFormatted}\n` : ''}
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-📌 WHAT YOU WILL LEARN:
-${(parsed.description?.bulletPoints || []).map((b: string) => `• ${b}`).join('\n')}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-🚀 SUMMARY:
-${parsed.description?.summary || ''}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔗 RESOURCES:
-• Free Creator Suite: https://freeaicontentcreator.com
-
-${parsed.description?.cta || ''}
-${(parsed.description?.hashtags || []).join(' ')}`;
-
-  return {
-    format,
-    topic: options.topic,
-    estimatedDuration: parsed.estimatedDuration || (isShorts ? '0:58' : '10:15 min'),
-    wordCount,
-    hookSummary: parsed.hookSummary || 'High-retention psychological structure',
-    scriptScenes: parsed.scriptScenes || [],
-    fullNarrationText: fullNarration,
-    title: {
-      ...parsed.title,
-      charCount: parsed.title?.title?.length || 50,
-      ctrScore: parsed.title?.ctrScore || 92,
-    },
-    description: {
-      hookLines: parsed.description?.hookLines || '',
-      chapters: parsed.description?.chapters || [],
-      summary: parsed.description?.summary || '',
-      bulletPoints: parsed.description?.bulletPoints || [],
-      cta: parsed.description?.cta || '',
-      hashtags: parsed.description?.hashtags || [],
-      rawText: rawDescription,
-    },
-    thumbnail: {
-      boldText: parsed.thumbnail?.boldText || "DON'T MISS THIS",
-      subText: parsed.thumbnail?.subText || 'The 2026 Strategy',
-      badgeText: parsed.thumbnail?.badgeText || 'MUST WATCH',
-      visualPrompt: parsed.thumbnail?.visualPrompt || `Cinematic YouTube thumbnail for ${options.topic}`,
-      colorScheme: parsed.thumbnail?.colorScheme || {
-        background: '#121212',
-        text: '#FFDF00',
-        accent: '#0070F3',
-      },
-      compositionTip: parsed.thumbnail?.compositionTip || 'Keep subject on the right, bold text on the left.',
-    },
-  };
+  return pkg;
 }
 
 export async function callGeminiMetadata(
   apiKey: string,
-  options: GenerationOptions
+  options: GenerationOptions,
+  callOptions: GeminiCallOptions = {}
 ): Promise<SuiteResult> {
   const prompt = `You are a legendary YouTube Growth Consultant & Algorithm Strategist.
 Generate 5 distinct viral title variations, a comprehensive SEO description, and a viral thumbnail concept for:
@@ -235,6 +523,9 @@ Generate 5 distinct viral title variations, a comprehensive SEO description, and
 - Niche: "${options.niche || 'General'}"
 - Tone: "${options.tone || 'Viral & High-CTR'}"
 - Extra Keywords: "${options.keywords || 'None'}"
+- Language: ${normalizeLanguage(options.language)}
+
+${buildLanguageDirective(options.language)}
 
 Rules for the 5 Titles (each MUST use a different psychological angle):
 1. Curiosity Gap (withholds the core secret so viewers must click)
@@ -252,100 +543,27 @@ Rules for Description:
 3. 4-5 concrete, specific bullet points summarizing actionable takeaways.
 4. Curated hashtags.
 
-Respond STRICTLY with a valid JSON object matching this schema:
+Return JSON with this structure, filled with real content (never empty strings):
 {
-  "titles": [
-    {
-      "title": "string (under 60 chars)",
-      "charCount": number,
-      "ctrScore": number,
-      "hookType": "string",
-      "reason": "string"
-    }
-  ],
-  "description": {
-    "hookLines": "string",
-    "chapters": [{ "time": "00:00", "title": "string" }],
-    "summary": "string",
-    "bulletPoints": ["string", "string", "string", "string"],
-    "cta": "string",
-    "hashtags": ["#tag1", "#tag2", "#tag3", "#tag4", "#tag5"]
-  },
-  "thumbnail": {
-    "boldText": "string (2-4 words in all caps)",
-    "subText": "string",
-    "badgeText": "string",
-    "visualPrompt": "string (Ultra-detailed 16:9 FLUX prompt with dramatic lighting and negative space on left)",
-    "colorScheme": { "background": "#121212", "text": "#FFDF00", "accent": "#0070F3" },
-    "compositionTip": "string",
-    "aspectRatio": "16:9"
-  }
-}
-Do NOT include markdown backticks like \`\`\`json. Return only the raw JSON object.`;
+  "titles": [{ "title": "...", "charCount": 0, "ctrScore": 0, "hookType": "...", "reason": "..." }],
+  "description": { "hookLines": "...", "chapters": [{ "time": "00:00", "title": "..." }], "summary": "...", "bulletPoints": ["..."], "cta": "...", "hashtags": ["#tag1"] },
+  "thumbnail": { "boldText": "2-4 uppercase words", "subText": "...", "badgeText": "...", "visualPrompt": "detailed 16:9 FLUX prompt", "colorScheme": { "background": "#121212", "text": "#FFDF00", "accent": "#0070F3" }, "compositionTip": "..." }
+}`;
 
-  const parsed = await fetchGeminiJSON(apiKey, prompt);
+  const parsed = await generateGeminiJson(apiKey, prompt, {
+    schema: SUITE_SCHEMA,
+    deadline: callOptions.deadline,
+    signal: callOptions.signal,
+    models: callOptions.models,
+  });
 
-  const chaptersFormatted = (parsed.description?.chapters || [])
-    .map((c: { time: string; title: string }) => `${c.time} - ${c.title}`)
-    .join('\n');
-
-  const rawDescription = `${parsed.description?.hookLines || ''}
-
-${chaptersFormatted ? `━━━━━━━━━━━━━━━━━━━━━━━━━━\n⏱️ TIMESTAMPS:\n${chaptersFormatted}\n` : ''}
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-📌 WHAT YOU WILL LEARN:
-${(parsed.description?.bulletPoints || []).map((b: string) => `• ${b}`).join('\n')}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-🚀 SUMMARY:
-${parsed.description?.summary || ''}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔗 RESOURCES:
-• Free Creator Suite: https://freeaicontentcreator.com
-
-${parsed.description?.cta || ''}
-${(parsed.description?.hashtags || []).join(' ')}`;
-
-  const finalTitles = (parsed.titles || []).map((t: any) => ({
-    ...t,
-    charCount: t.title?.length || 45,
-    ctrScore: t.ctrScore || 90,
-  }));
-
-  const seed = Math.floor(Math.random() * 900000) + 100000;
-  const cleanPrompt = encodeURIComponent(
-    (parsed.thumbnail?.visualPrompt || `Cinematic background for ${options.topic}`).trim()
-  );
-  const aiImageUrl = `https://image.pollinations.ai/prompt/${cleanPrompt}?width=1280&height=720&model=flux&nologo=true&seed=${seed}`;
-
-  return {
-    titles: finalTitles,
-    description: {
-      hookLines: parsed.description?.hookLines || '',
-      chapters: parsed.description?.chapters || [],
-      summary: parsed.description?.summary || '',
-      bulletPoints: parsed.description?.bulletPoints || [],
-      cta: parsed.description?.cta || '',
-      hashtags: parsed.description?.hashtags || [],
-      rawText: rawDescription,
-    },
-    thumbnail: {
-      headline: parsed.thumbnail?.boldText || "DON'T MISS THIS",
-      sublabel: parsed.thumbnail?.subText || 'The 2026 Strategy',
-      badgeText: parsed.thumbnail?.badgeText || 'MUST WATCH',
-      visualPrompt: parsed.thumbnail?.visualPrompt || `Cinematic YouTube thumbnail for ${options.topic}`,
-      themePreset: 'dark-yellow',
-      compositionTip: parsed.thumbnail?.compositionTip || 'Keep subject on the right, bold text on the left.',
-      aspectRatio: '16:9',
-      aiImageUrl,
-    },
-  };
+  return normalizeSuiteResult(parsed, options);
 }
 
 export async function callGeminiThumbnail(
   apiKey: string,
-  input: ThumbnailPromptInput
+  input: ThumbnailPromptInput,
+  callOptions: GeminiCallOptions = {}
 ): Promise<ThumbnailConceptResult> {
   const archetype = input.archetype || 'mrbeast';
   const sceneSubject = input.sceneSubject?.trim() || '';
@@ -383,19 +601,50 @@ CRITICAL RULES FOR HIGH-CTR YOUTUBE THUMBNAILS:
 4. "highlightWord" must be the single strongest word from "headline" (or a short power word) to highlight in bright accent color.
 5. "statPill" should be a short, believable proof/metric badge if relevant (e.g., "+$14,200/MO", "98% FASTER", "0 TO 100K", "DAY 1 vs 30").
 
-Respond STRICTLY with a valid JSON object matching this schema:
+Return JSON with every field filled:
 {
-  "headline": "string (2-4 all-caps words)",
-  "highlightWord": "string (1 word from headline to color-highlight)",
-  "sublabel": "string (2-4 words supporting line)",
-  "badgeText": "string (1-2 words sticker, e.g. 2026 TEST, LIVE PROOF)",
-  "statPill": "string (short metric pill, e.g. +312% CTR or $0 TO $10K)",
-  "visualPrompt": "string (Ultra-detailed 16:9 FLUX image prompt, zero text/letters in image, photorealistic, 8k, dramatic studio lighting)",
-  "themePreset": "string (one of: 'dark-yellow', 'neon-cyan', 'crimson', 'purple', 'emerald-gold')",
+  "headline": "...",
+  "highlightWord": "...",
+  "sublabel": "...",
+  "badgeText": "...",
+  "statPill": "...",
+  "visualPrompt": "...",
+  "themePreset": "one of dark-yellow, neon-cyan, crimson, purple, emerald-gold",
   "archetype": "${archetype}",
-  "compositionTip": "string (1-2 sentence tip explaining why this layout wins clicks)"
-}
-Do NOT include markdown backticks like \`\`\`json. Return only the raw JSON object.`;
+  "compositionTip": "..."
+}`;
 
-  return await fetchGeminiJSON(apiKey, prompt);
+  const parsed = await generateGeminiJson(apiKey, prompt, {
+    schema: THUMBNAIL_CONCEPT_SCHEMA,
+    temperature: 0.9,
+    deadline: callOptions.deadline,
+    signal: callOptions.signal,
+    models: callOptions.models,
+  });
+
+  const base = normalizeScriptThumbnail(
+    {
+      boldText: parsed?.headline ?? parsed?.boldText,
+      subText: parsed?.sublabel ?? parsed?.subText,
+      badgeText: parsed?.badgeText,
+      visualPrompt: parsed?.visualPrompt,
+      compositionTip: parsed?.compositionTip,
+      colorScheme: parsed?.colorScheme,
+    },
+    { topic: input.topic, niche: input.niche, language: 'English' },
+    'long'
+  );
+
+  return {
+    headline: (asText(parsed?.headline) || base.boldText).toUpperCase(),
+    highlightWord:
+      asText(parsed?.highlightWord) || base.boldText.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length)[0] || '',
+    sublabel: asText(parsed?.sublabel) || base.subText || '',
+    badgeText: asText(parsed?.badgeText) || base.badgeText,
+    statPill: asText(parsed?.statPill) || '',
+    visualPrompt: base.visualPrompt,
+    themePreset: asText(parsed?.themePreset) || 'dark-yellow',
+    archetype: asText(parsed?.archetype) || archetype,
+    compositionTip: base.compositionTip,
+  };
 }

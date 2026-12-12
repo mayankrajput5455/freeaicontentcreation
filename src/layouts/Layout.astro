@@ -9,6 +9,8 @@ interface Props {
   canonicalPath?: string;
   ogType?: string;
   keywords?: string;
+  /** Extra schema.org nodes for this page (merged into the JSON-LD @graph). */
+  schema?: Record<string, any> | Record<string, any>[];
 }
 
 const {
@@ -17,11 +19,45 @@ const {
   canonicalPath = Astro.url.pathname,
   ogType = "website",
   keywords = "Free AI Content Creator, free ai content creator, free ai content creator tools, best free ai content creation tools 2026, free ai content creation tools 2026, free ai script generator, free ai script generator for video, script generator, script generator tool, ai script generator, ai script generator tool, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, free ai thumbnail generator, free ai thumbnail generator for youtube, free ai title generator for youtube, ai title generator for youtube, free ai description generator for youtube, ai description generator for youtube",
+  schema,
 } = Astro.props;
 
 const siteUrl = "https://freeaicontentcreator.com";
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
-const ogImageUrl = `${siteUrl}/assets/og-image.svg`;
+const ogImageUrl = `${siteUrl}/assets/og-image.png`;
+
+const pageLabels: Record<string, string> = {
+  scripts: "Free AI Script Generator",
+  titles: "Free AI Title Generator",
+  descriptions: "Free AI Description Generator",
+  thumbnails: "Free AI Thumbnail Generator",
+  about: "About Us",
+  contact: "Contact Us",
+  "privacy-policy": "Privacy Policy",
+  terms: "Terms & Conditions",
+};
+
+const pathSegments = canonicalPath.split("/").filter(Boolean);
+const breadcrumbList = {
+  "@type": "BreadcrumbList",
+  "@id": `${canonicalUrl}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${siteUrl}/`,
+    },
+    ...pathSegments.map((segment, index) => ({
+      "@type": "ListItem",
+      position: index + 2,
+      name: pageLabels[segment] ?? segment.replace(/-/g, " "),
+      item: `${siteUrl}/${pathSegments.slice(0, index + 1).join("/")}`,
+    })),
+  ],
+};
+
+const extraSchemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
 let initialAuthUser: string | null = null;
 try {
@@ -32,15 +68,14 @@ try {
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark scroll-smooth" data-glass="on">
   <head>
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDTLQ2QW"></script>
+    <meta charset="utf-8" />
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
-    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -64,6 +99,7 @@ try {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Free AI Content Creator - The #1 YouTube Production & Optimization Suite" />
@@ -86,6 +122,25 @@ try {
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
+          "url": canonicalUrl,
+          "name": title,
+          "description": description,
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://freeaicontentcreator.com/#website" },
+          "about": { "@id": "https://freeaicontentcreator.com/#software" },
+          "breadcrumb": { "@id": `${canonicalUrl}#breadcrumb` },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": ogImageUrl,
+            "width": 1200,
+            "height": 630
+          }
+        },
+        breadcrumbList,
+        ...extraSchemaNodes,
         {
           "@type": "WebSite",
           "@id": "https://freeaicontentcreator.com/#website",
@@ -142,6 +197,25 @@ try {
           } else {
             document.documentElement.classList.add('dark');
           }
+
+          const glass = localStorage.getItem('site_glass');
+          document.documentElement.dataset.glass = glass === 'off' ? 'off' : 'on';
+
+          // Kick off the correct hero backdrop download as early as possible.
+          const isDark = document.documentElement.classList.contains('dark');
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'image';
+          preload.setAttribute('fetchpriority', 'high');
+          preload.href = isDark ? '/assets/hero-dark-1920.webp' : '/assets/hero-light-2560.webp';
+          preload.setAttribute(
+            'imagesrcset',
+            isDark
+              ? '/assets/hero-dark-960.webp 960w, /assets/hero-dark-1920.webp 1920w'
+              : '/assets/hero-light-1280.webp 1280w, /assets/hero-light-2560.webp 2560w'
+          );
+          preload.setAttribute('imagesizes', '100vw');
+          document.head.appendChild(preload);
         } catch (e) {}
       })();
 </script>
@@ -152,33 +226,53 @@ try {
     <div class="fixed inset-0 pointer-events-none hero-mesh opacity-35 dark:opacity-45 z-0"></div>
 
     <div
-      class="absolute top-0 inset-x-0 h-[85vh] sm:h-[105vh] min-h-[480px] sm:min-h-[760px] max-h-[1120px] pointer-events-none block dark:hidden select-none overflow-hidden z-0"
+      class="absolute top-0 inset-x-0 h-[85vh] sm:h-[105vh] min-h-[480px] sm:min-h-[760px] max-h-[1120px] pointer-events-none select-none overflow-hidden z-0"
       style="mask-image: linear-gradient(to bottom, black 68%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);"
     >
       <img
-        src="/assets/4685.jpg"
+        id="heroBackdrop"
         alt=""
         aria-hidden="true"
-        class="w-full h-full object-cover object-top opacity-100 transition-opacity duration-300"
+        decoding="async"
+        fetchpriority="high"
+        sizes="100vw"
+        class="w-full h-full object-cover object-top opacity-100 dark:opacity-95 transition-opacity duration-300"
       />
-      <div class="absolute inset-0 bg-[#1e293b]/10"></div>
+      <div class="absolute inset-0 bg-[#1e293b]/10 dark:bg-transparent"></div>
     </div>
 
-    <div
-      class="absolute top-0 inset-x-0 h-[85vh] sm:h-[105vh] min-h-[480px] sm:min-h-[760px] max-h-[1120px] pointer-events-none hidden dark:block select-none overflow-hidden z-0"
-      style="mask-image: linear-gradient(to bottom, black 68%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);"
-    >
-      <img
-        src="/assets/4685-dark.png"
-        alt=""
-        aria-hidden="true"
-        class="w-full h-full object-cover object-top opacity-95 transition-opacity duration-300"
-      />
-    </div>
+    <script is:inline>
+      (function () {
+        var img = document.getElementById('heroBackdrop');
+        if (!img) return;
+        var themes = {
+          light: {
+            src: '/assets/hero-light-2560.webp',
+            srcset:
+              '/assets/hero-light-1280.webp 1280w, /assets/hero-light-2560.webp 2560w',
+          },
+          dark: {
+            src: '/assets/hero-dark-1920.webp',
+            srcset:
+              '/assets/hero-dark-960.webp 960w, /assets/hero-dark-1920.webp 1920w',
+          },
+        };
+        function applyHero() {
+          var theme = document.documentElement.classList.contains('dark')
+            ? themes.dark
+            : themes.light;
+          if (img.getAttribute('src') !== theme.src) img.setAttribute('src', theme.src);
+          img.setAttribute('srcset', theme.srcset);
+        }
+        applyHero();
+        window.addEventListener('theme-change', applyHero);
+      })();
+    </script>
 
-    <div class="relative z-10 flex flex-col min-h-screen">
+    <div class="page-fade-in relative z-10 flex flex-col min-h-screen">
       <slot />
     </div>
     <AccountModal />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDTLQ2QW"></script>
   </body>
 </html>

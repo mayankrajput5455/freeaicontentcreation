@@ -58,8 +58,8 @@
 
       <form id="creatorAuthForm" class="space-y-3.5">
         <div>
-          <label for="accountUsernameInput" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
-            Username
+          <label for="accountUsernameInput" id="accountUsernameLabel" class="block text-xs font-mono font-medium uppercase text-[#171717] dark:text-[#ededed] mb-1.5">
+            Name or Email
           </label>
           <input
             id="accountUsernameInput"
@@ -67,12 +67,13 @@
             type="text"
             required
             minlength="3"
-            maxlength="32"
+            maxlength="254"
             autocomplete="username"
-            placeholder="e.g. mayank_creator"
+            placeholder="Enter your name or email"
+            aria-describedby="accountUsernameHint"
             class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
           />
-          <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373]">
+          <p id="accountUsernameHint" class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373] hidden">
             3-32 characters: letters, numbers, underscores, dots, or hyphens.
           </p>
           <p
@@ -93,7 +94,7 @@
             type="email"
             maxlength="254"
             autocomplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email"
             class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
           />
           <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373]">
@@ -182,6 +183,9 @@
         <div
           id="accountAuthError"
           class="hidden p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-600 dark:text-red-400 font-medium"
+          role="alert"
+          aria-live="assertive"
+          tabindex="-1"
         ></div>
 
         <button
@@ -219,7 +223,7 @@
             required
             maxlength="254"
             autocomplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email"
             class="w-full bg-[#ffffff] dark:bg-[#181818] text-sm text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3.5 py-2.5 outline-none transition-colors"
           />
           <p class="mt-1 text-[11px] text-[#8f8f8f] dark:text-[#737373] leading-relaxed">
@@ -310,7 +314,7 @@
             type="email"
             maxlength="254"
             autocomplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email"
             class="w-full bg-white dark:bg-[#111111] text-xs text-[#171717] dark:text-[#ededed] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-lg px-3 py-2 outline-none transition-colors"
           />
           <p class="mt-1 text-[10px] text-[#8f8f8f] dark:text-[#737373]">
@@ -444,6 +448,8 @@
     const togglePwdBtn = document.getElementById('toggleAccountPasswordBtn');
     const authError = document.getElementById('accountAuthError');
     const authNotice = document.getElementById('accountAuthNotice');
+    const usernameLabel = document.getElementById('accountUsernameLabel');
+    const usernameHint = document.getElementById('accountUsernameHint');
     const resendVerificationBtn = document.getElementById('accountResendVerificationBtn');
     const submitBtn = document.getElementById('accountAuthSubmitBtn');
     const submitLabel = document.getElementById('accountAuthSubmitLabel');
@@ -672,6 +678,35 @@
       element.textContent = text;
     }
 
+    function setFieldInvalid(input, invalid) {
+      if (!input) return;
+      input.style.borderColor = invalid ? 'rgba(239, 68, 68, 0.7)' : '';
+      input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    }
+
+    function clearAuthError() {
+      showInlineMessage(authError, null, null);
+      setFieldInvalid(usernameInput, false);
+      setFieldInvalid(passwordInput, false);
+    }
+
+    function showAuthError(message) {
+      const text = String(message || 'Sign in failed. Please try again.').trim();
+      showInlineMessage(authError, 'error', `⚠ ${text}`);
+      try {
+        authError?.scrollIntoView({ block: 'nearest' });
+      } catch {}
+    }
+
+    [usernameInput, passwordInput, emailInput, confirmPasswordInput].forEach((input) => {
+      input?.addEventListener('input', () => {
+        if (input === usernameInput || input === passwordInput) setFieldInvalid(input, false);
+        if (authError && !authError.classList.contains('hidden')) {
+          showInlineMessage(authError, null, null);
+        }
+      });
+    });
+
     function updatePasswordMatchStatus() {
       if (!passwordMatchStatus || !confirmPasswordInput || !passwordInput) return;
       if (authMode !== 'register') {
@@ -778,12 +813,15 @@
     }
 
     function broadcastAuthChange(username) {
-      currentUser = username || null;
+      const nextUser = username || null;
+      const changed = nextUser !== currentUser;
+      currentUser = nextUser;
       if (!currentUser) currentEmail = null;
       window.creatorAuthState = {
         authenticated: Boolean(currentUser),
         username: currentUser,
       };
+      if (!changed) return;
       window.dispatchEvent(
         new CustomEvent('auth-change', {
           detail: { authenticated: Boolean(currentUser), username: currentUser },
@@ -822,11 +860,16 @@
         if (tabLogin) tabLogin.className = activeCls;
         if (tabRegister) tabRegister.className = inactiveCls;
         if (submitLabel) submitLabel.textContent = 'Sign In & Unlock All Studios';
+        if (usernameLabel) usernameLabel.textContent = 'Name or Email';
+        if (usernameInput) {
+          usernameInput.setAttribute('minlength', '3');
+          usernameInput.placeholder = 'Enter your name or email';
+        }
+        usernameHint?.classList.add('hidden');
         if (passwordInput) {
           passwordInput.setAttribute('autocomplete', 'current-password');
           passwordInput.setAttribute('minlength', '4');
         }
-        if (usernameInput) usernameInput.setAttribute('minlength', '3');
         setRegisterFieldsVisible(false);
         clearTimeout(usernameCheckTimer);
         usernameCheckSeq += 1;
@@ -836,15 +879,21 @@
         if (tabLogin) tabLogin.className = inactiveCls;
         if (tabRegister) tabRegister.className = activeCls;
         if (submitLabel) submitLabel.textContent = 'Sign Up & Start Creating';
+        if (usernameLabel) usernameLabel.textContent = 'Name';
+        if (usernameInput) {
+          usernameInput.setAttribute('minlength', '3');
+          usernameInput.placeholder = 'Enter your name';
+        }
+        usernameHint?.classList.remove('hidden');
         if (passwordInput) {
           passwordInput.setAttribute('autocomplete', 'new-password');
           passwordInput.setAttribute('minlength', String(PASSWORD_MIN_LENGTH));
         }
-        if (usernameInput) usernameInput.setAttribute('minlength', '3');
         setRegisterFieldsVisible(true);
         scheduleUsernameCheck();
       }
 
+      clearAuthError();
       updatePasswordStrength();
     }
 
@@ -1286,7 +1335,7 @@
       e.preventDefault();
       if (!usernameInput || !passwordInput) return;
 
-      authError?.classList.add('hidden');
+      clearAuthError();
       showInlineMessage(authNotice, null, null);
       resendVerificationBtn?.classList.add('hidden');
       const username = usernameInput.value.trim();
@@ -1294,50 +1343,56 @@
       const confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : password;
       const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
 
+      if (authMode === 'login') {
+        if (!username) {
+          showAuthError('Enter your name or email, then try again.');
+          setFieldInvalid(usernameInput, true);
+          usernameInput.focus();
+          return;
+        }
+
+        if (!password) {
+          showAuthError('Enter your password, then try again.');
+          setFieldInvalid(passwordInput, true);
+          passwordInput.focus();
+          return;
+        }
+      }
+
       if (authMode === 'register') {
         if (!USERNAME_PATTERN.test(username.toLowerCase())) {
-          if (authError) {
-            authError.textContent =
-              'Username must be 3-32 characters (letters, numbers, _, ., -).';
-            authError.classList.remove('hidden');
-          }
+          showAuthError('Names can use 3-32 letters, numbers, underscores, dots, or hyphens.');
+          setFieldInvalid(usernameInput, true);
+          usernameInput.focus();
           return;
         }
 
         if (usernameTaken) {
-          if (authError) {
-            authError.textContent =
-              'That username is already taken. Please choose a different one.';
-            authError.classList.remove('hidden');
-          }
+          showAuthError('That name is already taken. Please choose a different one.');
+          setFieldInvalid(usernameInput, true);
+          usernameInput.focus();
           return;
         }
 
         if (!EMAIL_PATTERN.test(email) || email.length > 254) {
-          if (authError) {
-            authError.textContent = 'Enter a valid email address.';
-            authError.classList.remove('hidden');
-          }
+          showAuthError('Enter a valid email address, like name@example.com.');
+          setFieldInvalid(emailInput, true);
           emailInput?.focus();
           return;
         }
 
         const passwordError = getClientPasswordError(password);
         if (passwordError) {
-          if (authError) {
-            authError.textContent = passwordError;
-            authError.classList.remove('hidden');
-          }
+          showAuthError(passwordError);
+          setFieldInvalid(passwordInput, true);
           updatePasswordStrength();
           passwordInput.focus();
           return;
         }
 
         if (!confirmPassword || password !== confirmPassword) {
-          if (authError) {
-            authError.textContent = 'Passwords do not match.';
-            authError.classList.remove('hidden');
-          }
+          showAuthError('Passwords do not match. Please re-enter them.');
+          setFieldInvalid(confirmPasswordInput, true);
           updatePasswordMatchStatus();
           confirmPasswordInput?.focus();
           return;
@@ -1362,13 +1417,23 @@
             mode: authMode,
           }),
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
 
         if (!res.ok) {
-          const message = data.error || 'Authentication failed.';
-          if (authError) {
-            authError.textContent = message;
-            authError.classList.remove('hidden');
+          const message =
+            data.error ||
+            (res.status === 401
+              ? 'Incorrect password. Please try again.'
+              : res.status === 404
+                ? 'No account found with that name or email. Check the details and try again.'
+                : 'Sign in failed. Please try again.');
+          showAuthError(message);
+          if (data.field === 'password') {
+            setFieldInvalid(passwordInput, true);
+            passwordInput.focus();
+          } else if (data.field === 'username' || res.status === 404) {
+            setFieldInvalid(usernameInput, true);
+            usernameInput.focus();
           }
           if (data.needsVerification) {
             resendVerificationBtn?.classList.remove('hidden');
@@ -1384,10 +1449,7 @@
           passwordInput.value = '';
           if (confirmPasswordInput) confirmPasswordInput.value = '';
           if (emailInput) emailInput.value = '';
-          if (authError) {
-            authError.textContent = '';
-            authError.classList.add('hidden');
-          }
+          clearAuthError();
           resendVerificationBtn?.classList.add('hidden');
           setAuthMode('login');
           showInlineMessage(
@@ -1419,10 +1481,7 @@
 
         closeModal();
       } catch (err) {
-        if (authError) {
-          authError.textContent = 'Network error while signing in. Please try again.';
-          authError.classList.remove('hidden');
-        }
+        showAuthError('Could not reach the server. Check your connection and try again.');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitLabel) {
@@ -1444,7 +1503,7 @@
         showInlineMessage(
           authNotice,
           'error',
-          'Enter your username and password, then choose Resend verification email.'
+          'Enter your name or email and password, then choose Resend verification email.'
         );
         (!username ? usernameInput : passwordInput)?.focus();
         return;

@@ -89,6 +89,21 @@ try {
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button
+        id="glassToggleBtn"
+        type="button"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-[6px] text-[#4d4d4d] dark:text-[#ededed] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] hover:border-[#171717]/30 dark:hover:border-white/30 hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] shadow-whisper transition-all cursor-pointer"
+        aria-label="Toggle glass theme"
+        aria-pressed="true"
+        title="Glass theme: on"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4-7 4-7-4 7-4z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12l7 4 7-4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l7 4 7-4" />
+        </svg>
+      </button>
+
+      <button
         id="themeToggleBtn"
         type="button"
         class="inline-flex items-center justify-center w-8 h-8 rounded-[6px] text-[#4d4d4d] dark:text-[#ededed] bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] hover:border-[#171717]/30 dark:hover:border-white/30 hover:bg-[#f2f2f2] dark:hover:bg-[#1f1f1f] shadow-whisper transition-all cursor-pointer"
@@ -230,6 +245,27 @@ try {
         localStorage.setItem('site_theme', 'dark');
       }
       window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: isDark ? 'light' : 'dark' } }));
+    });
+  }
+
+  const glassToggleBtn = document.getElementById('glassToggleBtn');
+  const isGlassOn = () => document.documentElement.dataset.glass !== 'off';
+  const syncGlassToggle = () => {
+    if (!glassToggleBtn) return;
+    const enabled = isGlassOn();
+    glassToggleBtn.setAttribute('aria-pressed', String(enabled));
+    glassToggleBtn.setAttribute('title', enabled ? 'Glass theme: on (click to turn off)' : 'Glass theme: off (click to turn on)');
+  };
+  if (glassToggleBtn) {
+    syncGlassToggle();
+    glassToggleBtn.addEventListener('click', () => {
+      const next = !isGlassOn();
+      document.documentElement.dataset.glass = next ? 'on' : 'off';
+      try {
+        localStorage.setItem('site_glass', next ? 'on' : 'off');
+      } catch (e) {}
+      syncGlassToggle();
+      window.dispatchEvent(new CustomEvent('glass-change', { detail: { enabled: next } }));
     });
   }
 

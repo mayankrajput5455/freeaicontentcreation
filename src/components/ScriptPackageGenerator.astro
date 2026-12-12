@@ -17,9 +17,9 @@
         </span>
       </div>
 
-      <h2 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
-        Generate Full Scripts, Titles & Thumbnails
-      </h2>
+      <h1 class="display-xl text-3xl sm:text-4xl md:text-5xl text-[#171717] dark:text-white leading-tight">
+        Free AI Script Generator for Video &amp; Shorts
+      </h1>
 
       <p class="text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] max-w-2xl mx-auto">
         Create complete scene-by-scene video scripts with camera directions, spoken narration, synchronized high-CTR titles, SEO descriptions, and thumbnail prompts for both <strong>Long-Form Videos</strong> and <strong>Viral Shorts</strong>.
@@ -62,7 +62,7 @@
             id="scriptTopicInput"
             type="text"
             required
-            placeholder="e.g. How to Build an AI Agent with Python in 2026"
+            placeholder="Enter your video title or idea"
             class="w-full bg-[#ffffff] dark:bg-[#141414] text-[#171717] dark:text-white text-sm sm:text-base border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white focus:ring-1 focus:ring-[#171717] dark:focus:ring-white rounded-[6px] px-3.5 py-2.5 transition-all outline-none placeholder:text-[#a1a1a1] dark:placeholder:text-[#666666]"
           />
         </div>
@@ -89,6 +89,23 @@
               <option value="English">English</option>
               <option value="Hinglish">Hinglish (Hindi + English)</option>
               <option value="Hindi">Hindi (हिंदी)</option>
+              <option value="Spanish">Spanish (Español)</option>
+              <option value="Portuguese">Portuguese (Português)</option>
+              <option value="French">French (Français)</option>
+              <option value="German">German (Deutsch)</option>
+              <option value="Arabic">Arabic (العربية)</option>
+              <option value="Indonesian">Indonesian (Bahasa Indonesia)</option>
+              <option value="Japanese">Japanese (日本語)</option>
+              <option value="Korean">Korean (한국어)</option>
+              <option value="Chinese">Chinese (中文)</option>
+              <option value="Russian">Russian (Русский)</option>
+              <option value="Turkish">Turkish (Türkçe)</option>
+              <option value="Vietnamese">Vietnamese (Tiếng Việt)</option>
+              <option value="Bengali">Bengali (বাংলা)</option>
+              <option value="Tamil">Tamil (தமிழ்)</option>
+              <option value="Telugu">Telugu (తెలుగు)</option>
+              <option value="Marathi">Marathi (मराठी)</option>
+              <option value="Urdu">Urdu (اردو)</option>
             </select>
           </div>
 
@@ -120,7 +137,15 @@
               <option value="Creator Economy & YouTube">Creator Economy</option>
               <option value="Finance & Passive Income">Finance &amp; Business</option>
               <option value="Gaming & Esports">Gaming</option>
+              <option value="Education & How-To">Education &amp; How-To</option>
               <option value="Fitness & Productivity">Productivity &amp; Self-Growth</option>
+              <option value="Health & Wellness">Health &amp; Wellness</option>
+              <option value="Food & Cooking">Food &amp; Cooking</option>
+              <option value="Travel & Lifestyle">Travel &amp; Lifestyle</option>
+              <option value="Music & Entertainment">Music &amp; Entertainment</option>
+              <option value="Sports & Athletics">Sports</option>
+              <option value="Fashion & Beauty">Fashion &amp; Beauty</option>
+              <option value="General">General / Auto-detect</option>
             </select>
           </div>
         </div>
@@ -156,7 +181,7 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span id="scriptProviderBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              ✨ Gemini 2.5 Flash
+              ✨ Gemini AI
             </span>
             <span id="scriptBadgeFormat" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#7928ca]/10 text-[#7928ca] dark:text-[#d8ccf1]">
               🎬 16:9 Long-Form Video
@@ -320,6 +345,16 @@
 
   let currentFormat: VideoFormat = 'long';
   let currentScriptPackage: FullScriptPackage | null = null;
+  let isGenerating = false;
+
+  function escapeHtml(value: unknown): string {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function initScriptApp() {
     const formatBtnLong = document.getElementById('formatBtnLong');
@@ -377,12 +412,21 @@
     });
 
     async function runGeneration() {
+      if (isGenerating) return;
+
       const topic = topicInput?.value.trim();
       if (!topic) {
         topicInput?.focus();
         showScriptToast('Please enter a video topic first.');
         return;
       }
+
+      isGenerating = true;
+      const submitBtn = document.getElementById('scriptSubmitBtn') as HTMLButtonElement | null;
+      if (submitBtn) submitBtn.disabled = true;
+      if (scriptBtnLabel) scriptBtnLabel.textContent = '⏳ Writing your script…';
+      formatBtnLong?.setAttribute('disabled', '');
+      formatBtnShorts?.setAttribute('disabled', '');
 
       loadingState?.classList.remove('hidden');
       resultsContainer?.classList.add('hidden');
@@ -399,6 +443,9 @@
       const mistralKey = localStorage.getItem('mistral_api_key') || '';
       const userApiKey = geminiKey || mistralKey || '';
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 150000);
+
       try {
         const response = await fetch('/api/generate-script', {
           method: 'POST',
@@ -411,36 +458,71 @@
             language: options.language,
             customApiKey: userApiKey,
           }),
+          signal: controller.signal,
         });
 
         if (!response.ok) {
-          throw new Error(`API error: ${response.statusText}`);
+          let message = `Generation failed (${response.status})`;
+          try {
+            const errorBody = await response.json();
+            if (errorBody?.error) message = errorBody.error;
+          } catch {}
+          throw new Error(message);
         }
 
         const data = await response.json();
         const pkg: FullScriptPackage = data.package;
 
+        if (!pkg || !Array.isArray(pkg.scriptScenes) || pkg.scriptScenes.length === 0) {
+          throw new Error('The AI returned an incomplete script. Please try again.');
+        }
+
         currentScriptPackage = pkg;
         if (providerBadge) {
           providerBadge.textContent =
             data.provider === 'gemini'
-              ? '✨ Gemini 2.5 Flash'
+              ? '✨ Gemini'
               : data.provider === 'mistral'
                 ? '✨ Mistral AI'
                 : '⚡ Creator Engine';
+          providerBadge.className =
+            data.provider === 'fallback'
+              ? 'px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400'
+              : 'px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
         }
 
         renderScriptPackage(pkg);
         resultsContainer?.classList.remove('hidden');
         resultsContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showScriptToast(data.savedId ? '✨ AI Script generated & saved!' : '✨ AI Script generated!');
+        showScriptToast(
+          data.provider === 'fallback'
+            ? '⚡ AI providers were busy — generated with the built-in engine!'
+            : data.savedId
+              ? '✨ AI Script generated & saved!'
+              : '✨ AI Script generated!'
+        );
         if (typeof (window as any).refreshRecentHistory === 'function') {
           (window as any).refreshRecentHistory();
         }
-      } catch (err) {
+      } catch (err: any) {
         console.error('Error in script generation:', err);
-        showScriptToast('Generation failed. Please try again in a moment.');
+        if (err?.name === 'AbortError') {
+          showScriptToast('Generation took too long. Please try again.');
+        } else {
+          showScriptToast(err?.message || 'Generation failed. Please try again in a moment.');
+        }
       } finally {
+        clearTimeout(timeoutId);
+        isGenerating = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (scriptBtnLabel) {
+          scriptBtnLabel.textContent =
+            currentFormat === 'long'
+              ? 'Generate Long Video Script & Package'
+              : 'Generate 60-Second Viral Short Script';
+        }
+        formatBtnLong?.removeAttribute('disabled');
+        formatBtnShorts?.removeAttribute('disabled');
         loadingState?.classList.add('hidden');
       }
     }
@@ -563,11 +645,11 @@
                 ${idx + 1}
               </span>
               <span class="text-sm font-semibold text-[#171717] dark:text-white">
-                ${scene.sceneName}
+                ${escapeHtml(scene.sceneName)}
               </span>
             </div>
             <span class="text-xs font-mono font-medium text-[#7928ca] dark:text-[#d8ccf1] bg-[#7928ca]/10 px-2 py-0.5 rounded">
-              ⏱️ ${scene.timecode}
+              ⏱️ ${escapeHtml(scene.timecode)}
             </span>
           </div>
 
@@ -578,12 +660,12 @@
                 <span>Visual / B-Roll Camera Direction</span>
               </span>
               <p class="text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed break-words">
-                ${scene.visualDirection}
+                ${escapeHtml(scene.visualDirection)}
               </p>
               ${
                 scene.soundEffect
                   ? `<div class="pt-1 text-[11px] font-mono text-amber-600 dark:text-amber-400 break-words">
-                      ${scene.soundEffect}
+                      ${escapeHtml(scene.soundEffect)}
                     </div>`
                   : ''
               }
@@ -595,7 +677,7 @@
                 <span>Spoken Audio Narration</span>
               </span>
               <p class="text-[#171717] dark:text-[#ededed] font-medium leading-relaxed select-all break-words">
-                "${scene.audioNarration}"
+                "${escapeHtml(scene.audioNarration)}"
               </p>
             </div>
           </div>
@@ -621,7 +703,7 @@
     if (descPreview) descPreview.textContent = pkg.description.rawText;
     if (descHashtags) {
       descHashtags.innerHTML = pkg.description.hashtags
-        .map((h) => `<span class="bg-[#f2f2f2] dark:bg-[#1a1a1a] px-2 py-0.5 rounded">${h}</span>`)
+        .map((h) => `<span class="bg-[#f2f2f2] dark:bg-[#1a1a1a] px-2 py-0.5 rounded">${escapeHtml(h)}</span>`)
         .join('');
     }
 
@@ -644,7 +726,9 @@
     toast.id = 'scriptToast';
     toast.className =
       'fixed bottom-6 left-6 z-50 bg-[#171717] dark:bg-white text-white dark:text-black text-xs font-medium px-4 py-2.5 rounded-full shadow-floating flex items-center gap-2 animate-bounce';
-    toast.innerHTML = `<span>✓</span><span>${msg}</span>`;
+    toast.innerHTML = '<span>✓</span><span class="script-toast-msg"></span>';
+    const messageEl = toast.querySelector('.script-toast-msg');
+    if (messageEl) messageEl.textContent = msg;
     document.body.appendChild(toast);
 
     setTimeout(() => {

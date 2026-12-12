@@ -2,13 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import RecentHistory from '../components/RecentHistory.astro';
+import ToolInfoSection from '../components/ToolInfoSection.astro';
 import Footer from '../components/Footer.astro';
+import { toolContent, faqPageSchema } from '../lib/tool-content';
 ---
 
 <Layout
   title="Free AI Thumbnail Generator for YouTube (1280x720 Viral Studio) | Free AI Content Creator"
   description="Create high-CTR YouTube thumbnails with our free AI thumbnail generator. Choose viral archetypes (MrBeast, MKBHD, Hormozi, Before/After), upload your photo, add red arrows & 3D stroked text, and generate 1280x720 AI scenes with Gemini."
   keywords="free ai thumbnail generator, free ai thumbnail generator for youtube, thumbnail generator, thumbnail generator for youtube, ai thumbnail generator, ai thumbnail generator tool, best free ai content creation tools 2026, Free AI Content Creator"
+  schema={faqPageSchema(toolContent.thumbnails.faqs)}
 >
   <Navbar />
   <main class="flex-1 pt-16 sm:pt-28 md:pt-36 lg:pt-40">
@@ -82,7 +85,7 @@ import Footer from '../components/Footer.astro';
                 id="aiTopicInput"
                 type="text"
                 required
-                placeholder="e.g. Shocked creator pointing at a glowing futuristic AI brain with flying cash"
+                placeholder="Enter your thumbnail idea or video title"
                 class="w-full bg-[#fafafa] dark:bg-[#141414] text-sm text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3.5 py-2.5 outline-none"
               />
             </div>
@@ -94,7 +97,7 @@ import Footer from '../components/Footer.astro';
               <textarea
                 id="sceneSubjectInput"
                 rows="2"
-                placeholder="e.g. Dark neon studio, glowing MacBook, dramatic rim lighting, red arrow pointing to chart"
+                placeholder="Enter extra scene details (optional)"
                 class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-3.5 py-2 outline-none resize-none"
               ></textarea>
             </div>
@@ -254,7 +257,7 @@ import Footer from '../components/Footer.astro';
                 <input
                   id="highlightWordInput"
                   type="text"
-                  placeholder="e.g. FASTER"
+                  placeholder="Enter highlight word"
                   class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs font-bold text-[#0070f3] dark:text-[#ffdf00] border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
                 />
               </div>
@@ -266,7 +269,7 @@ import Footer from '../components/Footer.astro';
                 <input
                   id="badgeInput"
                   type="text"
-                  placeholder="e.g. LIVE"
+                  placeholder="Enter badge text"
                   class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
                 />
               </div>
@@ -278,7 +281,7 @@ import Footer from '../components/Footer.astro';
                 <input
                   id="statPillInput"
                   type="text"
-                  placeholder="e.g. +$14K/MO"
+                  placeholder="Enter stat text"
                   class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-emerald-600 dark:text-emerald-400 font-mono border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-2 outline-none"
                 />
               </div>
@@ -291,7 +294,7 @@ import Footer from '../components/Footer.astro';
               <input
                 id="sublabelInput"
                 type="text"
-                placeholder="Optional sub-label"
+                placeholder="Enter an optional sub-label"
                 class="w-full bg-[#fafafa] dark:bg-[#141414] text-xs text-[#171717] dark:text-white border border-[#ebebeb] dark:border-[#262626] focus:border-[#171717] dark:focus:border-white rounded-[6px] px-2.5 py-1.5 outline-none"
               />
             </div>
@@ -472,6 +475,8 @@ import Footer from '../components/Footer.astro';
 
       </div>
     </section>
+
+    <ToolInfoSection content={toolContent.thumbnails} />
   </main>
   <Footer />
 </Layout>

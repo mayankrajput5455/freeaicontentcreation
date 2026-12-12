@@ -40,6 +40,15 @@ export interface ThumbnailConcept {
   };
   compositionTip: string;
   aspectRatio?: '16:9' | '9:16';
+  // Optional aliases used by the title / description / thumbnail studios.
+  headline?: string;
+  sublabel?: string;
+  highlightWord?: string;
+  statPill?: string;
+  themePreset?: string;
+  archetype?: string;
+  aiImageUrl?: string;
+  seed?: number;
 }
 
 export interface SuiteResult {
